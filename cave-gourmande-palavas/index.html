@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>La Cave Gourmande – Caviste et produits du terroir à Palavas-les-Flots</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--lagune:#1D4A5A; --bordeaux:#6B1E2E; --muscat:#D6A23E; --sable:#F2E7D3; --sel:#FCF9F3; --nuit:#14262E}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Karla',system-ui,sans-serif;background:var(--sel);color:var(--nuit);line-height:1.6;font-size:16px;overflow-x:hidden}
+h1,h2,h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;line-height:1.1}
+a{color:inherit}
+.demo{background:var(--muscat);color:var(--nuit);text-align:center;font-size:.8rem;padding:.5rem 1rem;font-weight:700}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{position:relative;overflow:hidden}
+header.hero{position:relative;overflow:hidden;background:var(--lagune);color:var(--sable);padding:56px 0 110px}
+.hero .wrap{position:relative;z-index:2}
+.kicker{font-size:.78rem;text-transform:uppercase;letter-spacing:.18em;color:var(--muscat);font-weight:700}
+.hero h1{font-size:clamp(2.4rem,8vw,4.6rem);margin:.4rem 0 .6rem;color:var(--sel)}
+.hero h1 i{color:var(--muscat)}
+.accroche{font-size:1.12rem;max-width:34ch}
+.note{display:inline-flex;gap:.5rem;margin-top:1.1rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:.35rem .9rem;font-size:.92rem}
+.note b{color:var(--muscat)}
+.citation{margin-top:1.3rem;max-width:42ch;font-family:'DM Serif Display',serif;font-style:italic;font-size:1.1rem;border-left:3px solid var(--muscat);padding-left:.9rem}
+.citation small{display:block;font-family:'Karla',sans-serif;font-style:normal;font-size:.78rem;opacity:.75;margin-top:.3rem}
+.ctas{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem}
+.btn{display:inline-flex;align-items:center;padding:.8rem 1.3rem;border-radius:10px;font-weight:700;text-decoration:none}
+.btn-p{background:var(--muscat);color:var(--nuit)}
+.btn-s{border:1.5px solid var(--sable);color:var(--sable)}
+.btn-b{background:var(--bordeaux);color:var(--sel)}
+.statut{margin-top:1.3rem;display:inline-block;background:var(--sel);color:var(--nuit);border-radius:12px;padding:.7rem 1rem;font-size:.95rem}
+.pastille{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:.45rem;vertical-align:middle}
+.vagues{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:90px;z-index:1}
+.bouteille{position:absolute;right:7%;top:40px;width:120px;height:330px;z-index:1;opacity:.9}
+.bloc{padding:64px 0}
+.bloc h2{font-size:clamp(1.8rem,5vw,2.6rem);margin-bottom:.8rem;color:var(--bordeaux)}
+.exemple{font-size:.8rem;color:var(--lagune);font-style:italic;margin-bottom:.8rem}
+.grid2{display:grid;gap:28px}
+@media(min-width:820px){.grid2{grid-template-columns:1.1fr .9fr;align-items:center}}
+.photo{background:repeating-linear-gradient(-45deg,#efe2c9,#efe2c9 12px,#e8d8bb 12px,#e8d8bb 24px);border:2px dashed #c4ab7d;border-radius:14px;min-height:200px;display:flex;align-items:center;justify-content:center;color:#6f5a35;font-size:.9rem;text-align:center;padding:1rem}
+.arche{border-radius:140px 140px 14px 14px;min-height:280px}
+/* apero */
+.apero{background:var(--bordeaux);color:var(--sable)}
+.apero h2{color:var(--muscat)}
+.choix{display:grid;gap:14px;margin-top:1.3rem}
+@media(min-width:760px){.choix{grid-template-columns:repeat(3,1fr)}}
+.carte-choix{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:1.1rem}
+.carte-choix .n{font-family:'DM Serif Display',serif;font-size:2rem;color:var(--muscat);line-height:1}
+.carte-choix h3{font-size:1.25rem;margin:.3rem 0;color:var(--sel)}
+.onglets{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0}
+.onglets button{font:inherit;font-weight:700;border:1.5px solid var(--lagune);color:var(--lagune);background:transparent;border-radius:999px;padding:.45rem 1rem;cursor:pointer}
+.onglets button[aria-selected=true]{background:var(--lagune);color:var(--sel)}
+.panneau{display:none}.panneau.actif{display:block}
+.ligne{display:flex;justify-content:space-between;gap:1rem;padding:.75rem 0;border-bottom:1px dashed #cdb88f}
+.ligne span:last-child{white-space:nowrap;color:var(--bordeaux);font-weight:700}
+.ligne small{display:block;color:#5d6b70}
+.mention{font-size:.82rem;color:#5d6b70;margin-top:.8rem}
+.cadeaux{background:var(--sable)}
+.liste-cadeaux{display:grid;gap:12px;margin-top:1.2rem}
+@media(min-width:760px){.liste-cadeaux{grid-template-columns:repeat(3,1fr)}}
+.cadeau{background:var(--sel);border-radius:14px;padding:1.1rem;border-left:5px solid var(--muscat)}
+.cadeau h3{font-size:1.15rem;color:var(--lagune)}
+.avis{display:grid;gap:16px;margin-top:1.2rem}
+@media(min-width:760px){.avis{grid-template-columns:repeat(3,1fr)}}
+.avis blockquote{background:var(--sable);border-radius:14px;padding:1.2rem;font-family:'DM Serif Display',serif;font-style:italic;font-size:1.05rem;position:relative}
+.avis cite{display:block;margin-top:.6rem;font-family:'Karla',sans-serif;font-style:normal;font-size:.8rem;color:#5d6b70}
+.photos{display:grid;gap:12px;grid-template-columns:repeat(2,1fr);margin-top:1.2rem}
+@media(min-width:760px){.photos{grid-template-columns:repeat(4,1fr)}}
+.photos .photo{min-height:150px}
+.infos{background:var(--lagune);color:var(--sable)}
+.infos h2{color:var(--muscat)}
+table{width:100%;border-collapse:collapse;background:var(--sel);color:var(--nuit);border-radius:12px;overflow:hidden}
+td{padding:.65rem 1rem;border-bottom:1px solid #eadfca;vertical-align:top}
+tr.auj td{background:#f6e4bd;font-weight:700}
+tr.auj td:first-child::after{content:" · aujourd'hui";font-weight:400;font-size:.8rem;color:var(--bordeaux)}
+.adresse{background:var(--sel);color:var(--nuit);border-radius:14px;padding:1.3rem}
+.adresse p{margin-bottom:.5rem}
+footer{background:var(--nuit);color:var(--sable);padding:36px 0 110px;font-size:.88rem}
+footer h3{color:var(--muscat);font-size:1.4rem;margin-bottom:.4rem}
+.barre{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--sel);border-top:1px solid #e3d5b8;z-index:50}
+.barre a{flex:1;text-align:center;padding:.8rem;border-radius:10px;font-weight:700;text-decoration:none}
+.barre .a1{background:var(--bordeaux);color:var(--sel)}
+.barre .a2{background:var(--lagune);color:var(--sel)}
+@media(min-width:820px){.barre{display:none}footer{padding-bottom:40px}}
+@media(max-width:700px){.bouteille{width:70px;height:190px;right:-8px;top:24px;opacity:.35}}
+@media(max-width:520px){.bouteille{display:none}}
+</style>
+</head>
+<body>
+<div class="demo">Maquette de démonstration — proposition de site, non officielle</div>
+
+<header class="hero">
+  <svg class="bouteille" viewBox="0 0 120 330" aria-hidden="true">
+    <rect x="48" y="0" width="24" height="18" rx="3" fill="#D6A23E"/>
+    <path d="M50 18 h20 v70 c0 18 34 30 34 70 v150 a12 12 0 0 1 -12 12 h-64 a12 12 0 0 1 -12 -12 v-150 c0 -40 34 -52 34 -70z" fill="#6B1E2E"/>
+    <rect x="22" y="170" width="76" height="90" rx="6" fill="#F2E7D3"/>
+    <path d="M30 230 q15 -12 30 0 t30 0" stroke="#1D4A5A" stroke-width="4" fill="none"/>
+    <path d="M30 245 q15 -12 30 0 t30 0" stroke="#1D4A5A" stroke-width="4" fill="none"/>
+    <circle cx="60" cy="200" r="10" fill="#D6A23E"/>
+  </svg>
+  <div class="wrap">
+    <p class="kicker">Caviste · Produits du terroir · Palavas-les-Flots</p>
+    <h1>La Cave <i>Gourmande</i></h1>
+    <p class="accroche">Vins, spiritueux et spécialités de la région, avec les conseils d'un caviste passionné. Un verre en terrasse, une planche apéro, et de quoi rapporter un peu de Palavas.</p>
+    <span class="note"><b>★ 4,8</b> sur Google · 110 avis</span>
+    <p class="citation">« Quel bonheur d'avoir encore des lieux comme ça, avec un commerçant qui aime et connaît son métier. »<small>Avis Google</small></p>
+    <div class="ctas">
+      <a class="btn btn-p" href="tel:+33633542539">Appeler</a>
+      <a class="btn btn-s" href="https://www.google.com/maps/dir/?api=1&destination=La+Cave+Gourmande+44+Rue+Saint-Roch+34250+Palavas-les-Flots" target="_blank" rel="noopener">Itinéraire</a>
+    </div>
+    <div class="statut" id="statut" aria-live="polite">Horaires du jour…</div>
+  </div>
+  <svg class="vagues" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 40 C 180 10 360 70 540 40 S 900 10 1080 40 S 1350 70 1440 40 V90 H0Z" fill="#2B6577" opacity=".6"/>
+    <path d="M0 60 C 200 35 400 85 600 60 S 1000 35 1200 60 S 1400 80 1440 65 V90 H0Z" fill="#FCF9F3"/>
+  </svg>
+</header>
+
+<section class="bloc" id="cave">
+  <div class="wrap grid2">
+    <div>
+      <h2>Une petite caverne d'Ali Baba</h2>
+      <p class="exemple">Texte d'exemple : il sera réécrit avec vous.</p>
+      <p>Rue Saint-Roch, La Cave Gourmande rassemble des vins, des spiritueux et des produits gastronomiques de la région, choisis pour leur origine et leur fabrication. Chaque bouteille a son histoire, et on prend le temps de vous la raconter.</p>
+      <p style="margin-top:.8rem">On y passe pour trouver le bon vin pour un repas, pour un cadeau, ou simplement pour prendre un verre en terrasse avec une planche à partager.</p>
+      <p style="margin-top:.8rem;font-size:.9rem;color:#5d6b70">Histoire de la cave et du caviste : (à compléter)</p>
+    </div>
+    <div class="photo arche">Votre photo ici<br>(la boutique ou la terrasse)</div>
+  </div>
+</section>
+
+<section class="bloc apero" id="apero">
+  <div class="wrap">
+    <h2>Composer son apéro à la cave</h2>
+    <p>Le guide en trois étapes pour un moment en terrasse, à deux ou entre amis.</p>
+    <div class="choix">
+      <div class="carte-choix"><div class="n">1</div><h3>Choisir sa planche</h3><p>Plusieurs planches apéro, en différentes tailles selon l'appétit et le nombre de personnes. Composition : (à compléter)</p></div>
+      <div class="carte-choix"><div class="n">2</div><h3>Choisir son verre</h3><p>Un vin conseillé par le caviste, ou la sangria maison, en version blanche notamment.</p></div>
+      <div class="carte-choix"><div class="n">3</div><h3>S'installer en terrasse</h3><p>Et repartir, si le cœur vous en dit, avec la bouteille qui vous a plu.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bloc" id="selection">
+  <div class="wrap">
+    <h2>La sélection</h2>
+    <div class="onglets" role="tablist">
+      <button role="tab" aria-selected="true" data-p="p1">Vins</button>
+      <button role="tab" aria-selected="false" data-p="p2">Spiritueux</button>
+      <button role="tab" aria-selected="false" data-p="p3">Épicerie du terroir</button>
+      <button role="tab" aria-selected="false" data-p="p4">À la cave</button>
+    </div>
+    <div class="panneau actif" id="p1">
+      <div class="ligne"><span>Vins de la région<small>Rouges, blancs, rosés : références à compléter</small></span><span>— €</span></div>
+      <div class="ligne"><span>Muscat de Frontignan</span><span>— €</span></div>
+      <div class="ligne"><span>Sélection du moment<small>(à compléter)</small></span><span>— €</span></div>
+    </div>
+    <div class="panneau" id="p2">
+      <div class="ligne"><span>Spiritueux<small>Références à compléter</small></span><span>— €</span></div>
+    </div>
+    <div class="panneau" id="p3">
+      <div class="ligne"><span>Produits gastronomiques régionaux<small>Références à compléter</small></span><span>— €</span></div>
+      <div class="ligne"><span>Sel fin aromatisé</span><span>— €</span></div>
+      <div class="ligne"><span>Spécialités artisanales<small>(à compléter)</small></span><span>— €</span></div>
+    </div>
+    <div class="panneau" id="p4">
+      <div class="ligne"><span>Planches apéro<small>Plusieurs tailles</small></span><span>— €</span></div>
+      <div class="ligne"><span>Sangria maison</span><span>— €</span></div>
+      <div class="ligne"><span>Verre de vin en terrasse</span><span>— €</span></div>
+    </div>
+    <p class="mention">Tarifs à compléter avec la cave. Livraison : conditions à confirmer.</p>
+  </div>
+</section>
+
+<section class="bloc cadeaux" id="cadeaux">
+  <div class="wrap">
+    <h2>Rapporter un peu de Palavas</h2>
+    <p>De passage en vacances ou à la recherche d'un cadeau ? Quelques idées, à compléter avec la cave.</p>
+    <div class="liste-cadeaux">
+      <div class="cadeau"><h3>Une bouteille de la région</h3><p>Le Muscat de Frontignan, cité par vos clients.</p></div>
+      <div class="cadeau"><h3>Un produit du terroir</h3><p>Comme le sel fin aromatisé, facile à glisser dans la valise.</p></div>
+      <div class="cadeau"><h3>Un coffret composé</h3><p>Coffrets cadeaux : (à confirmer avec la cave)</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bloc" id="avis">
+  <div class="wrap">
+    <h2>Ce qu'en disent vos clients</h2>
+    <div class="avis">
+      <blockquote>« Des produits locaux magnifiques ! Ses planches apéro très bonnes et sa sangria maison un pur délice ! »<cite>Avis Google</cite></blockquote>
+      <blockquote>« Le caviste est très sympathique et plein de bons conseils. On peut même boire un verre en terrasse. »<cite>Avis Google</cite></blockquote>
+      <blockquote>« Accueil chaleureux, décor super original et cosy, à ne pas manquer. »<cite>Avis Google</cite></blockquote>
+    </div>
+    <div class="photos">
+      <div class="photo">Votre photo ici<br>(les rayons)</div>
+      <div class="photo">Votre photo ici<br>(une planche)</div>
+      <div class="photo">Votre photo ici<br>(la terrasse)</div>
+      <div class="photo">Votre photo ici<br>(la devanture)</div>
+    </div>
+  </div>
+</section>
+
+<section class="bloc infos" id="infos">
+  <div class="wrap grid2">
+    <div>
+      <h2>Horaires</h2>
+      <table id="horaires" aria-label="Horaires d'ouverture">
+        <tr data-j="1"><td>Lundi</td><td>Fermé</td></tr>
+        <tr data-j="2"><td>Mardi</td><td>9h – 12h15 · 15h – 19h</td></tr>
+        <tr data-j="3"><td>Mercredi</td><td>9h – 12h15 · 15h – 19h</td></tr>
+        <tr data-j="4"><td>Jeudi</td><td>9h – 12h15 · 15h – 19h</td></tr>
+        <tr data-j="5"><td>Vendredi</td><td>9h – 12h15 · 15h – 19h</td></tr>
+        <tr data-j="6"><td>Samedi</td><td>9h – 19h</td></tr>
+        <tr data-j="0"><td>Dimanche</td><td>9h – 19h</td></tr>
+      </table>
+      <p class="mention" style="color:var(--sable)">Horaires à confirmer selon la saison.</p>
+    </div>
+    <div class="adresse">
+      <h3 style="font-size:1.5rem;margin-bottom:.6rem;color:var(--bordeaux)">Nous trouver</h3>
+      <p><strong>44 rue Saint-Roch, 34250 Palavas-les-Flots</strong></p>
+      <p>Repère d'accès et stationnement : (à compléter)</p>
+      <p>Téléphone : <a href="tel:+33633542539">06 33 54 25 39</a></p>
+      <a class="btn btn-b" style="margin-top:.6rem" href="https://www.google.com/maps/search/?api=1&query=La+Cave+Gourmande+44+Rue+Saint-Roch+Palavas-les-Flots" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <h3>La Cave Gourmande</h3>
+    <p>Caviste et produits du terroir · 44 rue Saint-Roch, 34250 Palavas-les-Flots · 06 33 54 25 39</p>
+    <p style="margin-top:.8rem;opacity:.75">Maquette de démonstration réalisée par Célian Khadri et Naim Bousnassel. Site non officiel.</p>
+  </div>
+</footer>
+
+<nav class="barre" aria-label="Actions rapides">
+  <a class="a1" href="tel:+33633542539">Appeler</a>
+  <a class="a2" href="https://www.google.com/maps/dir/?api=1&destination=La+Cave+Gourmande+44+Rue+Saint-Roch+34250+Palavas-les-Flots" target="_blank" rel="noopener">Itinéraire</a>
+</nav>
+
+<script>
+var H={0:[[540,1140]],1:[],2:[[540,735],[900,1140]],3:[[540,735],[900,1140]],4:[[540,735],[900,1140]],5:[[540,735],[900,1140]],6:[[540,1140]]};
+function paris(){var p=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+ var o={};p.forEach(function(x){o[x.type]=x.value});var j={'dim.':0,'lun.':1,'mar.':2,'mer.':3,'jeu.':4,'ven.':5,'sam.':6}[o.weekday];return {j:j,m:parseInt(o.hour,10)%24*60+parseInt(o.minute,10)};}
+function hm(m){var h=Math.floor(m/60),mn=m%60;return h+'h'+(mn?String(mn).padStart(2,'0'):'');}
+var n=paris(),el=document.getElementById('statut'),pl=H[n.j]||[],ouvert=false,txt='';
+pl.forEach(function(p){if(n.m>=p[0]&&n.m<p[1]){ouvert=true;txt='jusqu\'à '+hm(p[1]);}});
+if(!ouvert){var next=pl.filter(function(p){return p[0]>n.m})[0];txt=next?'ouvre à '+hm(next[0]):'fermé pour aujourd\'hui';}
+el.innerHTML='<span class="pastille" style="background:'+(ouvert?'#2E8B57':'#6B1E2E')+'"></span><strong>Aujourd\'hui : '+(ouvert?'ouvert':'fermé')+'</strong> · '+txt;
+var tr=document.querySelector('#horaires tr[data-j="'+n.j+'"]');if(tr)tr.className='auj';
+document.querySelectorAll('.onglets button').forEach(function(b){b.addEventListener('click',function(){
+ document.querySelectorAll('.onglets button').forEach(function(x){x.setAttribute('aria-selected','false')});
+ document.querySelectorAll('.panneau').forEach(function(x){x.classList.remove('actif')});
+ b.setAttribute('aria-selected','true');document.getElementById(b.dataset.p).classList.add('actif');});});
+</script>
+</body>
+</html>
