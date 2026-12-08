@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Maison L'Épicurieuse – Restaurant, salon de thé et épicerie fine à Montpellier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lin:#F6EFE4; --pierre:#DCCDB6; --sauge:#5F7052; --fraise:#B8435A; --caramel:#A8682F; --encre:#2D2520; --blanc:#FFFCF7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Work Sans',system-ui,sans-serif;background:var(--lin);color:var(--encre);line-height:1.6;font-size:16px;overflow-x:hidden}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.15}
+a{color:inherit}
+.demo{background:var(--encre);color:var(--lin);text-align:center;font-size:.8rem;padding:.5rem 1rem;letter-spacing:.02em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{position:relative;overflow:hidden}
+/* motif pierres apparentes */
+.pierres{background-color:var(--pierre);background-image:
+ linear-gradient(var(--lin) 2px,transparent 2px),
+ linear-gradient(90deg,var(--lin) 2px,transparent 2px);
+ background-size:64px 34px;}
+header.hero{position:relative;overflow:hidden;padding:56px 0 64px;background:var(--lin)}
+header.hero::before{content:"";position:absolute;inset:0 0 auto auto;width:46%;height:100%;opacity:.55;
+ background-color:var(--pierre);background-image:linear-gradient(var(--lin) 3px,transparent 3px),linear-gradient(90deg,var(--lin) 3px,transparent 3px);
+ background-size:72px 38px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%)}
+.hero .wrap{position:relative;z-index:1}
+.kicker{font-size:.78rem;text-transform:uppercase;letter-spacing:.16em;color:var(--sauge);font-weight:600}
+.hero h1{font-size:clamp(2.3rem,7vw,4.2rem);margin:.4rem 0 .6rem;max-width:12ch}
+.hero h1 em{font-style:italic;color:var(--fraise);font-weight:400}
+.accroche{font-size:1.12rem;max-width:34ch}
+.note{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.1rem;background:var(--blanc);border:1px solid var(--pierre);border-radius:999px;padding:.35rem .9rem;font-size:.92rem}
+.note b{color:var(--caramel)}
+.citation{margin-top:1.4rem;max-width:40ch;font-family:'Fraunces',serif;font-style:italic;font-size:1.05rem;border-left:3px solid var(--fraise);padding-left:.9rem}
+.citation small{display:block;font-family:'Work Sans',sans-serif;font-style:normal;font-size:.78rem;color:#6b5f55;margin-top:.3rem}
+.ctas{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem}
+.btn{display:inline-flex;align-items:center;gap:.45rem;padding:.8rem 1.3rem;border-radius:12px;font-weight:600;text-decoration:none;font-size:.98rem}
+.btn-p{background:var(--fraise);color:#fff}
+.btn-s{background:var(--blanc);border:1.5px solid var(--encre)}
+.tarte{position:absolute;right:6%;bottom:-30px;width:240px;height:240px;z-index:0;opacity:.95}
+.statut{margin-top:1.4rem;display:inline-block;background:var(--blanc);border-radius:14px;padding:.75rem 1rem;border:1px solid var(--pierre);font-size:.95rem}
+.statut .pastille{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:.45rem;vertical-align:middle}
+.bloc{padding:64px 0}
+.bloc h2{font-size:clamp(1.7rem,4.5vw,2.4rem);margin-bottom:.8rem}
+.exemple{font-size:.8rem;color:var(--sauge);font-style:italic;margin-bottom:.8rem}
+.grid2{display:grid;gap:28px}
+@media(min-width:820px){.grid2{grid-template-columns:1.1fr .9fr;align-items:center}}
+.photo{background:repeating-linear-gradient(45deg,#e9dfcf,#e9dfcf 12px,#e2d6c3 12px,#e2d6c3 24px);border:2px dashed #bba98f;border-radius:16px;min-height:200px;display:flex;align-items:center;justify-content:center;color:#7a6a58;font-size:.9rem;text-align:center;padding:1rem}
+/* formule */
+.formule{background:var(--blanc)}
+.etapes{display:grid;gap:16px;margin-top:1.4rem}
+@media(min-width:760px){.etapes{grid-template-columns:repeat(3,1fr)}}
+.etape{border:1px solid var(--pierre);border-radius:16px;padding:1.2rem;background:var(--lin)}
+.etape .num{font-family:'Fraunces',serif;font-size:2rem;color:var(--fraise);line-height:1}
+.etape h3{font-size:1.2rem;margin:.4rem 0}
+/* carte onglets */
+.onglets{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0}
+.onglets button{font:inherit;font-weight:600;border:1.5px solid var(--encre);background:transparent;border-radius:999px;padding:.45rem 1rem;cursor:pointer}
+.onglets button[aria-selected=true]{background:var(--encre);color:var(--lin)}
+.panneau{display:none}
+.panneau.actif{display:block}
+.ligne{display:flex;justify-content:space-between;gap:1rem;padding:.75rem 0;border-bottom:1px dashed #c9b89e}
+.ligne span:last-child{white-space:nowrap;color:var(--caramel);font-weight:600}
+.ligne small{display:block;color:#6b5f55}
+.mention{font-size:.82rem;color:#6b5f55;margin-top:.8rem}
+/* journee */
+.journee{background:var(--sauge);color:var(--lin)}
+.journee h2{color:var(--blanc)}
+.moments{display:grid;gap:14px;margin-top:1.2rem}
+@media(min-width:760px){.moments{grid-template-columns:repeat(3,1fr)}}
+.moment{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:1.1rem}
+.moment h3{font-size:1.15rem;margin-bottom:.3rem;color:var(--blanc)}
+.moment .h{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;opacity:.8}
+/* avis */
+.avis{display:grid;gap:16px;margin-top:1.2rem}
+@media(min-width:760px){.avis{grid-template-columns:repeat(3,1fr)}}
+.avis blockquote{background:var(--blanc);border-radius:16px;padding:1.2rem;border-top:4px solid var(--caramel);font-family:'Fraunces',serif;font-style:italic}
+.avis cite{display:block;margin-top:.6rem;font-family:'Work Sans',sans-serif;font-style:normal;font-size:.8rem;color:#6b5f55}
+.photos{display:grid;gap:12px;grid-template-columns:repeat(2,1fr);margin-top:1.2rem}
+@media(min-width:760px){.photos{grid-template-columns:repeat(4,1fr)}}
+.photos .photo{min-height:150px}
+/* horaires */
+table{width:100%;border-collapse:collapse;background:var(--blanc);border-radius:14px;overflow:hidden}
+td{padding:.7rem 1rem;border-bottom:1px solid #eee3d3}
+tr.auj td{background:#f3dfe2;font-weight:600}
+tr.auj td:first-child::after{content:" · aujourd'hui";font-weight:400;font-size:.8rem;color:var(--fraise)}
+.adresse{background:var(--blanc);border-radius:16px;padding:1.3rem;border:1px solid var(--pierre)}
+.adresse p{margin-bottom:.5rem}
+footer{background:var(--encre);color:var(--pierre);padding:36px 0 110px;font-size:.88rem}
+footer h3{color:var(--lin);font-size:1.3rem;margin-bottom:.4rem}
+.barre{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--blanc);border-top:1px solid var(--pierre);z-index:50}
+.barre a{flex:1;text-align:center;padding:.8rem;border-radius:12px;font-weight:600;text-decoration:none}
+.barre .a1{background:var(--fraise);color:#fff}
+.barre .a2{background:var(--encre);color:var(--lin)}
+@media(min-width:820px){.barre{display:none}footer{padding-bottom:40px}}
+@media(max-width:600px){.tarte{width:130px;height:130px;right:-20px;bottom:-24px;opacity:.5}header.hero::before{width:70%;opacity:.35}}
+</style>
+</head>
+<body>
+<div class="demo">Maquette de démonstration — proposition de site, non officielle</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Restaurant · Salon de thé · Épicerie fine · Beaux-Arts</p>
+    <h1>Maison <em>L'Épicurieuse</em></h1>
+    <p class="accroche">Tartes maison, salades généreuses et douceurs à partager, dans une maison de ville aux pierres apparentes.</p>
+    <span class="note"><b>★ 4,9</b> sur Google · 126 avis</span>
+    <p class="citation">« Incroyable, tout est fait maison, tartes, salades et desserts excellents. »<small>Avis Google</small></p>
+    <div class="ctas">
+      <a class="btn btn-p" href="tel:+33682639380">Appeler pour réserver</a>
+      <a class="btn btn-s" href="https://www.google.com/maps/dir/?api=1&destination=Maison+L%27%C3%89picurieuse+5+Rue+Lakanal+34000+Montpellier" target="_blank" rel="noopener">Itinéraire</a>
+    </div>
+    <div class="statut" id="statut" aria-live="polite">Horaires du jour…</div>
+  </div>
+  <svg class="tarte" viewBox="0 0 200 200" aria-hidden="true">
+    <circle cx="100" cy="100" r="92" fill="#A8682F"/>
+    <circle cx="100" cy="100" r="78" fill="#E9C27F"/>
+    <path d="M100 100 L100 8 A92 92 0 0 1 180 54 Z" fill="#F6EFE4"/>
+    <g fill="#B8435A"><circle cx="70" cy="80" r="9"/><circle cx="120" cy="125" r="9"/><circle cx="80" cy="135" r="8"/><circle cx="135" cy="90" r="7"/></g>
+    <g fill="#5F7052"><ellipse cx="100" cy="100" rx="6" ry="12" transform="rotate(30 100 100)"/><ellipse cx="60" cy="115" rx="5" ry="10" transform="rotate(-20 60 115)"/></g>
+  </svg>
+</header>
+
+<section class="bloc" id="maison">
+  <div class="wrap grid2">
+    <div>
+      <h2>Une maison où l'on prend son temps</h2>
+      <p class="exemple">Texte d'exemple : il sera réécrit avec vous.</p>
+      <p>Au cœur du quartier des Beaux-Arts, Maison L'Épicurieuse réunit sous un même toit une table gourmande, un salon de thé, un coffee shop et une épicerie fine. Tout est préparé sur place : tartes salées, salades, desserts et boissons maison.</p>
+      <p style="margin-top:.8rem">On s'y installe pour déjeuner, on y passe pour un thé l'après-midi, ou on repart avec une tarte et quelques trouvailles de l'épicerie. Service en continu, sur place ou à emporter.</p>
+      <p style="margin-top:.8rem;font-size:.9rem;color:#6b5f55">Histoire de la maison et de ses fondateurs : (à compléter)</p>
+    </div>
+    <div class="photo">Votre photo ici<br>(la façade ou la salle aux pierres apparentes)</div>
+  </div>
+</section>
+
+<section class="bloc formule" id="formule">
+  <div class="wrap">
+    <h2>La formule de la maison</h2>
+    <p>Le concept que vos clients citent le plus souvent : une assiette complète, fraîche et généreuse.</p>
+    <div class="etapes">
+      <div class="etape"><div class="num">1</div><h3>Une salade composée</h3><p>Composée selon vos envies parmi les ingrédients du moment. Choix proposés : (à compléter)</p></div>
+      <div class="etape"><div class="num">2</div><h3>Une part de tarte salée</h3><p>Tartes et quiches de saison, faites maison. Recettes du moment : (à compléter)</p></div>
+      <div class="etape"><div class="num">3</div><h3>Une douceur pour finir</h3><p>Desserts maison, dont le banoffee souvent cité dans les avis. Prix de la formule : — €</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bloc" id="carte">
+  <div class="wrap">
+    <h2>La carte</h2>
+    <div class="onglets" role="tablist">
+      <button role="tab" aria-selected="true" data-p="p1">Salé</button>
+      <button role="tab" aria-selected="false" data-p="p2">Douceurs</button>
+      <button role="tab" aria-selected="false" data-p="p3">Boissons</button>
+      <button role="tab" aria-selected="false" data-p="p4">Épicerie fine</button>
+    </div>
+    <div class="panneau actif" id="p1">
+      <div class="ligne"><span>Assiette salade + part de tarte<small>Détail : (à compléter)</small></span><span>— €</span></div>
+      <div class="ligne"><span>Part de tarte salée ou quiche<small>Sur place ou à emporter</small></span><span>— €</span></div>
+      <div class="ligne"><span>Tarte entière à emporter<small>Sur commande : (à confirmer)</small></span><span>— €</span></div>
+    </div>
+    <div class="panneau" id="p2">
+      <div class="ligne"><span>Banoffee maison</span><span>— €</span></div>
+      <div class="ligne"><span>Pain perdu</span><span>— €</span></div>
+      <div class="ligne"><span>Desserts du jour<small>(à compléter)</small></span><span>— €</span></div>
+    </div>
+    <div class="panneau" id="p3">
+      <div class="ligne"><span>Thés et matchas</span><span>— €</span></div>
+      <div class="ligne"><span>Cafés</span><span>— €</span></div>
+      <div class="ligne"><span>Iced tea maison fraise-vanille</span><span>— €</span></div>
+    </div>
+    <div class="panneau" id="p4">
+      <div class="ligne"><span>Confitures, miels et chocolats</span><span>— €</span></div>
+      <div class="ligne"><span>Confiseries et produits pour l'apéritif</span><span>— €</span></div>
+      <div class="ligne"><span>Idées cadeaux<small>(à compléter)</small></span><span>— €</span></div>
+    </div>
+    <p class="mention">Tarifs à compléter avec la maison. La carte change selon les saisons.</p>
+  </div>
+</section>
+
+<section class="bloc journee" id="journee">
+  <div class="wrap">
+    <h2>Quand passer ?</h2>
+    <p>Un repère simple pour savoir quoi trouver selon l'heure.</p>
+    <div class="moments">
+      <div class="moment"><p class="h">Dès l'ouverture</p><h3>Thé, café, matcha</h3><p>Pour commencer la journée au calme, ou à emporter.</p></div>
+      <div class="moment"><p class="h">À midi</p><h3>L'assiette de la maison</h3><p>Salade et part de tarte, sur place ou à emporter.</p></div>
+      <div class="moment"><p class="h">L'après-midi</p><h3>Douceurs et salon de thé</h3><p>Desserts maison et boissons fraîches. Brunch : (à confirmer)</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bloc" id="avis">
+  <div class="wrap">
+    <h2>Ce qu'en disent vos clients</h2>
+    <div class="avis">
+      <blockquote>« Une très belle découverte : accueil au top, chaleureux ; les quiches sont absolument délicieuses ! »<cite>Avis Google</cite></blockquote>
+      <blockquote>« Le cadre est magnifique et la décoration vraiment adorable. »<cite>Avis Google</cite></blockquote>
+      <blockquote>« Les assiettes sont généreuses, attrayantes et les tartes sont parfaitement maîtrisées. »<cite>Avis Google</cite></blockquote>
+    </div>
+    <div class="photos">
+      <div class="photo">Votre photo ici<br>(une tarte)</div>
+      <div class="photo">Votre photo ici<br>(l'assiette du midi)</div>
+      <div class="photo">Votre photo ici<br>(l'épicerie)</div>
+      <div class="photo">Votre photo ici<br>(la terrasse)</div>
+    </div>
+  </div>
+</section>
+
+<section class="bloc pierres" id="infos">
+  <div class="wrap grid2">
+    <div>
+      <h2 style="background:var(--lin);display:inline-block;padding:.2rem .6rem;border-radius:8px">Horaires</h2>
+      <table id="horaires" aria-label="Horaires d'ouverture">
+        <tr data-j="1"><td>Lundi</td><td>Fermé</td></tr>
+        <tr data-j="2"><td>Mardi</td><td>9h – 19h</td></tr>
+        <tr data-j="3"><td>Mercredi</td><td>9h – 19h</td></tr>
+        <tr data-j="4"><td>Jeudi</td><td>9h – 19h</td></tr>
+        <tr data-j="5"><td>Vendredi</td><td>9h – 19h</td></tr>
+        <tr data-j="6"><td>Samedi</td><td>10h – 18h</td></tr>
+        <tr data-j="0"><td>Dimanche</td><td>Fermé</td></tr>
+      </table>
+      <p class="mention" style="background:var(--lin);padding:.3rem .6rem;border-radius:8px;display:inline-block">Horaires du samedi à confirmer avec la maison.</p>
+    </div>
+    <div class="adresse">
+      <h3 style="font-size:1.4rem;margin-bottom:.6rem">Nous trouver</h3>
+      <p><strong>5 rue Lakanal, 34000 Montpellier</strong></p>
+      <p>Quartier des Beaux-Arts. Accès en tram et stationnement : (à compléter)</p>
+      <p>Téléphone : <a href="tel:+33682639380">06 82 63 93 80</a></p>
+      <p>Facebook : <a href="https://www.facebook.com/lepicurieusemontpellier/" target="_blank" rel="noopener">lepicurieusemontpellier</a></p>
+      <a class="btn btn-p" style="margin-top:.6rem" href="https://www.google.com/maps/search/?api=1&query=Maison+L%27%C3%89picurieuse+5+Rue+Lakanal+Montpellier" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <h3>Maison L'Épicurieuse</h3>
+    <p>Restaurant, salon de thé et épicerie fine · 5 rue Lakanal, 34000 Montpellier · 06 82 63 93 80</p>
+    <p style="margin-top:.8rem;opacity:.75">Maquette de démonstration réalisée par Célian Khadri et Naim Bousnassel. Site non officiel.</p>
+  </div>
+</footer>
+
+<nav class="barre" aria-label="Actions rapides">
+  <a class="a1" href="tel:+33682639380">Appeler</a>
+  <a class="a2" href="https://www.google.com/maps/dir/?api=1&destination=Maison+L%27%C3%89picurieuse+5+Rue+Lakanal+34000+Montpellier" target="_blank" rel="noopener">Itinéraire</a>
+</nav>
+
+<script>
+// horaires : [jour] = liste de plages en minutes (0 = dimanche)
+var H={0:[],1:[],2:[[540,1140]],3:[[540,1140]],4:[[540,1140]],5:[[540,1140]],6:[[600,1080]]};
+function paris(){var p=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+ var o={};p.forEach(function(x){o[x.type]=x.value});var j={'dim.':0,'lun.':1,'mar.':2,'mer.':3,'jeu.':4,'ven.':5,'sam.':6}[o.weekday];return {j:j,m:parseInt(o.hour,10)%24*60+parseInt(o.minute,10)};}
+function hm(m){var h=Math.floor(m/60),mn=m%60;return h+'h'+(mn?String(mn).padStart(2,'0'):'');}
+var n=paris(),el=document.getElementById('statut'),pl=H[n.j]||[],ouvert=false,txt='';
+pl.forEach(function(p){if(n.m>=p[0]&&n.m<p[1]){ouvert=true;txt='jusqu\'à '+hm(p[1]);}});
+if(!ouvert){var next=pl.filter(function(p){return p[0]>n.m})[0];txt=next?'ouvre à '+hm(next[0]):'fermé pour aujourd\'hui';}
+el.innerHTML='<span class="pastille" style="background:'+(ouvert?'#5F7052':'#B8435A')+'"></span><strong>Aujourd\'hui : '+(ouvert?'ouvert':'fermé')+'</strong> · '+txt;
+var tr=document.querySelector('#horaires tr[data-j="'+n.j+'"]');if(tr)tr.className='auj';
+document.querySelectorAll('.onglets button').forEach(function(b){b.addEventListener('click',function(){
+ document.querySelectorAll('.onglets button').forEach(function(x){x.setAttribute('aria-selected','false')});
+ document.querySelectorAll('.panneau').forEach(function(x){x.classList.remove('actif')});
+ b.setAttribute('aria-selected','true');document.getElementById(b.dataset.p).classList.add('actif');});});
+</script>
+</body>
+</html>
