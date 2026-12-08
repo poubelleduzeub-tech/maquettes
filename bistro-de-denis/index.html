@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Le Bistro de Denis – Pizzas et plats du jour, avenue Albert Einstein, Montpellier (maquette)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--tomate:#C8372D;--basilic:#3E6B48;--farine:#FBF5EA;--charbon:#232020;--four:#E3A33B;--blanc:#FFFFFF}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito Sans',system-ui,sans-serif;background:var(--farine);color:var(--charbon);line-height:1.55;overflow-x:hidden;padding-bottom:72px}
+h1,h2,h3{font-family:'Bree Serif',Georgia,serif;line-height:1.15;font-weight:400}
+a{color:inherit}
+.demo{background:var(--charbon);color:var(--farine);text-align:center;font-size:.82rem;padding:.5rem 1rem}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+section{position:relative;overflow:hidden;padding:56px 0}
+/* Nappe à carreaux de bistrot */
+.nappe{height:28px;background-color:var(--blanc);background-image:linear-gradient(45deg,rgba(200,55,45,.85) 25%,transparent 25%,transparent 75%,rgba(200,55,45,.85) 75%),linear-gradient(45deg,rgba(200,55,45,.85) 25%,transparent 25%,transparent 75%,rgba(200,55,45,.85) 75%);background-size:28px 28px;background-position:0 0,14px 14px}
+header.hero{background:var(--charbon);color:var(--farine);position:relative;overflow:hidden;padding:44px 0 64px}
+.hero .ardoise{display:inline-block;border:2px solid var(--four);color:var(--four);font-weight:800;font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase;padding:.3rem .8rem;border-radius:6px;margin-bottom:16px}
+.hero h1{font-size:clamp(2.4rem,8.5vw,4.4rem)}
+.hero h1 em{font-style:normal;color:var(--four)}
+.accroche{font-size:1.15rem;max-width:540px;margin:14px 0 20px}
+.note{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:18px}
+.etoiles{color:var(--four);font-size:1.2rem;letter-spacing:2px}
+blockquote.extrait{border-left:4px solid var(--tomate);padding:.4rem 0 .4rem 1rem;font-style:italic;max-width:540px;margin-bottom:24px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.3rem;border-radius:12px;font-weight:800;text-decoration:none;border:2px solid transparent}
+.btn-tomate{background:var(--tomate);color:#fff}
+.btn-clair{border-color:var(--farine);color:var(--farine)}
+.btn-basilic{background:var(--basilic);color:#fff}
+/* Pizza décorative */
+.pizza-deco{position:absolute;right:-70px;top:30px;width:300px;height:300px;pointer-events:none;opacity:.9}
+@media(max-width:700px){.pizza-deco{width:170px;height:170px;right:-70px;top:auto;bottom:-40px;opacity:.35}}
+.statut{margin-top:26px;display:inline-flex;align-items:center;gap:.7rem;background:var(--farine);color:var(--charbon);padding:.8rem 1.1rem;border-radius:14px;font-weight:600;position:relative;z-index:1}
+.pastille{width:12px;height:12px;border-radius:50%;background:#999;flex:none}
+.pastille.ouvert{background:#2f9b4b}.pastille.ferme{background:var(--tomate)}
+h2{font-size:clamp(1.7rem,5vw,2.4rem);margin-bottom:14px}
+h2 small{display:block;font-family:'Nunito Sans';font-weight:800;font-size:.8rem;color:var(--tomate);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.grille2{display:grid;gap:28px}
+@media(min-width:820px){.grille2{grid-template-columns:1.1fr .9fr;align-items:center}}
+.photo{background:repeating-linear-gradient(-45deg,#f1e6d2 0 14px,#eadcc3 14px 28px);border:2px dashed #c9ab7c;border-radius:18px;min-height:220px;display:flex;align-items:center;justify-content:center;color:#7d6340;font-weight:800;text-align:center;padding:1rem}
+/* Midi / soir */
+.moments{display:grid;gap:16px}
+@media(min-width:720px){.moments{grid-template-columns:1fr 1fr}}
+.moment{border-radius:18px;padding:24px;color:#fff}
+.moment.midi{background:var(--basilic)}
+.moment.soir{background:var(--tomate)}
+.moment h3{font-size:1.5rem;margin-bottom:8px}
+.moment ul{margin:10px 0 0 1.1rem}
+.moment li{margin:.25rem 0}
+/* Carte en onglets */
+.carte{background:var(--blanc)}
+.onglets{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+.onglets button{font:inherit;font-weight:800;border:2px solid var(--charbon);background:transparent;padding:.5rem 1rem;border-radius:999px;cursor:pointer}
+.onglets button[aria-selected=true]{background:var(--charbon);color:var(--farine)}
+.panneau{display:none}.panneau.actif{display:block}
+.ligne{display:flex;justify-content:space-between;gap:12px;padding:.75rem 0;border-bottom:1px dashed #d9c9ad}
+.ligne strong{font-family:'Bree Serif';font-weight:400;font-size:1.1rem}
+.ligne span.prix{white-space:nowrap;color:#7d6340;font-weight:800}
+.ligne p{font-size:.9rem;color:#5b5348}
+.mention{font-size:.85rem;color:#6b6250;margin-top:14px}
+/* Avis */
+.avis-grille{display:grid;gap:16px}
+@media(min-width:820px){.avis-grille{grid-template-columns:repeat(3,1fr)}}
+.carte-avis{background:var(--blanc);border-radius:16px;padding:20px;border-bottom:5px solid var(--four)}
+.carte-avis p{font-style:italic}
+.carte-avis .src{font-size:.82rem;color:#6b6250;margin-top:10px}
+/* Horaires */
+.horaires{background:var(--basilic);color:#fff}
+table{width:100%;border-collapse:collapse;max-width:560px}
+td{padding:.6rem .4rem;border-bottom:1px solid rgba(255,255,255,.25);vertical-align:top}
+td:last-child{text-align:right}
+tr.aujourdhui{background:var(--four);color:var(--charbon);font-weight:800}
+tr.aujourdhui td:first-child::after{content:" · aujourd'hui";font-weight:600;font-size:.85rem}
+.remarque{font-size:.85rem;opacity:.9;margin-top:12px;max-width:560px}
+.carte-adresse{background:var(--blanc);border-radius:16px;padding:22px}
+footer{background:var(--charbon);color:var(--farine);padding:28px 0;font-size:.9rem}
+footer a{color:var(--four)}
+.barre-mobile{position:fixed;bottom:0;left:0;right:0;display:flex;gap:10px;padding:10px 12px;background:var(--blanc);box-shadow:0 -3px 12px rgba(0,0,0,.15);z-index:20}
+.barre-mobile a{flex:1;justify-content:center}
+@media(min-width:820px){.barre-mobile{display:none}body{padding-bottom:0}}
+</style>
+</head>
+<body>
+<div class="demo">Maquette de démonstration — proposition de site, non officielle</div>
+
+<header class="hero">
+  <svg class="pizza-deco" viewBox="0 0 200 200" aria-hidden="true">
+    <circle cx="100" cy="100" r="95" fill="#E3A33B"/><circle cx="100" cy="100" r="80" fill="#C8372D"/>
+    <circle cx="70" cy="70" r="12" fill="#FBF5EA"/><circle cx="125" cy="80" r="10" fill="#FBF5EA"/><circle cx="95" cy="130" r="13" fill="#FBF5EA"/><circle cx="140" cy="125" r="9" fill="#FBF5EA"/>
+    <ellipse cx="100" cy="95" rx="7" ry="4" fill="#3E6B48" transform="rotate(30 100 95)"/><ellipse cx="60" cy="115" rx="7" ry="4" fill="#3E6B48" transform="rotate(-20 60 115)"/><ellipse cx="135" cy="55" rx="7" ry="4" fill="#3E6B48"/>
+    <path d="M100 100L100 5M100 100L182 147M100 100L18 147" stroke="#232020" stroke-width="2" opacity=".35"/>
+  </svg>
+  <div class="wrap">
+    <span class="ardoise">Pizzas · plats du jour · à emporter</span>
+    <h1>Le Bistro <em>de Denis</em></h1>
+    <p class="accroche">Le restaurant de quartier de l'avenue Albert Einstein : plats du jour le midi, pizzas sur place ou à emporter.</p>
+    <div class="note"><span class="etoiles" aria-hidden="true">★★★★☆</span><strong>4,2 / 5</strong><span>· 81 avis Google</span></div>
+    <blockquote class="extrait">« Notre cantine les midis, on s'y sent bien, accueil chaleureux, bons plats du jour et très bonnes pizzas. »<br><small>Avis Google</small></blockquote>
+    <div class="btns">
+      <a class="btn btn-tomate" href="tel:+33467654160">📞 Appeler pour commander</a>
+      <a class="btn btn-clair" href="https://www.google.com/maps/dir/?api=1&destination=Le+Bistro+de+Denis+478+Avenue+Albert+Einstein+34000+Montpellier" target="_blank" rel="noopener">📍 Itinéraire</a>
+    </div>
+    <div class="statut"><span class="pastille" id="pastille"></span><span id="statut-texte">Aujourd'hui : calcul en cours…</span></div>
+  </div>
+</header>
+<div class="nappe" aria-hidden="true"></div>
+
+<section id="presentation">
+  <div class="wrap grille2">
+    <div>
+      <h2><small>Le bistro</small>Simple, bon et convivial</h2>
+      <p>(Texte d'exemple, à valider avec vous.) Un petit restaurant de quartier où l'on vient le midi pour le plat du jour et le soir pour une pizza, sur place, en terrasse ou à emporter.</p>
+      <p style="margin-top:12px">Dans les avis, les clients parlent d'un accueil familial, d'une ambiance conviviale et d'une pâte à pizza qui fait des fidèles.</p>
+    </div>
+    <div class="photo">Votre photo ici<br>(la salle ou la terrasse)</div>
+  </div>
+</section>
+
+<section id="moments" style="padding-top:0">
+  <div class="wrap">
+    <h2><small>Le guide</small>Midi ou soir, comment ça marche ?</h2>
+    <div class="moments">
+      <div class="moment midi">
+        <h3>☀️ Le midi</h3>
+        <p>Du lundi au samedi.</p>
+        <ul><li>Plat du jour (à compléter)</li><li>Pizzas</li><li>Sur place ou à emporter</li></ul>
+      </div>
+      <div class="moment soir">
+        <h3>🌙 Le soir</h3>
+        <p>Du mardi au samedi (jours à confirmer).</p>
+        <ul><li>Pizzas sur place ou à emporter</li><li>Pour gagner du temps, appelez avant de passer</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="carte" id="carte">
+  <div class="wrap">
+    <h2><small>La carte</small>Ce qu'on mange ici</h2>
+    <div class="onglets" role="tablist">
+      <button role="tab" data-p="pizzas" aria-selected="true">Pizzas</button>
+      <button role="tab" data-p="jour">Plat du jour</button>
+      <button role="tab" data-p="boissons">Boissons &amp; desserts</button>
+    </div>
+    <div class="panneau actif" id="p-pizzas">
+      <div class="ligne"><div><strong>Margherita</strong><p>Composition (à compléter)</p></div><span class="prix">— €</span></div>
+      <div class="ligne"><div><strong>4 fromages</strong><p>Composition (à compléter)</p></div><span class="prix">— €</span></div>
+      <div class="ligne"><div><strong>Chorizo</strong><p>Composition (à compléter)</p></div><span class="prix">— €</span></div>
+      <div class="ligne"><div><strong>Autres pizzas</strong><p>(à compléter)</p></div><span class="prix">— €</span></div>
+    </div>
+    <div class="panneau" id="p-jour">
+      <div class="ligne"><div><strong>Plat du jour</strong><p>Change selon les jours (à compléter)</p></div><span class="prix">— €</span></div>
+      <div class="ligne"><div><strong>Formule du midi</strong><p>(à compléter)</p></div><span class="prix">— €</span></div>
+    </div>
+    <div class="panneau" id="p-boissons">
+      <div class="ligne"><div><strong>Boissons</strong><p>(à compléter)</p></div><span class="prix">— €</span></div>
+      <div class="ligne"><div><strong>Desserts</strong><p>(à compléter)</p></div><span class="prix">— €</span></div>
+    </div>
+    <p class="mention">Pizzas citées par les clients dans leurs avis. Carte complète et tarifs à compléter avec vous.</p>
+    <div class="photo" style="margin-top:22px;min-height:180px">Votre photo ici (une pizza sortie du four)</div>
+  </div>
+</section>
+
+<section id="avis">
+  <div class="wrap">
+    <h2><small>Ils en parlent</small>Ce que disent les clients</h2>
+    <div class="avis-grille">
+      <div class="carte-avis"><p>« Très bon petit restaurant à l'ambiance conviviale. Je recommande. »</p><div class="src">Avis Google</div></div>
+      <div class="carte-avis"><p>« Bon restaurant, des plats simples, savoureux et un accueil familial. »</p><div class="src">Avis Google</div></div>
+      <div class="carte-avis"><p>« Super pizza. La pâte à pizza est super bonne. Beaucoup de choix. »</p><div class="src">Avis Google</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="horaires" id="horaires">
+  <div class="wrap">
+    <h2>Horaires</h2>
+    <table id="table-horaires">
+      <tr data-j="1"><td>Lundi</td><td>9h00 – 14h30</td></tr>
+      <tr data-j="2"><td>Mardi</td><td>9h00 – 14h30<br>18h30 – 21h00</td></tr>
+      <tr data-j="3"><td>Mercredi</td><td>9h00 – 14h30<br>18h30 – 21h00</td></tr>
+      <tr data-j="4"><td>Jeudi</td><td>9h00 – 14h30<br>18h30 – 21h00</td></tr>
+      <tr data-j="5"><td>Vendredi</td><td>9h00 – 14h30<br>18h30 – 21h00</td></tr>
+      <tr data-j="6"><td>Samedi</td><td>9h00 – 14h00<br>18h00 – 22h00</td></tr>
+      <tr data-j="0"><td>Dimanche</td><td>Fermé</td></tr>
+    </table>
+    <p class="remarque">Horaires relevés sur Google. Une autre source n'indique pas d'ouverture le jeudi et le vendredi soir (à confirmer).</p>
+  </div>
+</section>
+
+<section id="acces">
+  <div class="wrap grille2">
+    <div class="carte-adresse">
+      <h2><small>Venir</small>Nous trouver</h2>
+      <p><strong>478 avenue Albert Einstein, 34000 Montpellier</strong></p>
+      <p style="margin-top:8px">Secteur Millénaire, côté Odysseum. Accès et stationnement (à compléter).</p>
+      <p style="margin-top:8px">📞 <a href="tel:+33467654160">04 67 65 41 60</a><br>✉️ <a href="mailto:lapassetdenis@hotmail.fr">lapassetdenis@hotmail.fr</a><br>Facebook : <a href="https://www.facebook.com/lebistrodedenis" target="_blank" rel="noopener">lebistrodedenis</a></p>
+      <div class="btns" style="margin-top:16px"><a class="btn btn-basilic" href="https://www.google.com/maps/search/?api=1&query=Le+Bistro+de+Denis+478+Avenue+Albert+Einstein+34000+Montpellier" target="_blank" rel="noopener">Ouvrir dans Google Maps</a></div>
+    </div>
+    <div class="photo">Votre photo ici<br>(la devanture)</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Le Bistro de Denis</strong> · Restaurant, pizzeria · 478 avenue Albert Einstein, Montpellier</p>
+    <p style="margin-top:6px">Maquette réalisée par Célian Khadri et Naim Bousnassel · <a href="mailto:celian.khadri@gmail.com">celian.khadri@gmail.com</a></p>
+  </div>
+</footer>
+
+<div class="barre-mobile">
+  <a class="btn btn-tomate" href="tel:+33467654160">📞 Appeler</a>
+  <a class="btn btn-basilic" href="https://www.google.com/maps/dir/?api=1&destination=Le+Bistro+de+Denis+478+Avenue+Albert+Einstein+34000+Montpellier" target="_blank" rel="noopener">📍 Itinéraire</a>
+</div>
+
+<script>
+const H={0:[],1:[[540,870]],2:[[540,870],[1110,1260]],3:[[540,870],[1110,1260]],4:[[540,870],[1110,1260]],5:[[540,870],[1110,1260]],6:[[540,840],[1080,1320]]};
+const JOURS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+function maintenantParis(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;const w={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[g('weekday')];return{j:w,m:parseInt(g('hour'))%24*60+parseInt(g('minute'))};}
+const hh=m=>Math.floor(m/60)+'h'+String(m%60).padStart(2,'0');
+function statut(){const {j,m}=maintenantParis();const pl=H[j];let txt,ouvert=false;
+ const en=pl.find(([a,b])=>m>=a&&m<b);
+ if(en){ouvert=true;txt="Aujourd'hui : ouvert jusqu'à "+hh(en[1]);}
+ else{const proch=pl.find(([a])=>m<a);if(proch)txt="Aujourd'hui : fermé pour l'instant, rouvre à "+hh(proch[0]);
+  else{for(let k=1;k<=7;k++){const d=(j+k)%7;if(H[d].length){txt="Aujourd'hui : fermé · réouverture "+(k===1?'demain':JOURS[d])+" à "+hh(H[d][0][0]);break;}}}}
+ document.getElementById('statut-texte').textContent=txt;document.getElementById('pastille').className='pastille '+(ouvert?'ouvert':'ferme');
+ document.querySelectorAll('#table-horaires tr').forEach(tr=>tr.classList.toggle('aujourdhui',+tr.dataset.j===j));}
+statut();setInterval(statut,60000);
+document.querySelectorAll('.onglets button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.onglets button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.panneau').forEach(p=>p.classList.toggle('actif',p.id==='p-'+b.dataset.p));}));
+</script>
+</body>
+</html>
