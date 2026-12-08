@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Le Jardin d'Albert – Primeur, place Albert 1er, Montpellier (maquette)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --feuille:#2F5D3A; --tomate:#C9432C; --creme:#F6F0E1; --beurre:#E9B949; --encre:#1F2A22; --bois:#B98B5A; --blanc:#FFFDF7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Work Sans',system-ui,sans-serif;background:var(--creme);color:var(--encre);line-height:1.55;overflow-x:hidden;padding-bottom:72px}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;line-height:1.15}
+a{color:inherit}
+.demo{background:var(--encre);color:var(--creme);text-align:center;font-size:.82rem;padding:.5rem 1rem}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+section{position:relative;overflow:hidden;padding:56px 0}
+/* Cagette : lattes de bois */
+.cagette{height:22px;background:repeating-linear-gradient(90deg,var(--bois) 0 54px,#a87a4b 54px 58px);border-top:3px solid #8e6438;border-bottom:3px solid #8e6438}
+header.hero{background:var(--feuille);color:var(--creme);overflow:hidden;position:relative;padding:44px 0 60px}
+.hero .ardoise{display:inline-block;background:var(--beurre);color:var(--encre);font-weight:600;font-size:.85rem;padding:.3rem .8rem;border-radius:999px;margin-bottom:14px}
+.hero h1{font-size:clamp(2.3rem,8vw,4.2rem);font-weight:800;letter-spacing:-.5px}
+.hero h1 span{color:var(--beurre)}
+.hero p.accroche{font-size:1.15rem;max-width:560px;margin:14px 0 20px}
+.note{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:18px}
+.etoiles{color:var(--beurre);font-size:1.2rem;letter-spacing:2px}
+blockquote.extrait{border-left:4px solid var(--beurre);padding:.4rem 0 .4rem 1rem;font-style:italic;max-width:560px;margin-bottom:24px;opacity:.95}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.3rem;border-radius:12px;font-weight:600;text-decoration:none;border:2px solid transparent;font-size:1rem}
+.btn-tomate{background:var(--tomate);color:#fff}
+.btn-clair{background:transparent;border-color:var(--creme);color:var(--creme)}
+.btn-vert{background:var(--feuille);color:var(--creme)}
+.feuille-deco{position:absolute;right:-40px;top:20px;width:260px;opacity:.18;pointer-events:none}
+.statut{margin-top:26px;display:inline-flex;align-items:center;gap:.7rem;background:var(--blanc);color:var(--encre);padding:.8rem 1.1rem;border-radius:14px;font-weight:500;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.pastille{width:12px;height:12px;border-radius:50%;background:#999;flex:none}
+.pastille.ouvert{background:#3c9a4c}.pastille.ferme{background:var(--tomate)}
+h2{font-size:clamp(1.7rem,5vw,2.4rem);margin-bottom:14px;color:var(--feuille)}
+h2 small{display:block;font-family:'Work Sans';font-size:.85rem;color:var(--tomate);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.grille2{display:grid;gap:28px}
+@media(min-width:820px){.grille2{grid-template-columns:1.1fr .9fr;align-items:center}}
+.photo{background:repeating-linear-gradient(45deg,#ece3cc 0 14px,#e4d9bd 14px 28px);border:2px dashed var(--bois);border-radius:18px;min-height:220px;display:flex;align-items:center;justify-content:center;color:#7b6544;font-weight:600;text-align:center;padding:1rem}
+/* Étals */
+.etals{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:640px){.etals{grid-template-columns:1fr 1fr}}
+@media(min-width:980px){.etals{grid-template-columns:repeat(4,1fr)}}
+.etal{background:var(--blanc);border-radius:16px;padding:20px;border-top:8px solid var(--feuille);box-shadow:0 3px 0 rgba(0,0,0,.06)}
+.etal:nth-child(2){border-color:var(--beurre)}.etal:nth-child(3){border-color:var(--tomate)}.etal:nth-child(4){border-color:var(--bois)}
+.etal h3{font-size:1.25rem;margin-bottom:6px}
+.etal ul{list-style:none;margin-top:10px}
+.etal li{display:flex;justify-content:space-between;border-bottom:1px dotted #cdbf9f;padding:.35rem 0;gap:10px}
+.etal li span:last-child{color:#7b6544;white-space:nowrap}
+.sources{font-size:.82rem;color:#6b6250;margin-top:14px}
+/* Onglets saison */
+.saison{background:var(--blanc)}
+.onglets{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}
+.onglets button{font:inherit;font-weight:600;border:2px solid var(--feuille);background:transparent;color:var(--feuille);padding:.5rem 1rem;border-radius:999px;cursor:pointer}
+.onglets button[aria-selected=true]{background:var(--feuille);color:var(--creme)}
+.panneau{display:none}.panneau.actif{display:block}
+.etiquettes{display:flex;flex-wrap:wrap;gap:8px}
+.etiquette{background:var(--creme);border:1px solid #ddcfae;border-radius:8px;padding:.45rem .8rem;font-weight:500}
+.avertissement{font-size:.85rem;color:#6b6250;margin-top:14px}
+/* Avis */
+.avis-grille{display:grid;gap:16px}
+@media(min-width:820px){.avis-grille{grid-template-columns:repeat(3,1fr)}}
+.carte-avis{background:var(--blanc);border-radius:16px;padding:20px;position:relative}
+.carte-avis::before{content:"“";font-family:'Fraunces';font-size:3.4rem;color:var(--beurre);position:absolute;top:-6px;left:14px;line-height:1}
+.carte-avis p{margin-top:22px;font-style:italic}
+.carte-avis .src{font-size:.82rem;color:#6b6250;margin-top:10px;font-style:normal}
+/* Horaires */
+.horaires{background:var(--feuille);color:var(--creme)}
+.horaires h2{color:var(--beurre)}
+table{width:100%;border-collapse:collapse;max-width:520px}
+td{padding:.6rem .4rem;border-bottom:1px solid rgba(246,240,225,.25)}
+td:last-child{text-align:right}
+tr.aujourdhui{background:var(--beurre);color:var(--encre);font-weight:600}
+tr.aujourdhui td:first-child::after{content:" · aujourd'hui";font-weight:500;font-size:.85rem}
+.horaires .remarque{font-size:.85rem;opacity:.85;margin-top:12px;max-width:520px}
+.acces .carte-adresse{background:var(--blanc);border-radius:16px;padding:22px}
+footer{background:var(--encre);color:var(--creme);padding:28px 0;font-size:.9rem}
+footer a{color:var(--beurre)}
+.barre-mobile{position:fixed;bottom:0;left:0;right:0;display:flex;gap:10px;padding:10px 12px;background:var(--blanc);box-shadow:0 -3px 12px rgba(0,0,0,.12);z-index:20}
+.barre-mobile a{flex:1;justify-content:center}
+@media(min-width:820px){.barre-mobile{display:none}body{padding-bottom:0}}
+@media(max-width:600px){.feuille-deco{width:150px;right:-50px;top:auto;bottom:10px;opacity:.12}}
+</style>
+</head>
+<body>
+<div class="demo">Maquette de démonstration — proposition de site, non officielle</div>
+
+<header class="hero">
+  <svg class="feuille-deco" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 10C40 40 20 110 60 170c10 15 25 20 40 20 0-60 10-110 40-150-30 35-45 80-48 140C150 160 190 90 100 10z" fill="#F6F0E1"/></svg>
+  <div class="wrap">
+    <span class="ardoise">Primeur · place Albert 1er</span>
+    <h1>Le Jardin <span>d'Albert</span></h1>
+    <p class="accroche">Fruits, légumes et bons fromages, à deux pas de chez vous, sur la place Albert 1er.</p>
+    <div class="note"><span class="etoiles" aria-hidden="true">★★★★★</span><strong>4,5 / 5</strong><span>· 39 avis Google</span></div>
+    <blockquote class="extrait">« Un marchand agréable, gentil et serviable. Que demander de plus à côté de chez soi ? »<br><small>Avis Google</small></blockquote>
+    <div class="btns">
+      <a class="btn btn-tomate" href="tel:+33617422279">📞 Appeler</a>
+      <a class="btn btn-clair" href="https://www.google.com/maps/dir/?api=1&destination=Le+Jardin+d'Albert+4+Place+Albert+1er+34090+Montpellier" target="_blank" rel="noopener">📍 Itinéraire</a>
+    </div>
+    <div class="statut" id="statut"><span class="pastille" id="pastille"></span><span id="statut-texte">Aujourd'hui : calcul en cours…</span></div>
+  </div>
+</header>
+<div class="cagette" aria-hidden="true"></div>
+
+<section id="presentation">
+  <div class="wrap grille2">
+    <div>
+      <h2><small>La boutique</small>Le primeur du quartier</h2>
+      <p>(Texte d'exemple, à valider avec vous.) Une petite boutique de quartier où l'on prend le temps de choisir. Fruits et légumes sélectionnés, quelques produits bio, des fromages et des soupes faites maison : de quoi faire son petit marché sans traverser la ville.</p>
+      <p style="margin-top:12px">Vos clients parlent surtout de la qualité des produits et de l'accueil : un commerçant poli, serviable, qui connaît ce qu'il vend.</p>
+    </div>
+    <div class="photo">Votre photo ici<br>(la devanture ou l'étal)</div>
+  </div>
+</section>
+
+<section id="etals" style="padding-top:0">
+  <div class="wrap">
+    <h2><small>En boutique</small>Les quatre coins de l'étal</h2>
+    <div class="etals">
+      <div class="etal"><h3>Fruits &amp; légumes</h3><p>Sélection selon l'arrivage, dont des produits bio.</p><ul><li><span>Produits du moment</span><span>— €</span></li><li><span>(à compléter)</span><span>— €</span></li></ul></div>
+      <div class="etal"><h3>Fromages</h3><p>Les « bons fromages » reviennent souvent dans les avis.</p><ul><li><span>Roquefort</span><span>— €</span></li><li><span>(à compléter)</span><span>— €</span></li></ul></div>
+      <div class="etal"><h3>Soupes maison</h3><p>Des soupes faites maison, prêtes à réchauffer.</p><ul><li><span>Soupe du moment</span><span>— €</span></li><li><span>(à compléter)</span><span>— €</span></li></ul></div>
+      <div class="etal"><h3>Épicerie</h3><p>Quelques produits choisis pour compléter le panier.</p><ul><li><span>Saucisse à la perche</span><span>— €</span></li><li><span>(à compléter)</span><span>— €</span></li></ul></div>
+    </div>
+    <p class="sources">Produits cités par des clients dans leurs avis. Liste et tarifs à compléter avec vous.</p>
+  </div>
+</section>
+
+<section class="saison" id="saison">
+  <div class="wrap">
+    <h2><small>Le petit guide</small>Qu'est-ce qui est de saison ?</h2>
+    <p>Un repère général pour savoir quoi chercher selon la période. L'arrivage du jour, lui, se découvre en boutique.</p>
+    <div class="onglets" role="tablist">
+      <button role="tab" data-p="hiver">Hiver</button>
+      <button role="tab" data-p="printemps">Printemps</button>
+      <button role="tab" data-p="ete">Été</button>
+      <button role="tab" data-p="automne">Automne</button>
+    </div>
+    <div class="panneau" id="p-hiver"><div class="etiquettes"><span class="etiquette">Poireau</span><span class="etiquette">Chou</span><span class="etiquette">Carotte</span><span class="etiquette">Endive</span><span class="etiquette">Courge</span><span class="etiquette">Clémentine</span><span class="etiquette">Orange</span><span class="etiquette">Kiwi</span><span class="etiquette">Pomme</span><span class="etiquette">Poire</span></div></div>
+    <div class="panneau" id="p-printemps"><div class="etiquettes"><span class="etiquette">Asperge</span><span class="etiquette">Petit pois</span><span class="etiquette">Radis</span><span class="etiquette">Artichaut</span><span class="etiquette">Épinard</span><span class="etiquette">Fraise</span><span class="etiquette">Rhubarbe</span></div></div>
+    <div class="panneau" id="p-ete"><div class="etiquettes"><span class="etiquette">Tomate</span><span class="etiquette">Courgette</span><span class="etiquette">Aubergine</span><span class="etiquette">Poivron</span><span class="etiquette">Melon</span><span class="etiquette">Pêche</span><span class="etiquette">Abricot</span><span class="etiquette">Figue</span></div></div>
+    <div class="panneau" id="p-automne"><div class="etiquettes"><span class="etiquette">Potiron</span><span class="etiquette">Champignons</span><span class="etiquette">Céleri</span><span class="etiquette">Betterave</span><span class="etiquette">Raisin</span><span class="etiquette">Pomme</span><span class="etiquette">Poire</span><span class="etiquette">Coing</span></div></div>
+    <p class="avertissement">Repère indicatif, pas la liste de ce qui est en boutique. (À adapter avec vous.)</p>
+  </div>
+</section>
+
+<section id="avis">
+  <div class="wrap">
+    <h2><small>Ils en parlent</small>Ce que disent les clients</h2>
+    <div class="avis-grille">
+      <div class="carte-avis"><p>Jamais déçu par la qualité des fruits et légumes, c'est incroyable !</p><div class="src">Avis Google</div></div>
+      <div class="carte-avis"><p>Commerçant très agréable, poli, serviable. Produits de qualité.</p><div class="src">Avis Google</div></div>
+      <div class="carte-avis"><p>De nombreux et excellents produits : soupes faites maison, saucisse à la perche et roquefort de qualité…</p><div class="src">Avis Google</div></div>
+    </div>
+    <div class="grille2" style="margin-top:28px">
+      <div class="photo">Votre photo ici<br>(les fromages)</div>
+      <div class="photo">Votre photo ici<br>(les soupes maison)</div>
+    </div>
+  </div>
+</section>
+
+<section class="horaires" id="horaires">
+  <div class="wrap">
+    <h2>Horaires</h2>
+    <table id="table-horaires">
+      <tr data-j="1"><td>Lundi</td><td>8h30 – 19h15</td></tr>
+      <tr data-j="2"><td>Mardi</td><td>8h30 – 19h15</td></tr>
+      <tr data-j="3"><td>Mercredi</td><td>8h30 – 19h15</td></tr>
+      <tr data-j="4"><td>Jeudi</td><td>8h30 – 19h15</td></tr>
+      <tr data-j="5"><td>Vendredi</td><td>8h30 – 19h15</td></tr>
+      <tr data-j="6"><td>Samedi</td><td>9h30 – 13h00</td></tr>
+      <tr data-j="0"><td>Dimanche</td><td>Fermé</td></tr>
+    </table>
+    <p class="remarque">Horaires relevés sur Google. Une autre source indique une fermeture à 19h30 en semaine (à confirmer).</p>
+  </div>
+</section>
+
+<section class="acces" id="acces">
+  <div class="wrap grille2">
+    <div class="carte-adresse">
+      <h2><small>Venir</small>Nous trouver</h2>
+      <p><strong>4 place Albert 1er, 34090 Montpellier</strong></p>
+      <p style="margin-top:8px">Sur la place Albert 1er, desservie par le tram (arrêt et ligne à confirmer).</p>
+      <p style="margin-top:8px">📞 <a href="tel:+33617422279">06 17 42 22 79</a><br>✉️ <a href="mailto:contact.lejardindalbert@gmail.com">contact.lejardindalbert@gmail.com</a><br>Facebook : <a href="https://www.facebook.com/jardindalbert" target="_blank" rel="noopener">jardindalbert</a></p>
+      <div class="btns" style="margin-top:16px"><a class="btn btn-vert" href="https://www.google.com/maps/search/?api=1&query=Le+Jardin+d'Albert+4+Place+Albert+1er+34090+Montpellier" target="_blank" rel="noopener">Ouvrir dans Google Maps</a></div>
+    </div>
+    <div class="photo">Votre photo ici<br>(la place, la devanture)</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Le Jardin d'Albert</strong> · Primeur · 4 place Albert 1er, Montpellier</p>
+    <p style="margin-top:6px">Maquette réalisée par Célian Khadri et Naim Bousnassel · <a href="mailto:celian.khadri@gmail.com">celian.khadri@gmail.com</a></p>
+  </div>
+</footer>
+
+<div class="barre-mobile">
+  <a class="btn btn-tomate" href="tel:+33617422279">📞 Appeler</a>
+  <a class="btn btn-vert" href="https://www.google.com/maps/dir/?api=1&destination=Le+Jardin+d'Albert+4+Place+Albert+1er+34090+Montpellier" target="_blank" rel="noopener">📍 Itinéraire</a>
+</div>
+
+<script>
+// Horaires en minutes [ouverture, fermeture], 0 = dimanche
+const H={0:[],1:[[510,1155]],2:[[510,1155]],3:[[510,1155]],4:[[510,1155]],5:[[510,1155]],6:[[570,780]]};
+const JOURS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+function maintenantParis(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;const w={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[g('weekday')];return{j:w,m:parseInt(g('hour'))%24*60+parseInt(g('minute'))};}
+const hh=m=>Math.floor(m/60)+'h'+String(m%60).padStart(2,'0');
+function statut(){const {j,m}=maintenantParis();const pl=H[j];let txt,ouvert=false;
+ const en=pl.find(([a,b])=>m>=a&&m<b);
+ if(en){ouvert=true;txt="Aujourd'hui : ouvert jusqu'à "+hh(en[1]);}
+ else{const proch=pl.find(([a])=>m<a);if(proch)txt="Aujourd'hui : fermé pour l'instant, ouvre à "+hh(proch[0]);
+  else{for(let k=1;k<=7;k++){const d=(j+k)%7;if(H[d].length){txt="Aujourd'hui : fermé · réouverture "+(k===1?'demain':JOURS[d])+" à "+hh(H[d][0][0]);break;}}}}
+ document.getElementById('statut-texte').textContent=txt;document.getElementById('pastille').className='pastille '+(ouvert?'ouvert':'ferme');
+ document.querySelectorAll('#table-horaires tr').forEach(tr=>tr.classList.toggle('aujourdhui',+tr.dataset.j===j));}
+statut();setInterval(statut,60000);
+// Onglets saison : saison courante par défaut
+const mois=new Date().getMonth();const sDef=mois<2||mois===11?'hiver':mois<5?'printemps':mois<8?'ete':'automne';
+function ouvrir(s){document.querySelectorAll('.onglets button').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===s));document.querySelectorAll('.panneau').forEach(p=>p.classList.toggle('actif',p.id==='p-'+s));}
+document.querySelectorAll('.onglets button').forEach(b=>b.addEventListener('click',()=>ouvrir(b.dataset.p)));ouvrir(sDef);
+</script>
+</body>
+</html>
