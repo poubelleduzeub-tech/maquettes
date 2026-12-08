@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ty Breton Crêperie · Palavas-les-Flots (maquette)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --marine:#1f2f4f;
+  --ecru:#f7ecd6;
+  --sarrasin:#8b5a2b;
+  --caramel:#c8553d;
+  --mer:#3d8b8a;
+  --blanc:#fffdf8;
+  --texte:#2a2420;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Work Sans',system-ui,sans-serif;color:var(--texte);background:var(--ecru);line-height:1.55;overflow-x:hidden;padding-bottom:72px}
+h1,h2,h3{font-family:'Bree Serif',Georgia,serif;font-weight:400;line-height:1.15;color:var(--marine)}
+a{color:inherit}
+.demo{background:var(--caramel);color:#fff;text-align:center;font-size:.85rem;padding:.5rem 1rem;font-weight:600}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+section{position:relative;overflow:hidden;padding:56px 0}
+/* marinière */
+.mariniere{height:22px;background:repeating-linear-gradient(180deg,var(--marine) 0 5px,var(--blanc) 5px 11px)}
+header.hero{position:relative;overflow:hidden;background:var(--marine);color:var(--ecru);padding:48px 0 64px}
+.hero h1{color:var(--ecru);font-size:clamp(2.2rem,8vw,4rem)}
+.hero .kicker{text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;color:#f2c9a5;font-weight:600;margin-bottom:.6rem}
+.hero p.accroche{font-size:1.15rem;max-width:34rem;margin:.9rem 0 1.4rem}
+.note{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:.35rem .9rem;font-weight:600}
+.note .etoiles{color:#f4b860;letter-spacing:.1em}
+.avis-hero{margin-top:1.4rem;font-family:'Bree Serif',serif;font-size:1.2rem;color:#f2c9a5;max-width:30rem}
+.avis-hero small{display:block;font-family:'Work Sans',sans-serif;font-size:.8rem;color:#c9cfdc;margin-top:.3rem}
+.crepe{position:absolute;right:-60px;top:30px;width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle at 40% 40%,#e9b877 0 20%,#d39a55 21% 23%,#e3ad69 24% 44%,#c98c48 45% 47%,#ddb070 48% 70%,#b97b3d 71% 73%,#d9a865 74%);
+  opacity:.9;box-shadow:0 0 0 10px rgba(255,255,255,.06)}
+.boutons{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.btn{display:inline-flex;align-items:center;gap:.45rem;padding:.8rem 1.2rem;border-radius:12px;font-weight:600;text-decoration:none;border:2px solid transparent;font-size:1rem}
+.btn-primaire{background:var(--caramel);color:#fff}
+.btn-secondaire{background:transparent;color:var(--ecru);border-color:var(--ecru)}
+.btn-clair{background:var(--marine);color:#fff}
+.statut{margin-top:1.6rem;display:inline-block;background:var(--blanc);color:var(--texte);border-radius:14px;padding:.8rem 1rem;border-left:6px solid var(--mer);max-width:100%}
+.statut strong{color:var(--marine)}
+.statut.ferme{border-left-color:var(--caramel)}
+.grid2{display:grid;gap:28px}
+@media(min-width:800px){.grid2{grid-template-columns:1fr 1fr}}
+.carte-bloc{background:var(--blanc);border-radius:18px;padding:24px;box-shadow:0 6px 24px rgba(31,47,79,.08)}
+.photo{border:2px dashed #b9a483;border-radius:16px;min-height:180px;display:flex;align-items:center;justify-content:center;color:#8a7658;background:repeating-linear-gradient(45deg,#f1e2c4 0 12px,#f5e8cf 12px 24px);font-weight:600;text-align:center;padding:1rem}
+h2{font-size:clamp(1.7rem,5vw,2.4rem);margin-bottom:.8rem}
+h2 .petit{display:block;font-family:'Work Sans',sans-serif;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--caramel);margin-bottom:.3rem}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
+.tab{border:2px solid var(--marine);background:transparent;color:var(--marine);padding:.5rem 1rem;border-radius:999px;font-family:inherit;font-weight:600;cursor:pointer;font-size:.95rem}
+.tab[aria-selected="true"]{background:var(--marine);color:#fff}
+.panel{display:none}
+.panel.actif{display:block}
+.plat{display:flex;justify-content:space-between;gap:1rem;padding:.75rem 0;border-bottom:1px dotted #c9b48f}
+.plat span:last-child{white-space:nowrap;color:var(--sarrasin);font-weight:600}
+.compose{background:var(--sarrasin);color:var(--ecru)}
+.compose h2{color:var(--ecru)}
+.compose h2 .petit{color:#f2c9a5}
+.etapes{display:grid;gap:16px;margin-top:1.2rem;counter-reset:e}
+@media(min-width:800px){.etapes{grid-template-columns:repeat(3,1fr)}}
+.etape{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:18px;position:relative}
+.etape::before{counter-increment:e;content:counter(e);display:inline-flex;width:36px;height:36px;border-radius:50%;background:var(--ecru);color:var(--sarrasin);font-family:'Bree Serif',serif;font-size:1.2rem;align-items:center;justify-content:center;margin-bottom:.6rem}
+.compose .mariniere-v{position:absolute;right:0;top:0;bottom:0;width:26px;background:repeating-linear-gradient(90deg,var(--ecru) 0 5px,transparent 5px 11px);opacity:.25}
+.avis-liste{display:grid;gap:16px}
+@media(min-width:800px){.avis-liste{grid-template-columns:repeat(3,1fr)}}
+blockquote{background:var(--blanc);border-radius:16px;padding:20px;border-top:5px solid var(--mer);font-size:1.02rem}
+blockquote cite{display:block;margin-top:.6rem;font-style:normal;font-size:.8rem;color:#6b6258}
+table.horaires{width:100%;border-collapse:collapse}
+.horaires td{padding:.6rem .4rem;border-bottom:1px solid #e6d6b8}
+.horaires td:last-child{text-align:right}
+.horaires tr.aujourdhui td{background:var(--marine);color:#fff;font-weight:600}
+.horaires tr.aujourdhui td:first-child{border-radius:10px 0 0 10px}
+.horaires tr.aujourdhui td:last-child{border-radius:0 10px 10px 0}
+.remarque{font-size:.85rem;color:#6b6258;margin-top:.8rem}
+.galerie{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+@media(min-width:800px){.galerie{grid-template-columns:repeat(4,1fr)}}
+.galerie .photo{min-height:130px;font-size:.85rem}
+footer{background:var(--marine);color:#c9cfdc;padding:28px 0;font-size:.9rem}
+footer strong{color:var(--ecru)}
+.barre{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 12px;background:var(--blanc);box-shadow:0 -4px 18px rgba(0,0,0,.12);z-index:20}
+.barre a{flex:1;justify-content:center}
+@media(min-width:800px){.barre{display:none}body{padding-bottom:0}}
+@media(max-width:600px){.crepe{width:190px;height:190px;right:-80px;top:auto;bottom:-70px;opacity:.45}}
+</style>
+</head>
+<body>
+<div class="demo">Maquette de démonstration — proposition de site, non officielle</div>
+
+<header class="hero">
+  <div class="crepe" aria-hidden="true"></div>
+  <div class="wrap" style="position:relative">
+    <p class="kicker">Crêperie · Palavas-les-Flots</p>
+    <h1>Ty Breton Crêperie</h1>
+    <p class="accroche">Galettes de sarrasin et crêpes sucrées, à deux pas de la mer, boulevard Maréchal Foch.</p>
+    <span class="note"><span class="etoiles">★★★★★</span> 4,7 / 5 · 646 avis Google</span>
+    <p class="avis-hero">« Un petit coin de Bretagne en bord de Méditerranée. »<small>Avis client (Sluurpy)</small></p>
+    <div class="boutons">
+      <a class="btn btn-primaire" href="tel:+33623638096">📞 Appeler pour réserver</a>
+      <a class="btn btn-secondaire" href="https://www.google.com/maps/dir/?api=1&destination=Ty+Breton+Cr%C3%AAperie+3+Bd+Mar%C3%A9chal+Foch+34250+Palavas-les-Flots" target="_blank" rel="noopener">📍 Itinéraire</a>
+    </div>
+    <div class="statut" id="statut"><strong>Aujourd'hui :</strong> <span id="statut-texte">calcul en cours…</span></div>
+  </div>
+</header>
+<div class="mariniere" aria-hidden="true"></div>
+
+<section id="presentation">
+  <div class="wrap grid2">
+    <div>
+      <h2><span class="petit">La crêperie</span>Un bout de Bretagne à Palavas</h2>
+      <p>Texte d'exemple : chez Ty Breton, on vient pour une galette de sarrasin bien dorée ou une crêpe sucrée, en salle ou en terrasse, avant ou après une balade au bord de l'eau.</p>
+      <p style="margin-top:.8rem">Ce texte sera remplacé par votre propre présentation : votre histoire, vos produits, ce qui vous tient à cœur. (à compléter)</p>
+      <p style="margin-top:.8rem"><strong>Sur place :</strong> terrasse · animaux acceptés · Wi-Fi · carte bancaire et espèces <span style="color:#6b6258">(infos Office de tourisme, à confirmer)</span></p>
+    </div>
+    <div class="photo">Votre photo ici<br>(la devanture ou la terrasse)</div>
+  </div>
+</section>
+
+<section id="carte" style="background:var(--blanc)">
+  <div class="wrap">
+    <h2><span class="petit">La carte</span>Galettes, crêpes et douceurs</h2>
+    <p>Quelques recettes citées par vos clients. Prix et carte complète à compléter.</p>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-cible="p-galettes">Galettes salées</button>
+      <button class="tab" role="tab" aria-selected="false" data-cible="p-crepes">Crêpes sucrées</button>
+      <button class="tab" role="tab" aria-selected="false" data-cible="p-glaces">Glaces</button>
+    </div>
+    <div class="panel actif" id="p-galettes">
+      <div class="plat"><span>Crêpe Ty-bretonne</span><span>— €</span></div>
+      <div class="plat"><span>Complète plus lardons</span><span>— €</span></div>
+      <div class="plat"><span>Forestière</span><span>— €</span></div>
+      <div class="plat"><span>Aux Saint-Jacques</span><span>— €</span></div>
+      <div class="plat"><span>Aux sardines</span><span>— €</span></div>
+      <div class="plat"><span>Réunionnaise</span><span>— €</span></div>
+      <div class="plat"><span>Crêpe burger</span><span>— €</span></div>
+      <div class="plat"><span>Autres recettes (à compléter)</span><span>— €</span></div>
+    </div>
+    <div class="panel" id="p-crepes">
+      <div class="plat"><span>Caramel au beurre salé</span><span>— €</span></div>
+      <div class="plat"><span>Chocolat</span><span>— €</span></div>
+      <div class="plat"><span>Nutella</span><span>— €</span></div>
+      <div class="plat"><span>Autres recettes (à compléter)</span><span>— €</span></div>
+    </div>
+    <div class="panel" id="p-glaces">
+      <div class="plat"><span>Glace barbe à papa</span><span>— €</span></div>
+      <div class="plat"><span>Autres parfums (à compléter)</span><span>— €</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="compose" id="composer">
+  <div class="mariniere-v" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2><span class="petit">À votre goût</span>Composez votre galette</h2>
+    <p>Vos clients le racontent : on peut créer sa propre galette en choisissant jusqu'à 3 ingrédients. Mode d'emploi :</p>
+    <div class="etapes">
+      <div class="etape"><h3 style="color:var(--ecru)">Choisissez la base</h3><p>Une galette de sarrasin. (Détails à compléter.)</p></div>
+      <div class="etape"><h3 style="color:var(--ecru)">Ajoutez 3 ingrédients</h3><p>Liste des ingrédients disponibles : (à compléter)</p></div>
+      <div class="etape"><h3 style="color:var(--ecru)">Finissez en douceur</h3><p>Une crêpe sucrée ou une glace pour le dessert.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="avis">
+  <div class="wrap">
+    <h2><span class="petit">Ils en parlent</span>Ce que disent vos clients</h2>
+    <div class="avis-liste">
+      <blockquote>« La galette au sarrasin est excellente, bon choix de recettes proposées à la carte. »<cite>Avis Google</cite></blockquote>
+      <blockquote>« Les produits sont de qualité. Tout est fait Maison. »<cite>Avis Google</cite></blockquote>
+      <blockquote>« Service rapide et agréable. »<cite>Avis Google</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="photos" style="background:var(--blanc)">
+  <div class="wrap">
+    <h2><span class="petit">En images</span>La crêperie en photos</h2>
+    <div class="galerie">
+      <div class="photo">Votre photo ici<br>(une galette)</div>
+      <div class="photo">Votre photo ici<br>(une crêpe sucrée)</div>
+      <div class="photo">Votre photo ici<br>(la salle)</div>
+      <div class="photo">Votre photo ici<br>(la terrasse)</div>
+    </div>
+  </div>
+</section>
+
+<section id="infos">
+  <div class="wrap grid2">
+    <div class="carte-bloc">
+      <h2><span class="petit">Horaires</span>Quand venir ?</h2>
+      <table class="horaires" id="table-horaires"></table>
+      <p class="remarque">Horaires relevés sur Google, à confirmer : d'autres sources indiquent des horaires différents et une ouverture du 1er février au 31 décembre.</p>
+    </div>
+    <div class="carte-bloc">
+      <h2><span class="petit">Accès</span>Nous trouver</h2>
+      <p><strong>3 boulevard Maréchal Foch<br>34250 Palavas-les-Flots</strong></p>
+      <p style="margin-top:.7rem">En bus depuis Montpellier : lignes Montpellier – Palavas, arrêt « Palavas-les-Flots – Quatre Canaux », puis moins de 20 minutes à pied (source : Office de tourisme).</p>
+      <p style="margin-top:.7rem">Stationnement : (à compléter)</p>
+      <p style="margin-top:.7rem">📞 <a href="tel:+33623638096">06 23 63 80 96</a></p>
+      <div class="boutons">
+        <a class="btn btn-clair" href="https://www.google.com/maps/search/?api=1&query=Ty+Breton+Cr%C3%AAperie+3+Bd+Mar%C3%A9chal+Foch+34250+Palavas-les-Flots" target="_blank" rel="noopener">Voir sur Google Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="mariniere" aria-hidden="true"></div>
+<footer>
+  <div class="wrap">
+    <p><strong>Ty Breton Crêperie</strong> · 3 bd Maréchal Foch, 34250 Palavas-les-Flots · 06 23 63 80 96</p>
+    <p style="margin-top:.4rem">Maquette réalisée par Célian Khadri et Naim Bousnassel. Site non officiel, contenu à valider avec la crêperie.</p>
+  </div>
+</footer>
+
+<nav class="barre" aria-label="Actions rapides">
+  <a class="btn btn-primaire" href="tel:+33623638096">📞 Appeler</a>
+  <a class="btn btn-clair" href="https://www.google.com/maps/dir/?api=1&destination=Ty+Breton+Cr%C3%AAperie+3+Bd+Mar%C3%A9chal+Foch+34250+Palavas-les-Flots" target="_blank" rel="noopener">📍 Itinéraire</a>
+</nav>
+
+<script>
+(function(){
+  // 0 = dimanche ... 6 = samedi ; créneaux en minutes
+  var H = {
+    1: [],
+    2: [[720,810],[1140,1260]],
+    3: [[720,810],[1140,1260]],
+    4: [[720,810],[1140,1260]],
+    5: [[720,810],[1140,1260]],
+    6: [[720,840],[1140,1320]],
+    0: [[720,840],[1140,1230]]
+  };
+  var noms = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+  var ordre = [1,2,3,4,5,6,0];
+  function hh(m){var h=Math.floor(m/60),mn=m%60;return h+'h'+(mn<10?'0':'')+mn;}
+  function txt(c){return c.length?c.map(function(s){return hh(s[0])+' – '+hh(s[1]);}).join(' / '):'Fermé';}
+  var p = new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',weekday:'long',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+  var jourTxt='',h=0,m=0;
+  p.forEach(function(x){if(x.type==='weekday')jourTxt=x.value;if(x.type==='hour')h=parseInt(x.value,10)%24;if(x.type==='minute')m=parseInt(x.value,10);});
+  var jour = noms.map(function(n){return n.toLowerCase();}).indexOf(jourTxt.toLowerCase());
+  var now = h*60+m;
+  var t = document.getElementById('table-horaires');
+  ordre.forEach(function(d){
+    var tr=document.createElement('tr'); if(d===jour) tr.className='aujourdhui';
+    tr.innerHTML='<td>'+noms[d]+(d===jour?' (aujourd\'hui)':'')+'</td><td>'+txt(H[d])+'</td>';
+    t.appendChild(tr);
+  });
+  var c = H[jour]||[], ouvert=false, suite=null;
+  c.forEach(function(s){ if(now>=s[0]&&now<s[1]) ouvert=s; else if(now<s[0]&&!suite) suite=s; });
+  var el=document.getElementById('statut-texte'), box=document.getElementById('statut');
+  if(ouvert){ el.textContent='ouvert jusqu\'à '+hh(ouvert[1]); }
+  else { box.classList.add('ferme'); el.textContent = suite ? 'fermé pour le moment, réouverture à '+hh(suite[0]) : (c.length?'fermé, la journée est terminée':'fermé aujourd\'hui'); }
+  document.querySelectorAll('.tab').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected','false');});
+      document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('actif');});
+      b.setAttribute('aria-selected','true');
+      document.getElementById(b.dataset.cible).classList.add('actif');
+    });
+  });
+})();
+</script>
+</body>
+</html>
