@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Café Solo – Torréfacteur rue Saint-Guilhem, Montpellier (maquette)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --espresso:#2b1a12;
+  --creme:#f4ead9;
+  --porcelaine:#2f4f86;
+  --cuivre:#b5652b;
+  --lait:#fffaf2;
+  --texte:#3a2a20;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Karla',system-ui,sans-serif;color:var(--texte);background:var(--creme);line-height:1.6;padding-bottom:76px;overflow-x:hidden}
+h1,h2,h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;color:var(--espresso);line-height:1.15}
+a{color:inherit}
+.demo{background:var(--porcelaine);color:#fff;text-align:center;font-size:.85rem;padding:8px 14px;font-weight:600;letter-spacing:.02em}
+section,header,footer{position:relative;overflow:hidden}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* En-tête */
+header.hero{background:var(--espresso);color:var(--creme);padding:56px 0 64px}
+header.hero h1{color:var(--creme);font-size:clamp(2.6rem,9vw,4.6rem)}
+header.hero h1 em{color:#e9b98d;font-style:italic}
+.surtitre{text-transform:uppercase;letter-spacing:.18em;font-size:.78rem;color:#e9b98d;font-weight:700;margin-bottom:12px}
+.accroche{font-size:1.15rem;max-width:540px;margin:16px 0 22px;color:#f0e2cc}
+.note{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);padding:6px 14px;border-radius:999px;font-weight:700}
+.note .etoiles{color:#f2b544;letter-spacing:2px}
+blockquote.une{margin:24px 0 28px;max-width:540px;font-family:'DM Serif Display',serif;font-style:italic;font-size:1.25rem;color:#fff;border-left:3px solid var(--cuivre);padding-left:16px}
+blockquote.une cite{display:block;font-family:'Karla',sans-serif;font-style:normal;font-size:.85rem;color:#d8c6ad;margin-top:6px}
+.boutons{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;text-decoration:none;font-weight:700;font-size:1rem;border:2px solid transparent}
+.btn-plein{background:var(--cuivre);color:#fff}
+.btn-plein:hover{background:#9c5523}
+.btn-ligne{border-color:var(--creme);color:var(--creme)}
+.btn-ligne.sombre{border-color:var(--espresso);color:var(--espresso)}
+/* tasse porcelaine décorative */
+.tasse{position:absolute;right:-30px;bottom:-20px;width:300px;opacity:.9;pointer-events:none}
+.grains{position:absolute;top:30px;right:40px;width:120px;opacity:.35;pointer-events:none}
+
+/* Statut */
+.statut-bloc{margin-top:-30px;position:relative;z-index:2}
+.statut{background:var(--lait);border-radius:16px;padding:18px 22px;box-shadow:0 10px 30px rgba(43,26,18,.15);display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;border-top:4px solid var(--porcelaine)}
+.pastille{width:12px;height:12px;border-radius:50%;background:#999;flex:none}
+.ouvert .pastille{background:#3c9a5f;box-shadow:0 0 0 4px rgba(60,154,95,.2)}
+.ferme .pastille{background:#c0443a;box-shadow:0 0 0 4px rgba(192,68,58,.18)}
+.statut strong{font-size:1.1rem;color:var(--espresso)}
+.statut span.detail{color:#6b5546}
+
+section.bloc{padding:64px 0}
+section.bloc h2{font-size:clamp(1.9rem,6vw,2.6rem);margin-bottom:14px}
+.filet{display:block;width:70px;height:10px;margin-bottom:18px}
+.intro{display:grid;gap:28px;grid-template-columns:1fr}
+.photo{background:repeating-linear-gradient(45deg,#e7d8c0,#e7d8c0 12px,#efe3d0 12px,#efe3d0 24px);border:2px dashed #c9b392;border-radius:14px;min-height:220px;display:flex;align-items:center;justify-content:center;color:#8a6f55;font-weight:700;text-align:center;padding:20px}
+.chiffres{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}
+.chiffre{background:var(--lait);border-radius:12px;padding:12px 16px;border-left:4px solid var(--cuivre)}
+.chiffre b{display:block;font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--espresso);font-weight:400}
+
+/* Carte */
+.carte{background:var(--lait)}
+.onglets{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}
+.onglet{font:inherit;font-weight:700;padding:10px 18px;border-radius:999px;border:2px solid var(--porcelaine);background:transparent;color:var(--porcelaine);cursor:pointer}
+.onglet[aria-selected="true"]{background:var(--porcelaine);color:#fff}
+.panneau{display:none}
+.panneau.actif{display:block}
+.ligne{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px dotted #c9b392}
+.ligne small{display:block;color:#7b6452}
+.prix{font-weight:700;color:var(--cuivre);white-space:nowrap}
+.remarque{font-size:.9rem;color:#7b6452;margin-top:14px}
+
+/* Accès */
+.acces{background:var(--porcelaine);color:#fff}
+.acces h2{color:#fff}
+.etapes{list-style:none;display:grid;gap:14px;margin-top:20px;counter-reset:e}
+.etapes li{background:rgba(255,255,255,.1);border-radius:12px;padding:16px 18px 16px 58px;position:relative;counter-increment:e}
+.etapes li::before{content:counter(e);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--creme);color:var(--porcelaine);font-weight:700;display:flex;align-items:center;justify-content:center}
+.motif{position:absolute;inset:auto -40px -40px auto;width:220px;opacity:.15;pointer-events:none}
+
+/* Avis */
+.avis{display:grid;gap:18px;grid-template-columns:1fr}
+.avis blockquote{background:var(--lait);border-radius:14px;padding:22px;font-size:1.05rem;position:relative}
+.avis blockquote::before{content:"“";font-family:'DM Serif Display',serif;font-size:4rem;color:var(--cuivre);position:absolute;top:-10px;left:14px;opacity:.5}
+.avis blockquote p{position:relative}
+.avis cite{display:block;margin-top:10px;font-style:normal;font-size:.85rem;color:#7b6452}
+
+/* Horaires */
+.horaires-grille{display:grid;gap:28px;grid-template-columns:1fr}
+table{width:100%;border-collapse:collapse;background:var(--lait);border-radius:14px;overflow:hidden}
+td{padding:12px 16px;border-bottom:1px solid #eadbc4}
+tr.auj td{background:#fbe6d2;font-weight:700;color:var(--espresso)}
+tr.auj td:first-child::after{content:" · aujourd'hui";font-weight:400;font-size:.85rem;color:var(--cuivre)}
+.adresse{background:var(--lait);border-radius:14px;padding:22px}
+.adresse p{margin-bottom:14px}
+
+footer{background:var(--espresso);color:#d8c6ad;padding:36px 0 30px;font-size:.92rem}
+footer strong{color:var(--creme);font-family:'DM Serif Display',serif;font-weight:400;font-size:1.4rem}
+footer p{margin-top:8px}
+
+/* Barre mobile */
+.barre{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 12px;background:rgba(43,26,18,.97);z-index:50}
+.barre a{flex:1;text-align:center;padding:13px 10px;border-radius:12px;text-decoration:none;font-weight:700}
+.barre .a1{background:var(--cuivre);color:#fff}
+.barre .a2{background:var(--creme);color:var(--espresso)}
+
+@media (max-width:640px){
+  .tasse{width:170px;right:-40px;bottom:-30px;opacity:.35}
+  .grains{width:70px;right:10px;top:14px}
+}
+@media (min-width:800px){
+  body{padding-bottom:0}
+  .barre{display:none}
+  .intro{grid-template-columns:1.2fr 1fr;align-items:center}
+  .avis{grid-template-columns:repeat(3,1fr)}
+  .horaires-grille{grid-template-columns:1fr 1fr}
+  .etapes{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<div class="demo">Maquette de démonstration — proposition de site, non officielle</div>
+
+<header class="hero">
+  <svg class="grains" viewBox="0 0 120 120" aria-hidden="true">
+    <g fill="#e9b98d">
+      <ellipse cx="35" cy="40" rx="18" ry="26" transform="rotate(-30 35 40)"/>
+      <ellipse cx="85" cy="75" rx="16" ry="23" transform="rotate(25 85 75)"/>
+    </g>
+    <g stroke="#2b1a12" stroke-width="3" fill="none">
+      <path d="M28 18 C42 32 30 50 42 64" transform="rotate(-30 35 40)"/>
+      <path d="M80 55 C92 68 78 82 90 96" transform="rotate(25 85 75)"/>
+    </g>
+  </svg>
+  <svg class="tasse" viewBox="0 0 300 220" aria-hidden="true">
+    <ellipse cx="140" cy="200" rx="130" ry="16" fill="#f4ead9" opacity=".25"/>
+    <path d="M40 70 h190 v40 c0 55 -40 85 -95 85 s-95 -30 -95 -85z" fill="#f4ead9"/>
+    <path d="M230 90 c40 0 40 55 -5 60" stroke="#f4ead9" stroke-width="12" fill="none"/>
+    <g stroke="#2f4f86" stroke-width="3" fill="none">
+      <path d="M55 95 q20 -14 40 0 t40 0 t40 0 t40 0"/>
+      <path d="M62 120 q18 -12 36 0 t36 0 t36 0 t36 0"/>
+      <circle cx="90" cy="150" r="9"/><circle cx="135" cy="160" r="9"/><circle cx="180" cy="150" r="9"/>
+    </g>
+    <ellipse cx="135" cy="70" rx="95" ry="12" fill="#6b3f22"/>
+    <path d="M110 45 c-10 -15 10 -20 0 -38 M140 45 c-10 -15 10 -20 0 -38 M170 45 c-10 -15 10 -20 0 -38" stroke="#f4ead9" stroke-width="3" fill="none" opacity=".5"/>
+  </svg>
+  <div class="wrap">
+    <p class="surtitre">Torréfacteur · Écusson · Montpellier</p>
+    <h1>Café <em>Solo</em></h1>
+    <p class="accroche">Le café torréfié rue Saint-Guilhem, à déguster sur place, en terrasse, ou à emporter en grains.</p>
+    <span class="note"><span class="etoiles">★★★★★</span> 4,5/5 · 460 avis Google</span>
+    <blockquote class="une">« Un endroit charmant à Montpellier, parfait pour une pause café ou thé. »
+      <cite>Avis Google</cite></blockquote>
+    <div class="boutons">
+      <a class="btn btn-plein" href="tel:+33467603648">📞 Appeler</a>
+      <a class="btn btn-ligne" href="https://www.google.com/maps/dir/?api=1&amp;destination=Caf%C3%A9+Solo+30+rue+Saint-Guilhem+34000+Montpellier" target="_blank" rel="noopener">📍 Itinéraire</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap statut-bloc">
+  <div class="statut" id="statut" aria-live="polite">
+    <span class="pastille"></span>
+    <strong id="statut-titre">Aujourd'hui</strong>
+    <span class="detail" id="statut-detail"></span>
+  </div>
+</div>
+
+<section class="bloc" id="presentation">
+  <div class="wrap intro">
+    <div>
+      <h2>Une adresse de quartier, un café torréfié avec soin</h2>
+      <svg class="filet" viewBox="0 0 70 10" aria-hidden="true"><path d="M0 5 q8.75 -8 17.5 0 t17.5 0 t17.5 0 t17.5 0" stroke="#b5652b" stroke-width="2.5" fill="none"/></svg>
+      <p>(Texte d'exemple, à valider avec vous.) Au cœur de l'Écusson, Café Solo torréfie son café rue Saint-Guilhem. On s'y arrête pour un café le matin en terrasse, une pause au calme dans la journée ou un moment entre amis, et l'on repart avec ses grains.</p>
+      <p style="margin-top:12px">Un lieu tranquille, avec ses tasses en porcelaine, où l'on peut aussi accompagner son café d'une pâtisserie.</p>
+      <div class="chiffres">
+        <div class="chiffre"><b>Depuis 1991</b>torréfaction indépendante</div>
+        <div class="chiffre"><b>1–10 €</b>par personne (indicatif Google)</div>
+      </div>
+    </div>
+    <div class="photo">Votre photo ici<br>(la devanture ou le torréfacteur)</div>
+  </div>
+</section>
+
+<section class="bloc carte" id="carte">
+  <div class="wrap">
+    <h2>La carte</h2>
+    <svg class="filet" viewBox="0 0 70 10" aria-hidden="true"><path d="M0 5 q8.75 -8 17.5 0 t17.5 0 t17.5 0 t17.5 0" stroke="#2f4f86" stroke-width="2.5" fill="none"/></svg>
+    <div class="onglets" role="tablist">
+      <button class="onglet" role="tab" aria-selected="true" data-cible="p1">Au comptoir</button>
+      <button class="onglet" role="tab" aria-selected="false" data-cible="p2">Gourmandises</button>
+      <button class="onglet" role="tab" aria-selected="false" data-cible="p3">Grains à emporter</button>
+    </div>
+    <div class="panneau actif" id="p1" role="tabpanel">
+      <div class="ligne"><span>Café<small>torréfié maison</small></span><span class="prix">— €</span></div>
+      <div class="ligne"><span>Thé</span><span class="prix">— €</span></div>
+      <div class="ligne"><span>Chicorée</span><span class="prix">— €</span></div>
+      <div class="ligne"><span>Café glacé à la grecque</span><span class="prix">— €</span></div>
+      <div class="ligne"><span>Matcha</span><span class="prix">— €</span></div>
+      <div class="ligne"><span>(à compléter)</span><span class="prix">— €</span></div>
+    </div>
+    <div class="panneau" id="p2" role="tabpanel">
+      <div class="ligne"><span>Pâtisseries<small>selon le jour (à compléter)</small></span><span class="prix">— €</span></div>
+      <div class="ligne"><span>Cookies</span><span class="prix">— €</span></div>
+      <div class="ligne"><span>(à compléter)</span><span class="prix">— €</span></div>
+    </div>
+    <div class="panneau" id="p3" role="tabpanel">
+      <div class="ligne"><span>Mélange 4 arabicas<small>en grains ou moulu</small></span><span class="prix">— €</span></div>
+      <div class="ligne"><span>Blue Mountain (Jamaïque)</span><span class="prix">— €</span></div>
+      <div class="ligne"><span>Autres origines (à compléter)</span><span class="prix">— €</span></div>
+    </div>
+    <p class="remarque">Liste et tarifs à compléter avec vous (les cafés en grains sont repris de la boutique RoasterCup, à confirmer).</p>
+  </div>
+</section>
+
+<section class="bloc acces" id="acces">
+  <svg class="motif" viewBox="0 0 200 200" aria-hidden="true"><g stroke="#fff" stroke-width="4" fill="none"><circle cx="100" cy="100" r="90"/><circle cx="100" cy="100" r="60"/><path d="M10 100 q22 -30 45 0 t45 0 t45 0 t45 0"/></g></svg>
+  <div class="wrap">
+    <h2>Venir au 30 rue Saint-Guilhem</h2>
+    <p>L'Écusson se découvre à pied : voici comment nous trouver.</p>
+    <ol class="etapes">
+      <li><strong>Dans l'Écusson.</strong> Café Solo se trouve au 30 rue Saint-Guilhem, dans le centre historique, tout près de l'église Saint-Roch.</li>
+      <li><strong>En tram ou à pied.</strong> Arrêt le plus pratique : (à compléter). Les rues du quartier se parcourent facilement à pied.</li>
+      <li><strong>En voiture.</strong> Parking conseillé : (à compléter). Pensez à garer la voiture avant d'entrer dans l'Écusson.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="bloc" id="avis">
+  <div class="wrap">
+    <h2>Ce qu'en disent les clients</h2>
+    <svg class="filet" viewBox="0 0 70 10" aria-hidden="true"><path d="M0 5 q8.75 -8 17.5 0 t17.5 0 t17.5 0 t17.5 0" stroke="#b5652b" stroke-width="2.5" fill="none"/></svg>
+    <div class="avis">
+      <blockquote><p>L'espace est confortable, calme et très agréable pour travailler ou étudier.</p><cite>Avis Google</cite></blockquote>
+      <blockquote><p>L'ambiance y est cosy, et la sélection de boissons est variée.</p><cite>Avis Google</cite></blockquote>
+      <blockquote><p>L'ambiance est sympathique et le personnel aussi.</p><cite>Avis Google</cite></blockquote>
+    </div>
+    <div class="intro" style="margin-top:28px">
+      <div class="photo">Votre photo ici<br>(la terrasse)</div>
+      <div class="photo">Votre photo ici<br>(un café en tasse de porcelaine)</div>
+    </div>
+  </div>
+</section>
+
+<section class="bloc carte" id="horaires">
+  <div class="wrap horaires-grille">
+    <div>
+      <h2>Horaires</h2>
+      <svg class="filet" viewBox="0 0 70 10" aria-hidden="true"><path d="M0 5 q8.75 -8 17.5 0 t17.5 0 t17.5 0 t17.5 0" stroke="#2f4f86" stroke-width="2.5" fill="none"/></svg>
+      <table id="table-horaires">
+        <tbody>
+          <tr data-j="1"><td>Lundi</td><td>Fermé</td></tr>
+          <tr data-j="2"><td>Mardi</td><td>9h30 – 19h00</td></tr>
+          <tr data-j="3"><td>Mercredi</td><td>9h30 – 19h00</td></tr>
+          <tr data-j="4"><td>Jeudi</td><td>9h30 – 19h00</td></tr>
+          <tr data-j="5"><td>Vendredi</td><td>9h30 – 19h00</td></tr>
+          <tr data-j="6"><td>Samedi</td><td>9h30 – 19h00</td></tr>
+          <tr data-j="0"><td>Dimanche</td><td>Fermé</td></tr>
+        </tbody>
+      </table>
+      <p class="remarque">Horaires indiqués sur Google, à confirmer.</p>
+    </div>
+    <div>
+      <h2>Adresse</h2>
+      <svg class="filet" viewBox="0 0 70 10" aria-hidden="true"><path d="M0 5 q8.75 -8 17.5 0 t17.5 0 t17.5 0 t17.5 0" stroke="#b5652b" stroke-width="2.5" fill="none"/></svg>
+      <div class="adresse">
+        <p><strong>Café Solo</strong><br>30 rue Saint-Guilhem<br>34000 Montpellier</p>
+        <p>📞 <a href="tel:+33467603648">04 67 60 36 48</a></p>
+        <div class="boutons">
+          <a class="btn btn-plein" href="https://www.google.com/maps/search/?api=1&amp;query=Caf%C3%A9+Solo+30+rue+Saint-Guilhem+34000+Montpellier" target="_blank" rel="noopener">Voir sur Google Maps</a>
+          <a class="btn btn-ligne sombre" href="https://www.facebook.com/cafesolomontpellier" target="_blank" rel="noopener">Facebook</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <strong>Café Solo</strong>
+    <p>Torréfacteur · 30 rue Saint-Guilhem, 34000 Montpellier · 04 67 60 36 48</p>
+    <p>Maquette de démonstration réalisée par Célian Khadri et Naim Bousnassel. Site non officiel.</p>
+  </div>
+</footer>
+
+<nav class="barre" aria-label="Actions rapides">
+  <a class="a1" href="tel:+33467603648">📞 Appeler</a>
+  <a class="a2" href="https://www.google.com/maps/dir/?api=1&amp;destination=Caf%C3%A9+Solo+30+rue+Saint-Guilhem+34000+Montpellier" target="_blank" rel="noopener">📍 Itinéraire</a>
+</nav>
+
+<script>
+(function(){
+  // Onglets
+  document.querySelectorAll('.onglet').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.onglet').forEach(function(x){x.setAttribute('aria-selected','false')});
+      document.querySelectorAll('.panneau').forEach(function(p){p.classList.remove('actif')});
+      b.setAttribute('aria-selected','true');
+      document.getElementById(b.dataset.cible).classList.add('actif');
+    });
+  });
+  // Ouvert / fermé, heure de Paris
+  var horaires={0:null,1:null,2:[570,1140],3:[570,1140],4:[570,1140],5:[570,1140],6:[570,1140]};
+  var noms=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+  var parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+  var map={};parts.forEach(function(p){map[p.type]=p.value});
+  var jours={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+  var j=jours[map.weekday];var m=(parseInt(map.hour,10)%24)*60+parseInt(map.minute,10);
+  var tr=document.querySelector('tr[data-j="'+j+'"]');if(tr)tr.classList.add('auj');
+  function fmt(x){var h=Math.floor(x/60),mm=x%60;return h+'h'+(mm<10?'0':'')+mm}
+  var el=document.getElementById('statut'),t=document.getElementById('statut-titre'),d=document.getElementById('statut-detail');
+  var h=horaires[j];
+  if(h&&m>=h[0]&&m<h[1]){el.classList.add('ouvert');t.textContent="Aujourd'hui : ouvert";d.textContent="jusqu'à "+fmt(h[1]);}
+  else{
+    el.classList.add('ferme');t.textContent="Aujourd'hui : fermé";
+    if(h&&m<h[0]){d.textContent="ouvre à "+fmt(h[0]);}
+    else{for(var k=1;k<=7;k++){var jj=(j+k)%7;if(horaires[jj]){d.textContent="réouverture "+noms[jj]+" à "+fmt(horaires[jj][0]);break;}}}
+  }
+})();
+</script>
+</body>
+</html>
