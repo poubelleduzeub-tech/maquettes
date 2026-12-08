@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Les Sales Gosses Tatouage · Studio de tatouage, Boutonnet, Montpellier</title>
+<meta name="description" content="Les Sales Gosses Tatouage, studio de tatouage au 16 rue du Faubourg Boutonnet à Montpellier : fine line, floral, micro réalisme. Maquette de démonstration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --encre:#151312;
+  --papier:#F1E8D8;
+  --rouge:#C5352B;
+  --sauge:#7D9A78;
+  --or:#C9A23A;
+  --gris:#3A3633;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--papier);color:var(--encre);line-height:1.6;font-size:16px;overflow-x:hidden;padding-bottom:76px}
+h1,h2,h3{font-family:'Alfa Slab One',Georgia,serif;font-weight:400;line-height:1.1;letter-spacing:.01em}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{position:relative;overflow:hidden}
+
+.demo{background:var(--rouge);color:#fff;text-align:center;font-size:.82rem;padding:8px 12px}
+
+header.top{position:relative;overflow:hidden;background:var(--encre);color:var(--papier);border-bottom:3px solid var(--or)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:34px;height:34px;flex:none}
+.logo span{font-family:'Alfa Slab One',serif;font-size:1.05rem;line-height:1.1}
+nav.menu{display:none;gap:22px;font-size:.95rem}
+nav.menu a{text-decoration:none;opacity:.85}
+nav.menu a:hover{opacity:1;color:var(--or)}
+
+.hero{background:var(--encre);color:var(--papier);padding:60px 0 64px}
+.hero .fleur{position:absolute;pointer-events:none;opacity:.9}
+.hero .fleur.f1{width:260px;right:-40px;top:10px}
+.hero .fleur.f2{width:120px;left:-30px;bottom:-10px;transform:rotate(160deg);opacity:.35}
+.etoile{position:absolute;color:var(--or);font-size:22px;pointer-events:none}
+.kicker{display:inline-block;border:1.5px solid var(--or);color:var(--or);border-radius:999px;padding:4px 12px;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px}
+.hero h1{font-size:clamp(2.4rem,9vw,4.6rem);max-width:720px}
+.hero h1 span{color:var(--rouge)}
+.hero p.lead{font-size:1.15rem;max-width:540px;margin:16px 0 20px;opacity:.92}
+.note{display:inline-flex;align-items:center;gap:10px;background:var(--gris);border-radius:999px;padding:6px 14px;font-weight:700}
+.stars{color:var(--or);letter-spacing:2px}
+.hero blockquote{margin-top:22px;max-width:520px;font-size:1.1rem;font-style:italic;border-left:3px solid var(--rouge);padding-left:14px}
+.hero blockquote small{display:block;font-style:normal;font-size:.8rem;opacity:.65;margin-top:4px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:4px;font-weight:700;text-decoration:none;border:2px solid var(--papier);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--rouge)}
+.btn.plein{background:var(--papier);color:var(--encre)}
+.btn.vide{color:var(--papier)}
+.statut{margin-top:26px;display:flex;align-items:center;gap:12px;border:1.5px dashed rgba(241,232,216,.45);border-radius:8px;padding:14px 16px;max-width:440px}
+.pastille{width:14px;height:14px;border-radius:50%;flex:none;background:#888}
+.ouvert .pastille{background:#5DBB6A;box-shadow:0 0 0 5px rgba(93,187,106,.2)}
+.ferme .pastille{background:var(--rouge);box-shadow:0 0 0 5px rgba(197,53,43,.25)}
+.statut strong{display:block}
+.statut span{font-size:.9rem;opacity:.8}
+
+.frise{height:26px;background:
+  radial-gradient(circle at 13px 13px,var(--or) 3px,transparent 4px) 0 0/26px 26px repeat-x,
+  linear-gradient(var(--encre),var(--encre));border-top:1px solid var(--gris)}
+
+.bloc{padding:64px 0}
+.bloc h2{font-size:clamp(1.8rem,6vw,2.7rem);margin-bottom:14px}
+.bloc .intro{max-width:640px;margin-bottom:28px}
+.clair{background:#FAF5EC}
+.sombre{background:var(--encre);color:var(--papier)}
+
+.presentation{display:grid;gap:28px;align-items:center}
+.exemple{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--rouge);font-weight:700}
+.photo{min-height:230px;border:2px dashed var(--gris);border-radius:6px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;color:var(--gris);padding:20px;background:repeating-linear-gradient(-45deg,#EADFCB 0 10px,#E4D7C0 10px 20px)}
+.sombre .photo{border-color:rgba(241,232,216,.4);color:var(--papier);background:repeating-linear-gradient(-45deg,#24211F 0 10px,#1D1A19 10px 20px)}
+
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tab{font:inherit;font-weight:700;padding:9px 16px;border-radius:4px;border:2px solid var(--encre);background:transparent;color:var(--encre);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--encre);color:var(--papier);box-shadow:3px 3px 0 var(--rouge)}
+.panneau{display:none}
+.panneau.actif{display:grid;gap:18px}
+.flash{background:#fff;border:2px solid var(--encre);border-radius:6px;padding:22px;box-shadow:6px 6px 0 var(--encre)}
+.flash h3{font-size:1.5rem;margin-bottom:8px;color:var(--rouge)}
+.ligne{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px dashed #CBBFA9}
+.ligne:last-child{border-bottom:0}
+.ligne em{display:block;font-style:normal;font-size:.88rem;opacity:.7}
+.prix{font-family:'Alfa Slab One',serif;white-space:nowrap}
+
+.etapes{display:grid;gap:16px;counter-reset:e}
+.etape{border:1.5px solid rgba(241,232,216,.35);border-radius:6px;padding:20px;position:relative}
+.etape::before{counter-increment:e;content:counter(e);font-family:'Alfa Slab One',serif;font-size:2.2rem;color:var(--or);display:block;line-height:1;margin-bottom:8px}
+.etape h3{font-size:1.15rem;margin-bottom:6px}
+.etape p{font-size:.95rem;opacity:.9}
+.avert{margin-top:18px;font-size:.85rem;opacity:.7}
+
+.avis{display:grid;gap:16px}
+.avis figure{background:#fff;border:2px solid var(--encre);border-radius:6px;padding:22px;position:relative}
+.avis figure::after{content:"★";position:absolute;top:-14px;right:16px;background:var(--papier);color:var(--rouge);font-size:1.3rem;padding:0 6px}
+.avis blockquote{font-size:1.02rem}
+.avis figcaption{margin-top:10px;font-size:.82rem;opacity:.65}
+
+.galerie{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.galerie .photo{min-height:150px;font-size:.9rem}
+
+.horaires{display:grid;gap:28px}
+table{width:100%;border-collapse:collapse;background:#fff;border:2px solid var(--encre)}
+td{padding:12px 16px;border-bottom:1px solid #E4D7C0}
+td:last-child{text-align:right}
+tr.aujourdhui td{background:var(--encre);color:var(--papier);font-weight:700}
+tr.aujourdhui td:first-child::after{content:" · aujourd'hui";color:var(--or);font-weight:500;font-size:.85rem}
+.adresse{background:#fff;border:2px solid var(--encre);padding:22px;border-radius:6px}
+.adresse p{margin-bottom:10px}
+.adresse .btn{border-color:var(--encre);background:var(--encre);color:var(--papier)}
+
+footer{background:var(--encre);color:var(--papier);padding:36px 0 30px;font-size:.92rem;border-top:3px solid var(--or)}
+footer .wrap{display:grid;gap:16px}
+footer small{opacity:.65}
+
+.barre{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 12px;background:var(--encre);z-index:20;border-top:2px solid var(--or)}
+.barre a{flex:1;text-align:center;padding:13px 8px;border-radius:4px;font-weight:700;text-decoration:none}
+.barre a.appel{background:var(--rouge);color:#fff}
+.barre a.route{background:var(--papier);color:var(--encre)}
+
+@media (max-width:599px){
+  .hero .fleur.f1{width:150px;right:-55px;top:-20px;opacity:.45}
+  .hero .fleur.f2{display:none}
+  .etoile.e2{display:none}
+  .kicker{font-size:.7rem;border-radius:12px}
+}
+@media (min-width:760px){
+  body{padding-bottom:0}
+  .barre{display:none}
+  nav.menu{display:flex}
+  .presentation{grid-template-columns:1.1fr .9fr}
+  .etapes{grid-template-columns:repeat(4,1fr)}
+  .avis{grid-template-columns:repeat(3,1fr)}
+  .galerie{grid-template-columns:repeat(4,1fr)}
+  .horaires{grid-template-columns:1fr 1fr}
+  footer .wrap{grid-template-columns:2fr 1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="demo">Maquette de démonstration — proposition de site, non officielle</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#accueil" aria-label="Les Sales Gosses Tatouage, accueil">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l4.5 10.5L36 15l-8.5 7.8L30 34l-10-5.8L10 34l2.5-11.2L4 15l11.5-1.5z" fill="none" stroke="#C9A23A" stroke-width="2.2" stroke-linejoin="round"/><circle cx="20" cy="19" r="3" fill="#C5352B"/></svg>
+      <span>Les Sales Gosses<br><small style="font-family:'DM Sans',sans-serif;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#C9A23A">Tatouage</small></span>
+    </a>
+    <nav class="menu" aria-label="Menu principal">
+      <a href="#studio">Le studio</a>
+      <a href="#styles">Styles</a>
+      <a href="#projet">Votre projet</a>
+      <a href="#avis">Avis</a>
+      <a href="#horaires">Horaires &amp; accès</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="accueil">
+  <svg class="fleur f1" viewBox="0 0 200 200" fill="none" stroke="#F1E8D8" stroke-width="1.4" aria-hidden="true">
+    <path d="M100 100c-10-30 0-55 0-55s10 25 0 55z"/><path d="M100 100c30-10 55 0 55 0s-25 10-55 0z"/><path d="M100 100c10 30 0 55 0 55s-10-25 0-55z"/><path d="M100 100c-30 10-55 0-55 0s25-10 55 0z"/>
+    <path d="M100 100c-20-20-22-45-22-45s22 8 22 45z" stroke="#C5352B"/><path d="M100 100c20-20 45-22 45-22s-8 22-45 22z" stroke="#C5352B"/><path d="M100 100c20 20 22 45 22 45s-22-8-22-45z" stroke="#C5352B"/><path d="M100 100c-20 20-45 22-45 22s8-22 45-22z" stroke="#C5352B"/>
+    <circle cx="100" cy="100" r="6" fill="#C9A23A" stroke="none"/>
+    <path d="M100 155c0 20-12 30-30 40" /><path d="M86 176c-12-2-20 4-24 12 10 2 19-2 24-12z" stroke="#7D9A78"/>
+  </svg>
+  <svg class="fleur f2" viewBox="0 0 200 200" fill="none" stroke="#7D9A78" stroke-width="2" aria-hidden="true"><path d="M100 20c40 30 40 130 0 160-40-30-40-130 0-160z"/><path d="M100 30v140"/></svg>
+  <span class="etoile" style="left:62%;top:22px" aria-hidden="true">✦</span>
+  <span class="etoile e2" style="left:3%;top:92%;font-size:14px" aria-hidden="true">✦</span>
+  <div class="wrap">
+    <span class="kicker">Studio de tatouage · Boutonnet · Montpellier</span>
+    <h1>Les Sales <span>Gosses</span> Tatouage</h1>
+    <p class="lead">Un studio de tatouage rue du Faubourg Boutonnet. Fine line, floral, micro réalisme et projets sur mesure, pensés avec vous.</p>
+    <span class="note"><span class="stars" aria-hidden="true">★★★★★</span> 4,9 / 5 · 158 avis Google</span>
+    <blockquote>« Un super shop avec une équipe au top ! »<small>Avis Google</small></blockquote>
+    <div class="btns">
+      <a class="btn plein" href="tel:+33467297983">📞 Appeler pour un projet</a>
+      <a class="btn vide" href="https://www.google.com/maps/dir/?api=1&destination=Les+Sales+Gosses+Tatouage+16+Rue+du+Faubourg+Boutonnet+34000+Montpellier" target="_blank" rel="noopener">📍 Itinéraire</a>
+    </div>
+    <div class="statut" id="statut" aria-live="polite">
+      <span class="pastille"></span>
+      <div><strong id="statut-titre">Aujourd'hui</strong><span id="statut-detail">Horaires ci-dessous</span></div>
+    </div>
+  </div>
+</section>
+<div class="frise" aria-hidden="true"></div>
+
+<section class="bloc clair" id="studio">
+  <div class="wrap presentation">
+    <div>
+      <span class="exemple">Texte d'exemple</span>
+      <h2>Prendre le temps de bien faire</h2>
+      <p>Chez Les Sales Gosses, chaque tatouage commence par une discussion. On écoute votre idée, vos inspirations, ce que vous voulez raconter, puis on dessine une pièce qui vous ressemble.</p>
+      <p style="margin-top:12px">Ambiance détendue, équipe accueillante, travail tout en finesse : c'est ce que les clients retiennent. (Texte à compléter avec l'histoire du studio et la présentation des artistes.)</p>
+    </div>
+    <div class="photo">Votre photo ici<br>(le studio ou la devanture)</div>
+  </div>
+</section>
+
+<section class="bloc" id="styles">
+  <div class="wrap">
+    <h2>Les styles du studio</h2>
+    <p class="intro">Les styles les plus cités par les clients. Les tarifs se font sur devis, à compléter avec le studio.</p>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-cible="p1">Fine line</button>
+      <button class="tab" role="tab" aria-selected="false" data-cible="p2">Floral</button>
+      <button class="tab" role="tab" aria-selected="false" data-cible="p3">Micro réalisme</button>
+      <button class="tab" role="tab" aria-selected="false" data-cible="p4">Sur mesure</button>
+    </div>
+    <div class="panneau actif" id="p1" role="tabpanel">
+      <div class="flash"><h3>Fine line</h3>
+        <div class="ligne"><div>Petite pièce<em>Taille et détails à préciser (à compléter)</em></div><span class="prix">— €</span></div>
+        <div class="ligne"><div>Pièce moyenne<em>(à compléter)</em></div><span class="prix">— €</span></div>
+      </div>
+    </div>
+    <div class="panneau" id="p2" role="tabpanel">
+      <div class="flash"><h3>Floral</h3>
+        <div class="ligne"><div>Motif floral<em>Bras, épaule, avant-bras… (à compléter)</em></div><span class="prix">— €</span></div>
+        <div class="ligne"><div>Composition florale grand format<em>(à compléter)</em></div><span class="prix">— €</span></div>
+      </div>
+    </div>
+    <div class="panneau" id="p3" role="tabpanel">
+      <div class="flash"><h3>Micro réalisme</h3>
+        <div class="ligne"><div>Pièce en micro réalisme<em>(à compléter)</em></div><span class="prix">— €</span></div>
+      </div>
+    </div>
+    <div class="panneau" id="p4" role="tabpanel">
+      <div class="flash"><h3>Projet sur mesure</h3>
+        <div class="ligne"><div>Création personnalisée<em>Dessin réalisé d'après vos idées (à compléter)</em></div><span class="prix">Sur devis</span></div>
+        <div class="ligne"><div>Autres styles<em>Liste à compléter avec le studio</em></div><span class="prix">— €</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloc sombre" id="projet">
+  <div class="wrap">
+    <h2>Préparer votre projet</h2>
+    <p class="intro">Quelques pistes à réfléchir avant de contacter le studio. Le déroulé exact reste à valider avec l'équipe.</p>
+    <div class="etapes">
+      <div class="etape"><h3>L'idée</h3><p>Ce que vous voulez représenter, ce que le tatouage signifie pour vous.</p></div>
+      <div class="etape"><h3>Les inspirations</h3><p>Quelques images de référence : style, ambiance, motifs qui vous plaisent.</p></div>
+      <div class="etape"><h3>L'emplacement</h3><p>Où sur le corps, et à peu près quelle taille vous imaginez.</p></div>
+      <div class="etape"><h3>Le contact</h3><p>Appelez le studio pour en parler et fixer la suite. (Prise de rendez-vous : à compléter)</p></div>
+    </div>
+    <p class="avert">Conseils généraux donnés à titre d'exemple, à adapter par le studio.</p>
+  </div>
+</section>
+
+<section class="bloc clair" id="avis">
+  <div class="wrap">
+    <h2>Ils sont repartis contents</h2>
+    <p class="intro">Extraits d'avis Google.</p>
+    <div class="avis">
+      <figure><blockquote>L'équipe est hyper accueillante, chaleureuse et très drôle.</blockquote><figcaption>Avis Google</figcaption></figure>
+      <figure><blockquote>Elle a su prendre le temps d'analyser et de comprendre ma demande.</blockquote><figcaption>Avis Google</figcaption></figure>
+      <figure><blockquote>Très bonne expérience au sein de ce salon de tatouage.</blockquote><figcaption>Avis Google</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="bloc">
+  <div class="wrap">
+    <h2>Réalisations</h2>
+    <p class="intro">Les photos des tatouages du studio viendront ici.</p>
+    <div class="galerie">
+      <div class="photo">Votre photo ici</div>
+      <div class="photo">Votre photo ici</div>
+      <div class="photo">Votre photo ici</div>
+      <div class="photo">Votre photo ici</div>
+    </div>
+  </div>
+</section>
+
+<section class="bloc clair" id="horaires">
+  <div class="wrap horaires">
+    <div>
+      <h2>Horaires</h2>
+      <table id="table-horaires">
+        <tr data-jour="1"><td>Lundi</td><td>10:00 – 18:00</td></tr>
+        <tr data-jour="2"><td>Mardi</td><td>10:00 – 18:00</td></tr>
+        <tr data-jour="3"><td>Mercredi</td><td>10:00 – 18:00</td></tr>
+        <tr data-jour="4"><td>Jeudi</td><td>10:00 – 18:00</td></tr>
+        <tr data-jour="5"><td>Vendredi</td><td>10:00 – 18:00</td></tr>
+        <tr data-jour="6"><td>Samedi</td><td>10:00 – 18:00</td></tr>
+        <tr data-jour="0"><td>Dimanche</td><td>Fermé</td></tr>
+      </table>
+      <p style="font-size:.85rem;margin-top:8px;opacity:.75">Horaires indiqués sur Google, à confirmer.</p>
+    </div>
+    <div class="adresse">
+      <h2>Le studio</h2>
+      <p><strong>16 rue du Faubourg Boutonnet<br>34000 Montpellier</strong></p>
+      <p>Quartier Boutonnet, à quelques minutes à pied de la place Albert 1er. (Accès et stationnement : à compléter)</p>
+      <p>📞 <a href="tel:+33467297983">04 67 29 79 83</a></p>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Les+Sales+Gosses+Tatouage+16+Rue+du+Faubourg+Boutonnet+34000+Montpellier" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><strong style="font-family:'Alfa Slab One',serif;font-size:1.15rem;font-weight:400">Les Sales Gosses Tatouage</strong><br>16 rue du Faubourg Boutonnet, 34000 Montpellier</div>
+    <div>📞 <a href="tel:+33467297983">04 67 29 79 83</a><br>✉️ <a href="mailto:lessalesgosses.tatouage@gmail.com">lessalesgosses.tatouage@gmail.com</a><br>Instagram : (lien à compléter)</div>
+    <div><small>Maquette de démonstration réalisée par Célian Khadri et Naim Bousnassel. Site non officiel.</small></div>
+  </div>
+</footer>
+
+<nav class="barre" aria-label="Actions rapides">
+  <a class="appel" href="tel:+33467297983">📞 Appeler</a>
+  <a class="route" href="https://www.google.com/maps/dir/?api=1&destination=Les+Sales+Gosses+Tatouage+16+Rue+du+Faubourg+Boutonnet+34000+Montpellier" target="_blank" rel="noopener">📍 Itinéraire</a>
+</nav>
+
+<script>
+(function(){
+  var H={0:[],1:[[600,1080]],2:[[600,1080]],3:[[600,1080]],4:[[600,1080]],5:[[600,1080]],6:[[600,1080]]};
+  var noms=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+  function fmt(m){var h=Math.floor(m/60),mi=m%60;return (h<10?'0':'')+h+':'+(mi<10?'0':'')+mi}
+  var p=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+  var map={};p.forEach(function(x){map[x.type]=x.value});
+  var jours={'dim.':0,'lun.':1,'mar.':2,'mer.':3,'jeu.':4,'ven.':5,'sam.':6};
+  var j=jours[map.weekday];var m=parseInt(map.hour,10)%24*60+parseInt(map.minute,10);
+  var el=document.getElementById('statut'),t=document.getElementById('statut-titre'),d=document.getElementById('statut-detail');
+  var ouvert=null;(H[j]||[]).forEach(function(c){if(m>=c[0]&&m<c[1])ouvert=c});
+  if(ouvert){el.className='statut ouvert';t.textContent="Aujourd'hui : ouvert";d.textContent="Jusqu'à "+fmt(ouvert[1]);}
+  else{
+    el.className='statut ferme';t.textContent="Aujourd'hui : fermé pour le moment";
+    var prochain=null;
+    for(var k=0;k<8&&!prochain;k++){var jj=(j+k)%7;(H[jj]||[]).forEach(function(c){if(!prochain&&(k>0||c[0]>m))prochain=[jj,c[0],k]})}
+    if(prochain)d.textContent='Réouverture '+(prochain[2]===0?"aujourd'hui":prochain[2]===1?'demain':noms[prochain[0]])+' à '+fmt(prochain[1]);
+  }
+  var tr=document.querySelector('#table-horaires tr[data-jour="'+j+'"]');if(tr)tr.className='aujourdhui';
+  document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected','false')});
+    document.querySelectorAll('.panneau').forEach(function(x){x.classList.remove('actif')});
+    b.setAttribute('aria-selected','true');document.getElementById(b.dataset.cible).classList.add('actif');
+  })});
+})();
+</script>
+</body>
+</html>
