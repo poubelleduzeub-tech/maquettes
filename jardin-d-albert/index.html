@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Le Jardin d'Albert · Primeur place Albert 1er, Montpellier</title>
+<meta name="description" content="Le Jardin d'Albert, primeur de quartier au 4 place Albert 1er à Montpellier : fruits et légumes, fromages, soupes faites maison. Maquette de démonstration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --feuille:#2F5D3A;
+  --feuille-fonce:#1F4029;
+  --creme:#F7F1E3;
+  --tomate:#D4502A;
+  --citron:#E9B934;
+  --cagette:#7A5534;
+  --encre:#1E2A20;
+  --blanc:#FFFDF7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Work Sans',system-ui,sans-serif;color:var(--encre);background:var(--creme);line-height:1.6;font-size:16px;overflow-x:hidden;padding-bottom:76px}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;line-height:1.15;color:var(--feuille-fonce)}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{position:relative;overflow:hidden}
+
+.demo{background:var(--encre);color:var(--creme);text-align:center;font-size:.82rem;padding:8px 12px;letter-spacing:.02em}
+
+header.top{position:relative;overflow:hidden;background:var(--feuille);color:var(--creme)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:34px;height:34px;flex:none}
+.logo span{font-family:'Fraunces',serif;font-weight:700;font-size:1.25rem;color:var(--creme)}
+nav.menu{display:none;gap:22px;font-size:.95rem}
+nav.menu a{text-decoration:none;opacity:.9}
+nav.menu a:hover{opacity:1;text-decoration:underline}
+.store{height:18px;background:repeating-linear-gradient(90deg,var(--tomate) 0 26px,var(--blanc) 26px 52px);position:relative}
+.store::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:radial-gradient(circle at 13px 0,var(--tomate) 12px,transparent 13px) 0 0/52px 10px repeat-x,radial-gradient(circle at 39px 0,var(--blanc) 12px,transparent 13px) 0 0/52px 10px repeat-x}
+
+.hero{padding:56px 0 48px;background:var(--creme)}
+.hero .leaf{position:absolute;opacity:.12;pointer-events:none}
+.hero .leaf.l1{width:220px;right:-60px;top:20px;transform:rotate(25deg)}
+.hero .leaf.l2{width:140px;left:-50px;bottom:-20px;transform:rotate(-30deg)}
+.kicker{display:inline-block;font-weight:600;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--tomate);margin-bottom:10px}
+.hero h1{font-size:clamp(2.3rem,8vw,4.2rem);font-weight:800}
+.hero p.lead{font-size:1.15rem;max-width:560px;margin:14px 0 20px}
+.note{display:inline-flex;align-items:center;gap:10px;background:var(--blanc);border:2px solid var(--feuille);border-radius:999px;padding:6px 14px;font-weight:600}
+.stars{color:var(--citron);letter-spacing:2px}
+.hero blockquote{margin:22px 0 0;max-width:520px;font-family:'Fraunces',serif;font-style:italic;font-size:1.15rem;border-left:4px solid var(--citron);padding-left:14px}
+.hero blockquote small{display:block;font-family:'Work Sans',sans-serif;font-style:normal;font-size:.8rem;opacity:.7;margin-top:4px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;font-weight:600;text-decoration:none;border:2px solid var(--feuille);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.plein{background:var(--feuille);color:var(--creme)}
+.btn.vide{background:transparent;color:var(--feuille)}
+
+.statut{margin-top:26px;display:flex;align-items:center;gap:12px;background:var(--blanc);border-radius:14px;padding:14px 16px;box-shadow:0 2px 0 var(--cagette);max-width:460px}
+.pastille{width:14px;height:14px;border-radius:50%;flex:none;background:#999}
+.ouvert .pastille{background:#3E9B4F;box-shadow:0 0 0 5px rgba(62,155,79,.2)}
+.ferme .pastille{background:var(--tomate);box-shadow:0 0 0 5px rgba(212,80,42,.2)}
+.statut strong{display:block}
+.statut span{font-size:.9rem;opacity:.8}
+
+.cagette{height:22px;background:repeating-linear-gradient(0deg,var(--cagette) 0 5px,#9A7049 5px 11px);opacity:.9}
+
+.bloc{padding:60px 0}
+.bloc h2{font-size:clamp(1.8rem,5vw,2.6rem);margin-bottom:14px}
+.bloc .intro{max-width:640px;margin-bottom:28px}
+.blanc{background:var(--blanc)}
+.vert{background:var(--feuille);color:var(--creme)}
+.vert h2,.vert h3{color:var(--creme)}
+
+.presentation{display:grid;gap:28px;align-items:center}
+.photo{background:repeating-linear-gradient(45deg,#EDE4CF 0 12px,#E6DBC2 12px 24px);border:2px dashed var(--cagette);border-radius:16px;min-height:220px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--cagette);font-weight:600;padding:20px}
+.exemple{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--tomate);font-weight:600}
+
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tab{font:inherit;font-weight:600;padding:10px 16px;border-radius:999px;border:2px solid var(--feuille);background:transparent;color:var(--feuille);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--feuille);color:var(--creme)}
+.panneau{display:none}
+.panneau.actif{display:block}
+.ardoise{background:#26302A;color:#F2EEE2;border-radius:14px;padding:22px 20px;border:8px solid var(--cagette);box-shadow:inset 0 0 40px rgba(0,0,0,.35)}
+.ardoise h3{color:var(--citron);font-size:1.4rem;margin-bottom:10px}
+.ligne{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px dashed rgba(242,238,226,.25)}
+.ligne:last-child{border-bottom:0}
+.ligne em{font-style:normal;opacity:.7;font-size:.9rem;display:block}
+.prix{font-family:'Fraunces',serif;font-weight:700;white-space:nowrap;color:var(--citron)}
+
+.guide{display:grid;gap:16px}
+.carte{background:var(--blanc);color:var(--encre);border-radius:16px;padding:20px;border-top:6px solid var(--citron)}
+.carte:nth-child(2){border-top-color:var(--tomate)}
+.carte:nth-child(3){border-top-color:#8DB86B}
+.carte h3{font-size:1.2rem;margin-bottom:6px;color:var(--feuille-fonce)}
+.carte p{font-size:.95rem}
+.etiquette{display:inline-block;margin-top:10px;font-size:.78rem;background:var(--creme);border-radius:6px;padding:3px 8px;color:var(--cagette);font-weight:600}
+
+.avis{display:grid;gap:16px}
+.avis figure{background:var(--creme);border-radius:16px;padding:20px;position:relative}
+.avis figure::before{content:"“";font-family:'Fraunces',serif;font-size:4rem;line-height:1;color:var(--tomate);position:absolute;top:4px;left:14px;opacity:.5}
+.avis blockquote{padding-top:22px;font-size:1.02rem}
+.avis figcaption{margin-top:10px;font-size:.82rem;opacity:.7}
+
+.galerie{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.galerie .photo{min-height:140px;font-size:.9rem}
+
+.horaires{display:grid;gap:28px}
+table{width:100%;border-collapse:collapse;background:var(--blanc);border-radius:14px;overflow:hidden}
+td{padding:12px 16px;border-bottom:1px solid #EDE4CF}
+td:last-child{text-align:right;font-weight:500}
+tr.aujourdhui td{background:var(--citron);font-weight:700}
+tr.aujourdhui td:first-child::after{content:" · aujourd'hui";font-weight:500;font-size:.85rem}
+.adresse{background:var(--blanc);border-radius:14px;padding:22px}
+.adresse p{margin-bottom:10px}
+.carte-plan{margin-top:14px;height:170px;border-radius:12px;background:
+  linear-gradient(90deg,transparent 48%,#D9CDB2 48% 52%,transparent 52%),
+  linear-gradient(0deg,transparent 44%,#D9CDB2 44% 50%,transparent 50%),
+  linear-gradient(35deg,transparent 60%,#CFE0C3 60% 75%,transparent 75%),var(--creme);
+  position:relative;border:2px solid #E6DBC2}
+.carte-plan::after{content:"";position:absolute;left:50%;top:47%;width:22px;height:22px;background:var(--tomate);border-radius:50% 50% 50% 0;transform:translate(-50%,-100%) rotate(-45deg);border:3px solid var(--blanc)}
+
+footer{background:var(--feuille-fonce);color:var(--creme);padding:36px 0 30px;font-size:.92rem}
+footer .wrap{display:grid;gap:16px}
+footer small{opacity:.7}
+
+.barre{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 12px;background:var(--blanc);box-shadow:0 -4px 14px rgba(0,0,0,.12);z-index:20}
+.barre a{flex:1;text-align:center;padding:13px 8px;border-radius:12px;font-weight:600;text-decoration:none}
+.barre a.appel{background:var(--feuille);color:var(--creme)}
+.barre a.route{background:var(--citron);color:var(--encre)}
+
+@media (max-width:599px){
+  .hero .leaf.l1{width:130px;right:-50px;top:-10px;opacity:.08}
+  .hero .leaf.l2{display:none}
+}
+@media (min-width:760px){
+  body{padding-bottom:0}
+  .barre{display:none}
+  nav.menu{display:flex}
+  .presentation{grid-template-columns:1.1fr .9fr}
+  .guide{grid-template-columns:repeat(3,1fr)}
+  .avis{grid-template-columns:repeat(3,1fr)}
+  .galerie{grid-template-columns:repeat(4,1fr)}
+  .horaires{grid-template-columns:1fr 1fr}
+  footer .wrap{grid-template-columns:2fr 1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="demo">Maquette de démonstration — proposition de site, non officielle</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#accueil" aria-label="Le Jardin d'Albert, accueil">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="22" r="14" fill="#D4502A"/><path d="M20 9c-1-4 2-7 6-7-1 4-3 6-6 7z" fill="#8DB86B"/><path d="M20 8v5" stroke="#F7F1E3" stroke-width="2" stroke-linecap="round"/><ellipse cx="15" cy="18" rx="3" ry="4" fill="#F7F1E3" opacity=".35"/></svg>
+      <span>Le Jardin d'Albert</span>
+    </a>
+    <nav class="menu" aria-label="Menu principal">
+      <a href="#boutique">La boutique</a>
+      <a href="#etals">Les étals</a>
+      <a href="#avis">Avis</a>
+      <a href="#horaires">Horaires &amp; accès</a>
+    </nav>
+  </div>
+</header>
+<div class="store" aria-hidden="true"></div>
+
+<section class="hero" id="accueil">
+  <svg class="leaf l1" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 5C20 25 15 70 50 95 85 70 80 25 50 5z" fill="#2F5D3A"/><path d="M50 15v75" stroke="#F7F1E3" stroke-width="3"/></svg>
+  <svg class="leaf l2" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 5C20 25 15 70 50 95 85 70 80 25 50 5z" fill="#D4502A"/></svg>
+  <div class="wrap">
+    <span class="kicker">Primeur · Place Albert 1er · Montpellier</span>
+    <h1>Le Jardin d'Albert</h1>
+    <p class="lead">Votre primeur de quartier, place Albert 1er : fruits et légumes choisis avec soin, et de bons fromages à côté.</p>
+    <span class="note"><span class="stars" aria-hidden="true">★★★★★</span> 4,5 / 5 · 39 avis Google</span>
+    <blockquote>« Jamais déçu par la qualité des fruits et légumes, c'est incroyable ! »<small>Avis Google</small></blockquote>
+    <div class="btns">
+      <a class="btn plein" href="tel:+33617422279">📞 Appeler</a>
+      <a class="btn vide" href="https://www.google.com/maps/dir/?api=1&destination=Le+Jardin+d'Albert+4+Place+Albert+1er+34090+Montpellier" target="_blank" rel="noopener">📍 Itinéraire</a>
+    </div>
+    <div class="statut" id="statut" aria-live="polite">
+      <span class="pastille"></span>
+      <div><strong id="statut-titre">Aujourd'hui</strong><span id="statut-detail">Horaires ci-dessous</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="cagette" aria-hidden="true"></div>
+
+<section class="bloc blanc" id="boutique">
+  <div class="wrap presentation">
+    <div>
+      <span class="exemple">Texte d'exemple</span>
+      <h2>Un petit primeur, un grand choix de produits</h2>
+      <p>La boutique est petite, mais chaque cagette est choisie avec soin. Fruits et légumes de saison, produits bio, fromages et quelques spécialités : de quoi faire son marché en bas de chez soi, sans courir.</p>
+      <p style="margin-top:12px">Ici, on prend le temps de conseiller et on vous laisse choisir à votre rythme. (Texte à compléter avec l'histoire de la boutique.)</p>
+    </div>
+    <div class="photo">Votre photo ici<br>(la devanture ou les étals)</div>
+  </div>
+</section>
+
+<section class="bloc" id="etals">
+  <div class="wrap">
+    <h2>Sur les étals</h2>
+    <p class="intro">Ce que les clients citent le plus souvent. Les prix et le détail des produits sont à compléter avec la boutique.</p>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-cible="p1">Fruits &amp; légumes</button>
+      <button class="tab" role="tab" aria-selected="false" data-cible="p2">Fromages</button>
+      <button class="tab" role="tab" aria-selected="false" data-cible="p3">Fait maison &amp; épicerie</button>
+    </div>
+    <div class="panneau actif" id="p1" role="tabpanel">
+      <div class="ardoise">
+        <h3>Fruits &amp; légumes</h3>
+        <div class="ligne"><div>Fruits de saison<em>Variétés selon l'arrivage (à compléter)</em></div><span class="prix">— €</span></div>
+        <div class="ligne"><div>Légumes de saison<em>Variétés selon l'arrivage (à compléter)</em></div><span class="prix">— €</span></div>
+        <div class="ligne"><div>Produits bio<em>Sélection à préciser (à compléter)</em></div><span class="prix">— €</span></div>
+      </div>
+    </div>
+    <div class="panneau" id="p2" role="tabpanel">
+      <div class="ardoise">
+        <h3>Fromages</h3>
+        <div class="ligne"><div>Roquefort<em>Cité par les clients</em></div><span class="prix">— €</span></div>
+        <div class="ligne"><div>Autres fromages<em>Sélection à préciser (à compléter)</em></div><span class="prix">— €</span></div>
+      </div>
+    </div>
+    <div class="panneau" id="p3" role="tabpanel">
+      <div class="ardoise">
+        <h3>Fait maison &amp; épicerie</h3>
+        <div class="ligne"><div>Soupes faites maison<em>Parfums du moment (à compléter)</em></div><span class="prix">— €</span></div>
+        <div class="ligne"><div>Saucisse à la perche<em>Cité par les clients</em></div><span class="prix">— €</span></div>
+        <div class="ligne"><div>Autres produits d'épicerie<em>(à compléter)</em></div><span class="prix">— €</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloc vert">
+  <div class="wrap">
+    <h2>Faire son marché au Jardin d'Albert</h2>
+    <p class="intro">Trois bonnes raisons de passer, d'après ce que racontent les clients.</p>
+    <div class="guide">
+      <div class="carte">
+        <h3>Des produits triés sur le volet</h3>
+        <p>Les clients parlent d'un choix de produits « très rigoureux » et de fruits et légumes de qualité, bio compris.</p>
+        <span class="etiquette">Fruits · légumes · bio</span>
+      </div>
+      <div class="carte">
+        <h3>Le petit plus fromager</h3>
+        <p>Un primeur « avec de bons fromages » : pratique pour compléter le panier au même endroit.</p>
+        <span class="etiquette">Fromages · roquefort</span>
+      </div>
+      <div class="carte">
+        <h3>En bas de chez vous</h3>
+        <p>Sur la place Albert 1er, près de l'arrêt de tram du même nom. Ouvert du lundi au samedi matin.</p>
+        <span class="etiquette">Accès à pied ou en tram</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloc blanc" id="avis">
+  <div class="wrap">
+    <h2>Ce qu'en disent les clients</h2>
+    <p class="intro">Extraits d'avis Google.</p>
+    <div class="avis">
+      <figure><blockquote>Commerçant très agréable, poli, serviable. Produits de qualité.</blockquote><figcaption>Avis Google</figcaption></figure>
+      <figure><blockquote>Légumes et fruits de bonne qualité y compris des produits bio. Un marchand agréable, gentil et serviable.</blockquote><figcaption>Avis Google</figcaption></figure>
+      <figure><blockquote>Très bon fruits et le Monsieur s'y connaît et bons fromages.</blockquote><figcaption>Avis Google</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="bloc">
+  <div class="wrap">
+    <h2>En images</h2>
+    <p class="intro">Les photos de la boutique viendront ici.</p>
+    <div class="galerie">
+      <div class="photo">Votre photo ici</div>
+      <div class="photo">Votre photo ici</div>
+      <div class="photo">Votre photo ici</div>
+      <div class="photo">Votre photo ici</div>
+    </div>
+  </div>
+</section>
+
+<section class="bloc blanc" id="horaires">
+  <div class="wrap horaires">
+    <div>
+      <h2>Horaires</h2>
+      <table id="table-horaires">
+        <tr data-jour="1"><td>Lundi</td><td>08:30 – 19:15</td></tr>
+        <tr data-jour="2"><td>Mardi</td><td>08:30 – 19:15</td></tr>
+        <tr data-jour="3"><td>Mercredi</td><td>08:30 – 19:15</td></tr>
+        <tr data-jour="4"><td>Jeudi</td><td>08:30 – 19:15</td></tr>
+        <tr data-jour="5"><td>Vendredi</td><td>08:30 – 19:15</td></tr>
+        <tr data-jour="6"><td>Samedi</td><td>09:30 – 13:00</td></tr>
+        <tr data-jour="0"><td>Dimanche</td><td>Fermé</td></tr>
+      </table>
+      <p style="font-size:.85rem;margin-top:8px;opacity:.75">Horaires indiqués sur Google, à confirmer.</p>
+    </div>
+    <div class="adresse">
+      <h2>Nous trouver</h2>
+      <p><strong>4 place Albert 1er<br>34090 Montpellier</strong></p>
+      <p>Arrêt de tram Place Albert 1er, juste à côté. (Stationnement : à compléter)</p>
+      <p>📞 <a href="tel:+33617422279">06 17 42 22 79</a></p>
+      <a class="btn plein" href="https://www.google.com/maps/search/?api=1&query=Le+Jardin+d'Albert+4+Place+Albert+1er+34090+Montpellier" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+      <div class="carte-plan" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><strong style="font-family:'Fraunces',serif;font-size:1.2rem">Le Jardin d'Albert</strong><br>Primeur · 4 place Albert 1er, 34090 Montpellier</div>
+    <div>📞 <a href="tel:+33617422279">06 17 42 22 79</a><br>✉️ <a href="mailto:contact.lejardindalbert@gmail.com">contact.lejardindalbert@gmail.com</a></div>
+    <div><small>Maquette de démonstration réalisée par Célian Khadri et Naim Bousnassel. Site non officiel.</small></div>
+  </div>
+</footer>
+
+<nav class="barre" aria-label="Actions rapides">
+  <a class="appel" href="tel:+33617422279">📞 Appeler</a>
+  <a class="route" href="https://www.google.com/maps/dir/?api=1&destination=Le+Jardin+d'Albert+4+Place+Albert+1er+34090+Montpellier" target="_blank" rel="noopener">📍 Itinéraire</a>
+</nav>
+
+<script>
+(function(){
+  // Horaires : [ouverture, fermeture] en minutes ; jour 0 = dimanche
+  var H={0:[],1:[[510,1155]],2:[[510,1155]],3:[[510,1155]],4:[[510,1155]],5:[[510,1155]],6:[[570,780]]};
+  var noms=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+  function fmt(m){var h=Math.floor(m/60),mi=m%60;return (h<10?'0':'')+h+':'+(mi<10?'0':'')+mi}
+  var p=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+  var map={};p.forEach(function(x){map[x.type]=x.value});
+  var jours={'dim.':0,'lun.':1,'mar.':2,'mer.':3,'jeu.':4,'ven.':5,'sam.':6};
+  var j=jours[map.weekday];var m=parseInt(map.hour,10)%24*60+parseInt(map.minute,10);
+  var el=document.getElementById('statut'),t=document.getElementById('statut-titre'),d=document.getElementById('statut-detail');
+  var ouvert=null;(H[j]||[]).forEach(function(c){if(m>=c[0]&&m<c[1])ouvert=c});
+  if(ouvert){el.className='statut ouvert';t.textContent="Aujourd'hui : ouvert";d.textContent="Jusqu'à "+fmt(ouvert[1]);}
+  else{
+    el.className='statut ferme';t.textContent="Aujourd'hui : fermé pour le moment";
+    var prochain=null;
+    for(var k=0;k<8&&!prochain;k++){var jj=(j+k)%7;(H[jj]||[]).forEach(function(c){if(!prochain&&(k>0||c[0]>m))prochain=[jj,c[0],k]})}
+    if(prochain)d.textContent='Réouverture '+(prochain[2]===0?"aujourd'hui":prochain[2]===1?'demain':noms[prochain[0]])+' à '+fmt(prochain[1]);
+  }
+  var tr=document.querySelector('#table-horaires tr[data-jour="'+j+'"]');if(tr)tr.className='aujourdhui';
+  // Onglets
+  document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected','false')});
+    document.querySelectorAll('.panneau').forEach(function(x){x.classList.remove('actif')});
+    b.setAttribute('aria-selected','true');document.getElementById(b.dataset.cible).classList.add('actif');
+  })});
+})();
+</script>
+</body>
+</html>
