@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>To-Ly Traiteur – Traiteur vietnamien près de la gare, Montpellier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bambou:#2F5D3A;--laque:#B7322C;--curcuma:#E7B347;--riz:#FBF5E9;--encre:#1E1B18}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito Sans',system-ui,sans-serif;background:var(--riz);color:var(--encre);line-height:1.6;font-size:16px;overflow-x:hidden}
+h1,h2,h3{font-family:'DM Serif Text',Georgia,serif;font-weight:400;line-height:1.1}
+a{color:inherit}
+.demo{background:var(--encre);color:var(--riz);text-align:center;font-size:.8rem;padding:.5rem 1rem}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section,header{position:relative;overflow:hidden}
+header.hero{background:var(--bambou);color:var(--riz);padding:56px 0 70px}
+header.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:14px;background:repeating-linear-gradient(90deg,var(--laque) 0 40px,var(--curcuma) 40px 80px)}
+.hero .wrap{position:relative;z-index:2}
+.bol{position:absolute;right:4%;bottom:20px;width:300px;height:260px;z-index:1}
+.lanterne{position:absolute;right:30%;top:-10px;width:60px;height:130px;z-index:1}
+.kicker{color:var(--curcuma);font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.76rem}
+.hero h1{font-size:clamp(2.6rem,9vw,4.6rem);margin:.4rem 0 .5rem}
+.hero h1 i{color:var(--curcuma)}
+.accroche{font-size:1.1rem;max-width:34ch}
+.note{display:inline-flex;gap:.5rem;margin-top:1.1rem;background:rgba(255,255,255,.12);border-radius:999px;padding:.35rem .9rem;font-size:.92rem}
+.note b{color:var(--curcuma)}
+.citation{margin-top:1.3rem;max-width:42ch;border-left:3px solid var(--curcuma);padding-left:.9rem;font-family:'DM Serif Text',serif;font-style:italic;font-size:1.08rem}
+.citation small{display:block;font-family:'Nunito Sans',sans-serif;font-style:normal;font-size:.78rem;opacity:.75;margin-top:.3rem}
+.ctas{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.btn{display:inline-flex;align-items:center;padding:.85rem 1.3rem;border-radius:999px;font-weight:800;text-decoration:none}
+.btn-p{background:var(--laque);color:#fff}
+.btn-s{background:var(--riz);color:var(--encre)}
+.statut{margin-top:1.3rem;display:inline-block;background:var(--riz);color:var(--encre);border-radius:12px;padding:.7rem 1rem;font-size:.95rem}
+.pastille{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:.45rem;vertical-align:middle}
+.bloc{padding:64px 0}
+.bloc h2{font-size:clamp(1.9rem,5vw,2.6rem);margin-bottom:.7rem;color:var(--bambou)}
+.exemple{font-size:.8rem;font-style:italic;color:#6b6457;margin-bottom:.8rem}
+.grid2{display:grid;gap:28px}
+@media(min-width:820px){.grid2{grid-template-columns:1.1fr .9fr;align-items:center}}
+.photo{background:repeating-linear-gradient(45deg,#f1e7d2 0 12px,#ebdfc6 12px 24px);border:2px dashed #c9b48a;border-radius:18px;min-height:200px;display:flex;align-items:center;justify-content:center;text-align:center;color:#6f5d3b;font-size:.9rem;padding:1rem}
+.modes{background:#fff}
+.mode-grid{display:grid;gap:14px;margin-top:1.2rem}
+@media(min-width:760px){.mode-grid{grid-template-columns:repeat(3,1fr)}}
+.mode{border:2px solid var(--bambou);border-radius:18px;padding:1.2rem;background:var(--riz)}
+.mode .ico{font-family:'DM Serif Text',serif;font-size:2rem;color:var(--laque);line-height:1}
+.mode h3{font-size:1.35rem;margin:.3rem 0;color:var(--encre)}
+.onglets{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0}
+.onglets button{font:inherit;font-weight:800;border:2px solid var(--bambou);color:var(--bambou);background:transparent;border-radius:999px;padding:.45rem 1rem;cursor:pointer}
+.onglets button[aria-selected=true]{background:var(--bambou);color:var(--riz)}
+.panneau{display:none}.panneau.actif{display:block}
+.ligne{display:flex;justify-content:space-between;gap:1rem;padding:.75rem 0;border-bottom:1px dashed #d3c19b}
+.ligne span:last-child{white-space:nowrap;color:var(--laque);font-weight:800}
+.ligne small{display:block;color:#6b6457}
+.mention{font-size:.82rem;color:#6b6457;margin-top:.8rem}
+.incontournables{background:var(--laque);color:var(--riz)}
+.incontournables h2{color:var(--curcuma)}
+.tags{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.tag{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:.45rem 1rem;font-weight:700}
+.tag b{color:var(--curcuma);margin-left:.3rem;font-weight:800}
+.avis{display:grid;gap:14px;margin-top:1.2rem}
+@media(min-width:760px){.avis{grid-template-columns:repeat(3,1fr)}}
+.avis blockquote{background:#fff;border-radius:18px;padding:1.2rem;border-top:5px solid var(--curcuma);font-family:'DM Serif Text',serif;font-style:italic;font-size:1.05rem}
+.avis cite{display:block;margin-top:.6rem;font-family:'Nunito Sans',sans-serif;font-style:normal;font-size:.8rem;color:#6b6457}
+.photos{display:grid;gap:12px;grid-template-columns:repeat(2,1fr);margin-top:1.2rem}
+@media(min-width:760px){.photos{grid-template-columns:repeat(4,1fr)}}
+.photos .photo{min-height:150px}
+.infos{background:var(--bambou);color:var(--riz)}
+.infos h2{color:var(--curcuma)}
+table{width:100%;border-collapse:collapse;background:var(--riz);color:var(--encre);border-radius:14px;overflow:hidden}
+td{padding:.7rem 1rem;border-bottom:1px solid #eadfc8}
+tr.auj td{background:#f6e2b0;font-weight:800}
+tr.auj td:first-child::after{content:" · aujourd'hui";font-weight:400;font-size:.8rem;color:var(--laque)}
+.adresse{background:var(--riz);color:var(--encre);border-radius:14px;padding:1.3rem}
+.adresse p{margin-bottom:.5rem}
+footer{background:var(--encre);color:#d8cfbd;padding:36px 0 110px;font-size:.88rem}
+footer h3{color:var(--curcuma);font-size:1.5rem}
+.barre{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--riz);border-top:1px solid #e3d5b5;z-index:50}
+.barre a{flex:1;text-align:center;padding:.85rem;border-radius:999px;font-weight:800;text-decoration:none}
+.barre .a1{background:var(--laque);color:#fff}
+.barre .a2{background:var(--bambou);color:var(--riz)}
+@media(min-width:820px){.barre{display:none}footer{padding-bottom:40px}}
+@media(max-width:700px){.bol{width:150px;height:130px;right:-30px;bottom:18px;opacity:.35}.lanterne{right:6%;width:40px;height:90px;opacity:.5}}
+</style>
+</head>
+<body>
+<div class="demo">Maquette de démonstration — proposition de site, non officielle</div>
+
+<header class="hero">
+  <svg class="lanterne" viewBox="0 0 60 130" aria-hidden="true">
+    <line x1="30" y1="0" x2="30" y2="30" stroke="#E7B347" stroke-width="2"/>
+    <rect x="18" y="28" width="24" height="6" rx="2" fill="#E7B347"/>
+    <ellipse cx="30" cy="66" rx="26" ry="32" fill="#B7322C"/>
+    <path d="M14 66 h32 M17 52 h26 M17 80 h26" stroke="#E7B347" stroke-width="2" opacity=".7"/>
+    <rect x="18" y="96" width="24" height="6" rx="2" fill="#E7B347"/>
+    <line x1="30" y1="102" x2="30" y2="128" stroke="#E7B347" stroke-width="2"/>
+  </svg>
+  <svg class="bol" viewBox="0 0 300 260" aria-hidden="true">
+    <line x1="170" y1="20" x2="250" y2="150" stroke="#E7B347" stroke-width="7" stroke-linecap="round"/>
+    <line x1="200" y1="10" x2="262" y2="146" stroke="#E7B347" stroke-width="7" stroke-linecap="round"/>
+    <path d="M30 130 h240 a120 110 0 0 1 -240 0z" fill="#FBF5E9"/>
+    <path d="M30 130 h240" stroke="#B7322C" stroke-width="8"/>
+    <path d="M60 175 h180" stroke="#B7322C" stroke-width="4" opacity=".6"/>
+    <path d="M70 120 q20 -30 40 0 t40 0 t40 0 t40 0" stroke="#FBF5E9" stroke-width="5" fill="none" opacity=".7"/>
+  </svg>
+  <div class="wrap">
+    <p class="kicker">Traiteur vietnamien · Gare Saint-Roch</p>
+    <h1>To-Ly <i>Traiteur</i></h1>
+    <p class="accroche">Nems, rouleaux de printemps, bo bun et plats vietnamiens, à déguster sur place, en terrasse, à emporter ou en livraison.</p>
+    <span class="note"><b>★ 4,1</b> sur Google · 262 avis</span>
+    <p class="citation">« Les bánh mì et les rouleaux de printemps sont incroyables. C'est ultra généreux, l'accueil est au top. »<small>Avis Google</small></p>
+    <div class="ctas">
+      <a class="btn btn-p" href="tel:+33467654475">Appeler pour commander</a>
+      <a class="btn btn-s" href="https://www.google.com/maps/dir/?api=1&destination=To-Ly+Traiteur+1+Rue+du+G%C3%A9n%C3%A9ral+Riu+34000+Montpellier" target="_blank" rel="noopener">Itinéraire</a>
+    </div>
+    <div class="statut" id="statut" aria-live="polite">Horaires du jour…</div>
+  </div>
+</header>
+
+<section class="bloc" id="maison">
+  <div class="wrap grid2">
+    <div>
+      <h2>Une cuisine vietnamienne familiale</h2>
+      <p class="exemple">Texte d'exemple : il sera réécrit avec vous.</p>
+      <p>À deux pas de la gare Saint-Roch, To-Ly Traiteur propose une cuisine vietnamienne fraîche et généreuse : phở, nems, rouleaux de printemps et autres classiques, avec des formules et une terrasse aux beaux jours.</p>
+      <p style="margin-top:.8rem">Vos clients parlent d'un accueil familial et de conseils sur les plats, leur origine et la façon de les manger.</p>
+      <p style="margin-top:.8rem;font-size:.9rem;color:#6b6457">Histoire de la maison : (à compléter)</p>
+    </div>
+    <div class="photo">Votre photo ici<br>(la devanture et la terrasse)</div>
+  </div>
+</section>
+
+<section class="bloc modes" id="commander">
+  <div class="wrap">
+    <h2>Comment en profiter ?</h2>
+    <p>Trois façons de goûter la cuisine de To-Ly.</p>
+    <div class="mode-grid">
+      <div class="mode"><div class="ico">1</div><h3>Sur place</h3><p>En salle ou en terrasse l'été. Formules du midi : (à compléter)</p></div>
+      <div class="mode"><div class="ico">2</div><h3>À emporter</h3><p>Appelez pour commander, puis passez récupérer vos plats.</p></div>
+      <div class="mode"><div class="ico">3</div><h3>En livraison</h3><p>Livraison possible. Plateformes et zone : (à compléter)</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bloc" id="carte">
+  <div class="wrap">
+    <h2>La carte</h2>
+    <div class="onglets" role="tablist">
+      <button role="tab" aria-selected="true" data-p="p1">Entrées</button>
+      <button role="tab" aria-selected="false" data-p="p2">Plats</button>
+      <button role="tab" aria-selected="false" data-p="p3">Formules</button>
+    </div>
+    <div class="panneau actif" id="p1">
+      <div class="ligne"><span>Nems</span><span>— €</span></div>
+      <div class="ligne"><span>Rouleaux de printemps<small>À la crevette ou au canard</small></span><span>— €</span></div>
+      <div class="ligne"><span>Samoussas</span><span>— €</span></div>
+    </div>
+    <div class="panneau" id="p2">
+      <div class="ligne"><span>Phở</span><span>— €</span></div>
+      <div class="ligne"><span>Bo bun</span><span>— €</span></div>
+      <div class="ligne"><span>Bánh mì</span><span>— €</span></div>
+      <div class="ligne"><span>Porc au caramel</span><span>— €</span></div>
+      <div class="ligne"><span>Riz cantonnais</span><span>— €</span></div>
+    </div>
+    <div class="panneau" id="p3">
+      <div class="ligne"><span>Formules<small>Composition : (à compléter)</small></span><span>— €</span></div>
+    </div>
+    <p class="mention">Tarifs et carte complète à compléter avec la maison.</p>
+  </div>
+</section>
+
+<section class="bloc incontournables" id="incontournables">
+  <div class="wrap">
+    <h2>Les plats les plus cités par vos clients</h2>
+    <p>D'après les mots qui reviennent le plus dans les avis Google.</p>
+    <div class="tags">
+      <span class="tag">Nems <b>21 avis</b></span>
+      <span class="tag">Bo bun <b>11 avis</b></span>
+      <span class="tag">Rouleaux de printemps <b>10 avis</b></span>
+      <span class="tag">Samoussas <b>7 avis</b></span>
+      <span class="tag">Riz cantonnais <b>5 avis</b></span>
+    </div>
+  </div>
+</section>
+
+<section class="bloc" id="avis">
+  <div class="wrap">
+    <h2>Ce qu'en disent vos clients</h2>
+    <div class="avis">
+      <blockquote>« Accueil familial et très sympathique. Les nems sont délicieux. »<cite>Avis Google</cite></blockquote>
+      <blockquote>« Accueil génial, service au top et de bonnes explications sur les plats. »<cite>Avis Google</cite></blockquote>
+      <blockquote>« Un vrai régal, qualité-prix garantie. »<cite>Avis Google</cite></blockquote>
+    </div>
+    <div class="photos">
+      <div class="photo">Votre photo ici<br>(les nems)</div>
+      <div class="photo">Votre photo ici<br>(un bo bun)</div>
+      <div class="photo">Votre photo ici<br>(la vitrine)</div>
+      <div class="photo">Votre photo ici<br>(la terrasse)</div>
+    </div>
+  </div>
+</section>
+
+<section class="bloc infos" id="infos">
+  <div class="wrap grid2">
+    <div>
+      <h2>Horaires</h2>
+      <table id="horaires" aria-label="Horaires d'ouverture">
+        <tr data-j="1"><td>Lundi</td><td>12h – 21h30</td></tr>
+        <tr data-j="2"><td>Mardi</td><td>12h – 21h30</td></tr>
+        <tr data-j="3"><td>Mercredi</td><td>12h – 21h30</td></tr>
+        <tr data-j="4"><td>Jeudi</td><td>12h – 21h30</td></tr>
+        <tr data-j="5"><td>Vendredi</td><td>12h – 21h30</td></tr>
+        <tr data-j="6"><td>Samedi</td><td>Fermé</td></tr>
+        <tr data-j="0"><td>Dimanche</td><td>Fermé</td></tr>
+      </table>
+      <p class="mention" style="color:var(--riz)">Heure d'ouverture à confirmer (11h30 ou 12h selon les sources).</p>
+    </div>
+    <div class="adresse">
+      <h3 style="font-size:1.5rem;color:var(--bambou);margin-bottom:.5rem">Nous trouver</h3>
+      <p><strong>1 rue du Général Riu, 34000 Montpellier</strong></p>
+      <p>À quelques minutes à pied de la gare Saint-Roch, près de la place Carnot. Stationnement : (à compléter)</p>
+      <p>Téléphone : <a href="tel:+33467654475">04 67 65 44 75</a></p>
+      <a class="btn btn-p" style="margin-top:.6rem" href="https://www.google.com/maps/search/?api=1&query=To-Ly+Traiteur+Gare+1+Rue+du+G%C3%A9n%C3%A9ral+Riu+Montpellier" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <h3>To-Ly Traiteur</h3>
+    <p>Traiteur vietnamien · 1 rue du Général Riu, 34000 Montpellier · 04 67 65 44 75</p>
+    <p style="margin-top:.8rem;opacity:.75">Maquette de démonstration réalisée par Célian Khadri et Naim Bousnassel. Site non officiel.</p>
+  </div>
+</footer>
+
+<nav class="barre" aria-label="Actions rapides">
+  <a class="a1" href="tel:+33467654475">Appeler</a>
+  <a class="a2" href="https://www.google.com/maps/dir/?api=1&destination=To-Ly+Traiteur+1+Rue+du+G%C3%A9n%C3%A9ral+Riu+34000+Montpellier" target="_blank" rel="noopener">Itinéraire</a>
+</nav>
+
+<script>
+var S=[[720,1290]],H={0:[],1:S,2:S,3:S,4:S,5:S,6:[]};
+function paris(){var p=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+ var o={};p.forEach(function(x){o[x.type]=x.value});var j={'dim.':0,'lun.':1,'mar.':2,'mer.':3,'jeu.':4,'ven.':5,'sam.':6}[o.weekday];return {j:j,m:parseInt(o.hour,10)%24*60+parseInt(o.minute,10)};}
+function hm(m){var h=Math.floor(m/60),mn=m%60;return h+'h'+(mn?String(mn).padStart(2,'0'):'');}
+var n=paris(),el=document.getElementById('statut'),pl=H[n.j]||[],ouvert=false,txt='';
+pl.forEach(function(p){if(n.m>=p[0]&&n.m<p[1]){ouvert=true;txt='jusqu\'à '+hm(p[1]);}});
+if(!ouvert){var next=pl.filter(function(p){return p[0]>n.m})[0];txt=next?'ouvre à '+hm(next[0]):'fermé pour aujourd\'hui';}
+el.innerHTML='<span class="pastille" style="background:'+(ouvert?'#2F5D3A':'#B7322C')+'"></span><strong>Aujourd\'hui : '+(ouvert?'ouvert':'fermé')+'</strong> · '+txt;
+var tr=document.querySelector('#horaires tr[data-j="'+n.j+'"]');if(tr)tr.className='auj';
+document.querySelectorAll('.onglets button').forEach(function(b){b.addEventListener('click',function(){
+ document.querySelectorAll('.onglets button').forEach(function(x){x.setAttribute('aria-selected','false')});
+ document.querySelectorAll('.panneau').forEach(function(x){x.classList.remove('actif')});
+ b.setAttribute('aria-selected','true');document.getElementById(b.dataset.p).classList.add('actif');});});
+</script>
+</body>
+</html>
