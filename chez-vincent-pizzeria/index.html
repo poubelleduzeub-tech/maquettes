@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Chez Vincent · Pizzeria au feu de bois, Montpellier (maquette)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --braise:#c4471d;
+  --terre:#8c3a1e;
+  --farine:#f7efe2;
+  --basilic:#3f5f3a;
+  --charbon:#231d1a;
+  --gris:#6b5f56;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Karla",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--farine);color:var(--charbon);line-height:1.6;overflow-x:hidden;padding-bottom:76px}
+h1,h2,h3{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.12}
+a{color:inherit}
+.demo{background:var(--charbon);color:#fff;text-align:center;font-size:.8rem;padding:.5rem 1rem}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+section{position:relative;overflow:hidden}
+
+header{position:relative;overflow:hidden;background:var(--charbon);color:var(--farine)}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;max-width:1080px;margin:0 auto;position:relative;z-index:2}
+.logo{font-family:"Yeseva One",serif;font-size:1.3rem;text-decoration:none;display:flex;align-items:center;gap:8px}
+.topbar nav{display:none;gap:22px;font-weight:700;font-size:.92rem}
+.topbar nav a{text-decoration:none;opacity:.85}
+.topbar nav a:hover{opacity:1;color:#ffb27a}
+.hero{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:28px 18px 120px}
+.place{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#ffb27a;font-weight:700}
+.hero h1{font-size:clamp(2.6rem,11vw,5rem);margin:10px 0 8px}
+.hero h1 em{font-style:normal;color:#ffb27a}
+.lead{font-size:1.1rem;max-width:540px;color:#eadfcf}
+.rating{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 4px}
+.stars{color:#f5b942;letter-spacing:2px;font-size:1.15rem}
+.quote{margin-top:12px;max-width:520px;font-style:italic;border-left:4px solid var(--braise);padding:8px 14px;background:rgba(255,255,255,.06);border-radius:0 6px 6px 0}
+.quote small{display:block;font-style:normal;opacity:.7;font-size:.78rem;margin-top:3px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:40px;font-weight:700;text-decoration:none;border:2px solid transparent;font-size:1rem}
+.btn-fire{background:var(--braise);color:#fff}
+.btn-ghost{border-color:var(--farine);color:var(--farine)}
+.btn-dark{background:var(--charbon);color:#fff}
+/* Voûte du four à bois */
+.oven{position:absolute;z-index:1;right:-60px;bottom:-40px;width:340px;height:260px;pointer-events:none;opacity:.9}
+.flames{position:absolute;left:0;right:0;bottom:0;height:46px;z-index:1;background:radial-gradient(ellipse at 50% 100%,rgba(196,71,29,.55),transparent 70%)}
+
+/* Service du jour */
+.status{max-width:1080px;margin:-46px auto 0;padding:0 18px;position:relative;z-index:3}
+.status-card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 12px 28px rgba(35,29,26,.16);display:grid;gap:12px}
+.status-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.dot{width:12px;height:12px;border-radius:50%;background:#999;flex:none}
+.open .dot{background:#3fa35b;box-shadow:0 0 0 4px rgba(63,163,91,.2)}
+.closed .dot{background:var(--braise);box-shadow:0 0 0 4px rgba(196,71,29,.2)}
+#statusText{font-family:"Yeseva One",serif;font-size:1.25rem}
+#statusSub{color:var(--gris)}
+.services{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.svc{border:2px solid #eadfcf;border-radius:12px;padding:10px 12px}
+.svc b{display:block;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gris)}
+.svc span{font-weight:700}
+.svc.now{border-color:var(--braise);background:#fff4ec}
+.svc.off span{color:#a69a8f;font-weight:500}
+
+.block{padding:60px 0}
+h2.title{font-size:clamp(1.7rem,5.5vw,2.5rem);color:var(--terre);margin-bottom:6px}
+.sub{color:var(--gris);margin-bottom:22px}
+.note{font-size:.84rem;color:var(--gris);font-style:italic}
+.cols{display:grid;gap:24px}
+.photo{background:repeating-linear-gradient(-45deg,#efe3d0 0 12px,#f8f1e5 12px 24px);border:2px dashed #cdb89a;border-radius:16px;min-height:200px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--gris);font-weight:700;padding:12px}
+
+/* Nappe */
+.nappe{background-color:#fff;background-image:linear-gradient(90deg,rgba(196,71,29,.08) 50%,transparent 50%),linear-gradient(rgba(196,71,29,.08) 50%,transparent 50%);background-size:44px 44px}
+
+/* Carte */
+.menu{background:#fff;border-radius:18px;padding:22px 18px;box-shadow:0 4px 0 #eadfcf}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;-webkit-overflow-scrolling:touch}
+.tab{flex:none;border:2px solid #e3d4bf;background:var(--farine);color:var(--charbon);padding:8px 14px;border-radius:30px;font:inherit;font-weight:700;cursor:pointer;font-size:.92rem}
+.tab[aria-selected="true"]{background:var(--basilic);border-color:var(--basilic);color:#fff}
+.panel{display:none}
+.panel.active{display:block}
+.item{display:flex;gap:10px;align-items:baseline;padding:11px 0;border-bottom:1px dashed #e3d4bf}
+.item .name{flex:none;max-width:74%;font-weight:700}
+.item .fill{flex:1;border-bottom:2px dotted #d8c7ae;transform:translateY(-4px)}
+.item .price{flex:none;font-family:"Yeseva One",serif;color:var(--braise)}
+
+/* Pourquoi venir */
+.why{display:grid;gap:14px}
+.why div{background:#fff;border-radius:16px;padding:18px;border-left:6px solid var(--basilic)}
+.why h3{font-size:1.15rem;color:var(--basilic);margin-bottom:4px}
+
+.reviews{display:grid;gap:16px}
+.review{background:var(--charbon);color:var(--farine);border-radius:16px;padding:20px;position:relative}
+.review::before{content:"“";position:absolute;top:-6px;left:14px;font-family:"Yeseva One",serif;font-size:3.6rem;color:var(--braise);line-height:1}
+.review p{padding-top:18px;font-style:italic}
+.review small{display:block;margin-top:8px;opacity:.65;font-size:.8rem}
+
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.gallery .photo{min-height:130px;font-size:.9rem}
+
+table.hours{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}
+table.hours td{padding:12px 14px;border-bottom:1px solid #f0e6d7;vertical-align:top}
+table.hours td:last-child{text-align:right;font-weight:700}
+table.hours tr.today{background:var(--braise);color:#fff}
+table.hours tr.today td:first-child::after{content:" · aujourd'hui";font-weight:400;font-size:.85rem;opacity:.9}
+.addr{background:#fff;border-radius:16px;padding:20px}
+.addr address{font-style:normal;font-weight:700;font-size:1.1rem;margin:8px 0 14px}
+
+footer{background:var(--charbon);color:#d8cbbb;padding:34px 0;font-size:.92rem}
+footer .wrap{display:grid;gap:12px}
+footer a{color:#fff}
+
+.mobilebar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(35,29,26,.96)}
+.mobilebar .btn{flex:1;justify-content:center}
+
+@media (min-width:760px){
+  body{padding-bottom:0}
+  .mobilebar{display:none}
+  .topbar nav{display:flex}
+  .oven{width:480px;height:360px;right:0;bottom:-30px}
+  .cols{grid-template-columns:1fr 1fr;align-items:start}
+  .why{grid-template-columns:repeat(3,1fr)}
+  .reviews{grid-template-columns:repeat(3,1fr)}
+  .gallery{grid-template-columns:repeat(4,1fr)}
+  .status-card{grid-template-columns:1fr 1.2fr;align-items:center}
+  .menu{padding:30px 34px}
+}
+@media (max-width:480px){
+  .oven{width:220px;height:170px;right:-70px;bottom:-30px;opacity:.45}
+}
+</style>
+</head>
+<body>
+
+<div class="demo">Maquette de démonstration — proposition de site, non officielle</div>
+
+<header>
+  <div class="topbar">
+    <a class="logo" href="#accueil">
+      <svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3c4 6 10 10 10 19a10 10 0 0 1-20 0c0-5 3-8 5-11 1 4 3 5 4 5 0-5-1-9 1-13z" fill="#c4471d"/><path d="M20 18c2 3 4 5 4 9a4 4 0 0 1-8 0c0-3 2-5 4-9z" fill="#f5b942"/></svg>
+      Chez Vincent
+    </a>
+    <nav aria-label="Navigation principale">
+      <a href="#carte">La carte</a>
+      <a href="#maison">La maison</a>
+      <a href="#horaires">Horaires</a>
+      <a href="#adresse">Adresse</a>
+    </nav>
+  </div>
+  <div class="hero" id="accueil">
+    <span class="place">Place Émile Combes · Beaux-Arts</span>
+    <h1>Chez Vincent,<br><em>pizzas au feu de bois</em></h1>
+    <p class="lead">Une pizzeria de quartier avec terrasse, au cœur des Beaux-Arts : pizzas cuites au feu de bois, antipasti, pâtes, viandes et tiramisu.</p>
+    <div class="rating" aria-label="Note Google 4,4 sur 5, 749 avis">
+      <span class="stars" aria-hidden="true">★★★★☆</span>
+      <strong>4,4 / 5</strong><span>· 749 avis Google</span>
+    </div>
+    <div class="quote">« Restaurant de quartier sympathique et sans chichi ! »<small>Avis Google</small></div>
+    <div class="ctas">
+      <a class="btn btn-fire" href="tel:+33467796462">📞 Appeler pour réserver</a>
+      <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Chez+Vincent+23+Rue+Proudhon+34090+Montpellier" target="_blank" rel="noopener">📍 Itinéraire</a>
+    </div>
+  </div>
+  <svg class="oven" viewBox="0 0 340 260" aria-hidden="true">
+    <defs><pattern id="b" width="34" height="18" patternUnits="userSpaceOnUse"><rect width="34" height="18" fill="#8c3a1e"/><path d="M0 0H34M0 9H34M17 0V9M0 9V18M34 9V18" stroke="#5e2512" stroke-width="2"/></pattern></defs>
+    <path d="M20 260 V150 A150 130 0 0 1 320 150 V260 Z" fill="url(#b)"/>
+    <path d="M95 260 V185 A75 62 0 0 1 245 185 V260 Z" fill="#160f0c"/>
+    <path d="M140 260 c0-30 14-40 20-58 c6 18 22 26 22 58 z" fill="#c4471d"/>
+    <path d="M155 260 c0-16 6-22 10-32 c4 10 10 16 10 32 z" fill="#f5b942"/>
+  </svg>
+  <div class="flames"></div>
+</header>
+
+<div class="status">
+  <div class="status-card" id="statusCard">
+    <div>
+      <div class="status-head"><span class="dot" aria-hidden="true"></span><span id="statusText">Aujourd'hui</span></div>
+      <div id="statusSub"></div>
+    </div>
+    <div class="services">
+      <div class="svc" id="svcMidi"><b>Service du midi</b><span id="midiTxt"></span></div>
+      <div class="svc" id="svcSoir"><b>Service du soir</b><span id="soirTxt"></span></div>
+    </div>
+  </div>
+</div>
+
+<section class="block nappe" id="carte">
+  <div class="wrap">
+    <h2 class="title">La carte</h2>
+    <p class="sub">Les plats ci-dessous sont ceux que citent les clients. La carte complète et les prix seront ajoutés avec le restaurant.</p>
+    <div class="menu">
+      <div class="tabs" role="tablist" aria-label="Catégories de la carte">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="p1" id="t1">Pizzas</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2">Antipasti &amp; salades</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p3" id="t3">Pâtes</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p4" id="t4">Viandes</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p5" id="t5">Desserts</button>
+      </div>
+      <div class="panel active" id="p1" role="tabpanel" aria-labelledby="t1">
+        <div class="item"><span class="name">Pizza du moment</span><span class="fill"></span><span class="price">— €</span></div>
+        <div class="item"><span class="name">Pizza burrata</span><span class="fill"></span><span class="price">— €</span></div>
+        <div class="item"><span class="name">Pizza 3 fromages</span><span class="fill"></span><span class="price">— €</span></div>
+        <div class="item"><span class="name">Autres pizzas (à compléter)</span><span class="fill"></span><span class="price">— €</span></div>
+      </div>
+      <div class="panel" id="p2" role="tabpanel" aria-labelledby="t2">
+        <div class="item"><span class="name">Assiette d'antipasti</span><span class="fill"></span><span class="price">— €</span></div>
+        <div class="item"><span class="name">Salade burrata</span><span class="fill"></span><span class="price">— €</span></div>
+        <div class="item"><span class="name">Aubergines parmigiana</span><span class="fill"></span><span class="price">— €</span></div>
+        <div class="item"><span class="name">Charcuterie</span><span class="fill"></span><span class="price">— €</span></div>
+      </div>
+      <div class="panel" id="p3" role="tabpanel" aria-labelledby="t3">
+        <div class="item"><span class="name">Tagliatelle carbonara</span><span class="fill"></span><span class="price">— €</span></div>
+        <div class="item"><span class="name">Autres pâtes (à compléter)</span><span class="fill"></span><span class="price">— €</span></div>
+      </div>
+      <div class="panel" id="p4" role="tabpanel" aria-labelledby="t4">
+        <div class="item"><span class="name">Escalope de veau</span><span class="fill"></span><span class="price">— €</span></div>
+        <div class="item"><span class="name">Escalope gratinée au feu de bois</span><span class="fill"></span><span class="price">— €</span></div>
+        <div class="item"><span class="name">Brochettes (suggestion)</span><span class="fill"></span><span class="price">— €</span></div>
+      </div>
+      <div class="panel" id="p5" role="tabpanel" aria-labelledby="t5">
+        <div class="item"><span class="name">Tiramisu</span><span class="fill"></span><span class="price">— €</span></div>
+        <div class="item"><span class="name">Autres desserts (à compléter)</span><span class="fill"></span><span class="price">— €</span></div>
+      </div>
+      <p class="note" style="margin-top:12px">Tarifs à compléter avec le restaurant.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="maison">
+  <div class="wrap cols">
+    <div>
+      <h2 class="title">La maison</h2>
+      <p class="note">Texte d'exemple : il sera réécrit avec vous.</p>
+      <p style="margin-top:10px">Sur la place Émile Combes, Chez Vincent est la pizzeria du quartier des Beaux-Arts. Les pizzas sortent du four à bois, et la carte va plus loin : antipasti, salades, pâtes, escalopes et tiramisu.</p>
+      <p style="margin-top:10px">Le midi ou le soir, en salle ou en terrasse, on vient pour une cuisine italienne généreuse et un service sympathique. L'histoire de la maison : (à compléter).</p>
+    </div>
+    <div class="photo">Votre photo ici<br>(le four à bois)</div>
+  </div>
+  <div class="wrap" style="margin-top:28px">
+    <div class="why">
+      <div><h3>Le feu de bois</h3><p>Les pizzas, et même certaines viandes, passent par le four à bois.</p></div>
+      <div><h3>La terrasse</h3><p>Une terrasse sur une place calme du quartier des Beaux-Arts.</p></div>
+      <div><h3>Bien plus que des pizzas</h3><p>Antipasti, pâtes, viandes et desserts : il y en a pour tous les goûts.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block nappe">
+  <div class="wrap">
+    <h2 class="title">Ce qu'en disent les clients</h2>
+    <p class="sub">Extraits d'avis Google.</p>
+    <div class="reviews">
+      <div class="review"><p>Très bonnes pizzas cuites au feu de bois.</p><small>Avis Google</small></div>
+      <div class="review"><p>Incontournable dans le secteur des Beaux-Arts.</p><small>Avis Google</small></div>
+      <div class="review"><p>Très bon restaurant avec un large choix de plats italiens.</p><small>Avis Google</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2 class="title">En images</h2>
+    <div class="gallery">
+      <div class="photo">Votre photo ici<br>(la terrasse)</div>
+      <div class="photo">Votre photo ici<br>(une pizza)</div>
+      <div class="photo">Votre photo ici<br>(la salle)</div>
+      <div class="photo">Votre photo ici<br>(le tiramisu)</div>
+    </div>
+  </div>
+</section>
+
+<section class="block nappe" id="horaires">
+  <div class="wrap cols">
+    <div>
+      <h2 class="title">Horaires</h2>
+      <table class="hours" id="hoursTable" aria-label="Horaires d'ouverture"></table>
+    </div>
+    <div class="addr" id="adresse">
+      <h2 class="title">Adresse</h2>
+      <address>Place Émile Combes<br>23 rue Proudhon, 34090 Montpellier</address>
+      <p>Quartier des Beaux-Arts. Accès en transports : (à compléter).</p>
+      <p style="margin-top:10px"><a href="tel:+33467796462"><strong>04 67 79 64 62</strong></a></p>
+      <p style="margin-bottom:16px"><a href="mailto:chezvincent1971@gmail.com">chezvincent1971@gmail.com</a></p>
+      <div class="ctas">
+        <a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&query=Chez+Vincent+23+Rue+Proudhon+34090+Montpellier" target="_blank" rel="noopener">📍 Ouvrir dans Google Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <strong style="font-family:'Yeseva One',serif;font-size:1.3rem;color:#fff">Chez Vincent</strong>
+    <span>Pizzeria au feu de bois · 23 rue Proudhon, place Émile Combes, 34090 Montpellier · <a href="tel:+33467796462">04 67 79 64 62</a></span>
+    <span style="opacity:.75;font-size:.8rem">Maquette de démonstration réalisée par Célian Khadri et Naim Bousnassel. Site non officiel, contenu à valider avec le restaurant.</span>
+  </div>
+</footer>
+
+<div class="mobilebar">
+  <a class="btn btn-fire" href="tel:+33467796462">📞 Appeler</a>
+  <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Chez+Vincent+23+Rue+Proudhon+34090+Montpellier" target="_blank" rel="noopener">📍 Itinéraire</a>
+</div>
+
+<script>
+// Horaires en minutes ; 0 = dimanche. Premier créneau = midi, second = soir.
+const HOURS = {
+  0: [], 1: [],
+  2: [[720,840],[1140,1380]], 3: [[720,840],[1140,1380]], 4: [[720,840],[1140,1380]],
+  5: [[720,840],[1140,1410]], 6: [[1140,1410]]
+};
+const DAYS = ["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
+const ORDER = [1,2,3,4,5,6,0];
+const fmt = m => String(Math.floor(m/60)).padStart(2,"0") + "h" + String(m%60).padStart(2,"0");
+function parisNow(){
+  const p = new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Paris",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+  const g = t => p.find(x => x.type === t).value;
+  return {day:{Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[g("weekday")], min:(parseInt(g("hour"),10)%24)*60+parseInt(g("minute"),10)};
+}
+function render(){
+  const {day,min} = parisNow();
+  const slots = HOURS[day] || [];
+  const card = document.getElementById("statusCard");
+  const cur = slots.find(s => min >= s[0] && min < s[1]);
+  card.classList.remove("open","closed");
+  card.classList.add(cur ? "open" : "closed");
+  document.getElementById("statusText").textContent = cur ? "Aujourd'hui : ouvert" : "Aujourd'hui : fermé";
+  let sub;
+  if (cur) sub = "Service en cours jusqu'à " + fmt(cur[1]);
+  else {
+    const next = slots.find(s => min < s[0]);
+    if (next) sub = "Prochain service à " + fmt(next[0]);
+    else {
+      let d = (day+1)%7, n = 0;
+      while (!HOURS[d].length && n < 7){ d = (d+1)%7; n++; }
+      sub = "Prochain service " + DAYS[d].toLowerCase() + " à " + fmt(HOURS[d][0][0]);
+    }
+  }
+  document.getElementById("statusSub").textContent = sub;
+  const midi = slots.find(s => s[0] < 900), soir = slots.find(s => s[0] >= 900);
+  const set = (id, txtId, s) => {
+    const el = document.getElementById(id);
+    el.classList.toggle("now", !!(s && min >= s[0] && min < s[1]));
+    el.classList.toggle("off", !s);
+    document.getElementById(txtId).textContent = s ? fmt(s[0]) + " – " + fmt(s[1]) : "Pas de service";
+  };
+  set("svcMidi","midiTxt",midi); set("svcSoir","soirTxt",soir);
+  document.getElementById("hoursTable").innerHTML = ORDER.map(d => {
+    const s = HOURS[d];
+    return '<tr class="'+(d===day?"today":"")+'"><td>'+DAYS[d]+'</td><td>'+(s.length ? s.map(x => fmt(x[0])+" – "+fmt(x[1])).join("<br>") : "Fermé")+'</td></tr>';
+  }).join("");
+}
+render(); setInterval(render, 60000);
+
+document.querySelectorAll(".tab").forEach(tab => tab.addEventListener("click", () => {
+  document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected","false"));
+  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+  tab.setAttribute("aria-selected","true");
+  document.getElementById(tab.getAttribute("aria-controls")).classList.add("active");
+}));
+</script>
+</body>
+</html>
