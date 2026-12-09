@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Aux Saveurs des Saisons – Primeur à Montpellier (maquette)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --terre:#B5532E;      /* terracotta, cagettes */
+  --feuille:#3F6B3A;    /* vert feuille */
+  --citron:#E8B93A;     /* jaune agrume */
+  --creme:#FBF5EA;      /* fond papier kraft clair */
+  --epice:#4A2E1F;      /* brun épices */
+  --texte:#2B2420;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Work Sans",system-ui,sans-serif;background:var(--creme);color:var(--texte);line-height:1.55;overflow-x:hidden;padding-bottom:72px}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.15;color:var(--epice)}
+a{color:inherit}
+.demo{background:var(--epice);color:var(--creme);text-align:center;font-size:.8rem;padding:.45rem 1rem;letter-spacing:.02em}
+section{position:relative;overflow:hidden;padding:3rem 1.1rem}
+.wrap{max-width:1040px;margin:0 auto;position:relative;z-index:1}
+/* En-tête */
+header.hero{position:relative;overflow:hidden;background:var(--feuille);color:var(--creme);padding:2.6rem 1.1rem 3.2rem}
+.hero h1{color:var(--creme);font-size:clamp(2.1rem,8vw,3.6rem)}
+.hero .tag{display:inline-block;background:var(--citron);color:var(--epice);font-weight:600;font-size:.8rem;padding:.25rem .7rem;border-radius:999px;margin-bottom:1rem}
+.hero p.lead{font-size:1.1rem;max-width:34rem;margin:.9rem 0 1.2rem}
+.note{display:flex;align-items:center;gap:.5rem;font-weight:600}
+.stars{color:var(--citron);letter-spacing:2px}
+.quote-hero{margin-top:1.2rem;border-left:3px solid var(--citron);padding-left:.8rem;font-style:italic;max-width:30rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.btn{display:inline-flex;align-items:center;gap:.45rem;padding:.8rem 1.25rem;border-radius:12px;font-weight:600;text-decoration:none;border:2px solid transparent}
+.btn-call{background:var(--citron);color:var(--epice)}
+.btn-go{border-color:var(--creme);color:var(--creme)}
+/* roue des saisons décorative */
+.roue{position:absolute;right:-70px;top:-50px;width:260px;height:260px;border-radius:50%;
+  background:conic-gradient(var(--citron) 0 25%,var(--terre) 0 50%,#7FA35B 0 75%,#C9B79C 0 100%);opacity:.22;z-index:0}
+.roue::after{content:"";position:absolute;inset:38%;border-radius:50%;background:var(--feuille)}
+/* Statut */
+.statut{background:#fff;border:2px dashed var(--terre);border-radius:16px;padding:1rem 1.2rem;margin-top:-1.8rem;position:relative;z-index:2;max-width:1040px;margin-left:auto;margin-right:auto;display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
+.pastille{width:14px;height:14px;border-radius:50%;background:#999;flex:none}
+.ouvert .pastille{background:#3c9a4a}
+.ferme .pastille{background:#c0392b}
+.statut strong{font-family:"Fraunces",serif;font-size:1.15rem}
+.statut-wrap{padding:0 1.1rem}
+/* Présentation */
+.grid2{display:grid;gap:1.6rem}
+.photo{background:repeating-linear-gradient(45deg,#efe4d0 0 12px,#f6eddd 12px 24px);border:2px dashed #c9b79c;border-radius:16px;min-height:200px;display:flex;align-items:center;justify-content:center;color:#8a7458;font-weight:600;text-align:center;padding:1rem}
+h2{font-size:clamp(1.6rem,5vw,2.3rem);margin-bottom:.8rem}
+h2 .petit{display:block;font-family:"Work Sans";font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--terre);margin-bottom:.3rem}
+.ardoise{background:var(--epice);color:var(--creme)}
+.ardoise h2{color:var(--creme)}
+/* Onglets rayons */
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.tab{background:transparent;border:2px solid var(--citron);color:var(--creme);padding:.5rem .9rem;border-radius:999px;font:inherit;font-weight:600;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--citron);color:var(--epice)}
+.panel{display:none}
+.panel.actif{display:block}
+.ligne{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px dotted rgba(251,245,234,.35);padding:.7rem 0}
+.ligne span:last-child{font-family:"Fraunces",serif;color:var(--citron);white-space:nowrap}
+.mini{font-size:.85rem;opacity:.8;margin-top:.8rem}
+/* Façons de faire ses courses */
+.cartes{display:grid;gap:1rem;margin-top:1.2rem}
+.carte{background:#fff;border-radius:16px;padding:1.2rem;border-top:6px solid var(--terre);box-shadow:0 2px 0 rgba(74,46,31,.08)}
+.carte:nth-child(2){border-color:var(--feuille)}
+.carte:nth-child(3){border-color:var(--citron)}
+.carte:nth-child(4){border-color:#7FA35B}
+.carte h3{font-size:1.15rem;margin-bottom:.35rem}
+.ico{font-size:1.6rem;display:block;margin-bottom:.4rem}
+/* Avis */
+.avis{display:grid;gap:1rem;margin-top:1rem}
+blockquote{background:#fff;border-radius:16px;padding:1.2rem 1.2rem 1rem;position:relative}
+blockquote::before{content:"“";font-family:"Fraunces",serif;font-size:3.5rem;color:var(--citron);position:absolute;top:-.6rem;left:.7rem;line-height:1}
+blockquote p{padding-top:.8rem;font-style:italic}
+blockquote footer{font-size:.8rem;color:#7a6a5c;margin-top:.5rem}
+/* Horaires */
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden}
+td{padding:.7rem 1rem;border-bottom:1px solid #f0e6d6}
+td:last-child{text-align:right}
+tr.today{background:var(--citron);font-weight:600}
+.adresse{background:#fff;border-radius:16px;padding:1.3rem}
+.adresse p{margin-bottom:.6rem}
+.btn-dark{background:var(--feuille);color:var(--creme)}
+footer.pied{background:var(--epice);color:var(--creme);padding:2rem 1.1rem;font-size:.85rem;text-align:center}
+footer.pied a{color:var(--citron)}
+/* barre mobile */
+.barre{position:fixed;left:0;right:0;bottom:0;display:flex;z-index:50;box-shadow:0 -2px 10px rgba(0,0,0,.15)}
+.barre a{flex:1;text-align:center;padding:1rem .5rem;font-weight:600;text-decoration:none}
+.barre a:first-child{background:var(--citron);color:var(--epice)}
+.barre a:last-child{background:var(--feuille);color:var(--creme)}
+/* feuille décorative */
+.feuille-deco{position:absolute;width:140px;height:140px;border-radius:0 70% 0 70%;background:var(--feuille);opacity:.08;right:-40px;bottom:-40px;transform:rotate(15deg);z-index:0}
+@media (min-width:760px){
+  body{padding-bottom:0}
+  .barre{display:none}
+  .grid2{grid-template-columns:1.1fr .9fr;align-items:center}
+  .cartes{grid-template-columns:repeat(4,1fr)}
+  .avis{grid-template-columns:repeat(3,1fr)}
+  .roue{width:420px;height:420px;right:-90px;top:-90px}
+  header.hero{padding:4rem 1.5rem 4.5rem}
+  section{padding:4rem 1.5rem}
+}
+</style>
+</head>
+<body>
+<div class="demo">Maquette de démonstration — proposition de site, non officielle</div>
+
+<header class="hero">
+  <div class="roue" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="tag">Primeur · Montpellier 34080</span>
+    <h1>Aux Saveurs des Saisons</h1>
+    <p class="lead">Fruits et légumes, pain frais, épices et produits orientaux. Une boutique familiale, ouverte tous les jours de 8 h à 21 h.</p>
+    <div class="note"><span class="stars" aria-hidden="true">★★★★☆</span> 4,2/5 sur Google (29 avis)</div>
+    <p class="quote-hero">« Ici on a le choix de pas mal de fruits et légumes […] avec un accueil très chaleureux. »</p>
+    <div class="btns">
+      <a class="btn btn-call" href="tel:+33954741990">📞 Appeler</a>
+      <a class="btn btn-go" href="https://www.google.com/maps/search/?api=1&query=Aux+Saveurs+des+Saisons+815+Avenue+Professeur+Louis+Ravas+34080+Montpellier" target="_blank" rel="noopener">📍 Itinéraire</a>
+    </div>
+  </div>
+</header>
+
+<div class="statut-wrap">
+  <div class="statut" id="statut" role="status">
+    <span class="pastille"></span>
+    <div><strong id="statut-titre">Aujourd'hui</strong><br><span id="statut-detail">Horaires : 8 h – 21 h, 7 jours sur 7</span></div>
+  </div>
+</div>
+
+<section id="presentation">
+  <div class="feuille-deco" aria-hidden="true"></div>
+  <div class="wrap grid2">
+    <div>
+      <h2><span class="petit">La boutique</span>Une affaire de famille, depuis une vingtaine d'années</h2>
+      <p>(Texte d'exemple, à valider avec vous.) Avenue du Professeur Louis Ravas, Aux Saveurs des Saisons accueille le quartier tous les jours, du matin au soir. Sur les étals : des fruits et légumes, jusqu'aux plus étonnants comme la main de Bouddha, du pain frais, des épices, de l'encens et tout ce qu'il faut pour la cuisine orientale.</p>
+      <p style="margin-top:.8rem">Les clients le disent : on y est bien reçu, et c'est toujours la même famille derrière le comptoir.</p>
+    </div>
+    <div class="photo">Votre photo ici<br>(la devanture ou les étals)</div>
+  </div>
+</section>
+
+<section class="ardoise" id="rayons">
+  <div class="wrap">
+    <h2><span class="petit" style="color:var(--citron)">Nos rayons</span>Ce que vous trouverez</h2>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-p="p1">Fruits &amp; légumes</button>
+      <button class="tab" role="tab" aria-selected="false" data-p="p2">Boulangerie</button>
+      <button class="tab" role="tab" aria-selected="false" data-p="p3">Épicerie orientale</button>
+    </div>
+    <div class="panel actif" id="p1">
+      <div class="ligne"><span>Fruits de saison</span><span>— €</span></div>
+      <div class="ligne"><span>Légumes de saison</span><span>— €</span></div>
+      <div class="ligne"><span>Fruits plus rares (ex. main de Bouddha, selon arrivage)</span><span>— €</span></div>
+      <div class="ligne"><span>(à compléter)</span><span>— €</span></div>
+    </div>
+    <div class="panel" id="p2">
+      <div class="ligne"><span>Pain frais</span><span>— €</span></div>
+      <div class="ligne"><span>(à compléter)</span><span>— €</span></div>
+    </div>
+    <div class="panel" id="p3">
+      <div class="ligne"><span>Épices</span><span>— €</span></div>
+      <div class="ligne"><span>Produits orientaux pour la cuisine</span><span>— €</span></div>
+      <div class="ligne"><span>Encens</span><span>— €</span></div>
+      <div class="ligne"><span>(à compléter)</span><span>— €</span></div>
+    </div>
+    <p class="mini">Liste et tarifs à compléter avec la boutique.</p>
+  </div>
+</section>
+
+<section id="courses">
+  <div class="wrap">
+    <h2><span class="petit">Pratique</span>Quatre façons de faire vos courses</h2>
+    <div class="cartes">
+      <div class="carte"><span class="ico">🧺</span><h3>En boutique</h3><p>Tous les jours de 8 h à 21 h, même le dimanche.</p></div>
+      <div class="carte"><span class="ico">📞</span><h3>Retrait en magasin</h3><p>Appelez pour préparer votre commande, puis passez la chercher. (Fonctionnement à compléter)</p></div>
+      <div class="carte"><span class="ico">🛵</span><h3>Livraison</h3><p>Proposée selon la fiche Google. (Zone et conditions à compléter)</p></div>
+      <div class="carte"><span class="ico">♻️</span><h3>Paniers anti-gaspi</h3><p>Des clients parlent de paniers Too Good To Go. (À confirmer)</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="avis" style="background:#F3E9D6">
+  <div class="wrap">
+    <h2><span class="petit">Avis Google</span>Ce qu'en disent les clients</h2>
+    <div class="avis">
+      <blockquote><p>Venu pour un too good to go, supers légumes !</p><footer>Avis Google</footer></blockquote>
+      <blockquote><p>La vendeuse est très sympathique conviviale.</p><footer>Avis Google</footer></blockquote>
+      <blockquote><p>C'est toujours la même famille qui tient la boutique.</p><footer>Avis Google</footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="infos">
+  <div class="wrap grid2" style="align-items:start">
+    <div>
+      <h2><span class="petit">Horaires</span>Ouvert tous les jours</h2>
+      <table id="horaires">
+        <tr data-j="1"><td>Lundi</td><td>8:00 – 21:00</td></tr>
+        <tr data-j="2"><td>Mardi</td><td>8:00 – 21:00</td></tr>
+        <tr data-j="3"><td>Mercredi</td><td>8:00 – 21:00</td></tr>
+        <tr data-j="4"><td>Jeudi</td><td>8:00 – 21:00</td></tr>
+        <tr data-j="5"><td>Vendredi</td><td>8:00 – 21:00</td></tr>
+        <tr data-j="6"><td>Samedi</td><td>8:00 – 21:00</td></tr>
+        <tr data-j="0"><td>Dimanche</td><td>8:00 – 21:00</td></tr>
+      </table>
+      <p class="mini" style="opacity:.7">Horaires des jours fériés (à compléter).</p>
+    </div>
+    <div class="adresse">
+      <h2><span class="petit">Nous trouver</span>Adresse</h2>
+      <p><strong>815 avenue du Professeur Louis Ravas<br>34080 Montpellier</strong></p>
+      <p>Près de la rue Coligny. Accès en tram, bus et stationnement (à compléter).</p>
+      <p>📞 <a href="tel:+33954741990">09 54 74 19 90</a></p>
+      <div class="btns"><a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&query=Aux+Saveurs+des+Saisons+815+Avenue+Professeur+Louis+Ravas+34080+Montpellier" target="_blank" rel="noopener">Ouvrir dans Google Maps</a></div>
+      <div class="photo" style="margin-top:1rem;min-height:140px">Votre photo ici<br>(l'entrée de la boutique)</div>
+    </div>
+  </div>
+</section>
+
+<footer class="pied">
+  <p><strong>Aux Saveurs des Saisons</strong> · 815 av. du Professeur Louis Ravas, 34080 Montpellier · 09 54 74 19 90</p>
+  <p style="margin-top:.5rem">Maquette réalisée par Célian Khadri et Naim Bousnassel · <a href="mailto:celian.khadri@gmail.com">celian.khadri@gmail.com</a></p>
+</footer>
+
+<nav class="barre" aria-label="Actions rapides">
+  <a href="tel:+33954741990">📞 Appeler</a>
+  <a href="https://www.google.com/maps/search/?api=1&query=Aux+Saveurs+des+Saisons+815+Avenue+Professeur+Louis+Ravas+34080+Montpellier" target="_blank" rel="noopener">📍 Itinéraire</a>
+</nav>
+
+<script>
+// Onglets
+document.querySelectorAll('.tab').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected','false')});
+    document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('actif')});
+    b.setAttribute('aria-selected','true');
+    document.getElementById(b.dataset.p).classList.add('actif');
+  });
+});
+// Ouvert / fermé, heure de Paris
+(function(){
+  var H={0:[8,21],1:[8,21],2:[8,21],3:[8,21],4:[8,21],5:[8,21],6:[8,21]};
+  var parts=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+  var wd=parts.find(function(p){return p.type==='weekday'}).value.replace('.','').toLowerCase();
+  var map={dim:0,lun:1,mar:2,mer:3,jeu:4,ven:5,sam:6};
+  var j=map[wd.slice(0,3)];
+  var h=parseInt(parts.find(function(p){return p.type==='hour'}).value,10)%24;
+  var m=parseInt(parts.find(function(p){return p.type==='minute'}).value,10);
+  var t=h+m/60, s=H[j], el=document.getElementById('statut');
+  var row=document.querySelector('tr[data-j="'+j+'"]'); if(row) row.classList.add('today');
+  if(s && t>=s[0] && t<s[1]){el.classList.add('ouvert');document.getElementById('statut-titre').textContent="Aujourd'hui : ouvert";document.getElementById('statut-detail').textContent='Jusqu’à '+s[1]+' h';}
+  else{el.classList.add('ferme');document.getElementById('statut-titre').textContent="Aujourd'hui : fermé pour le moment";document.getElementById('statut-detail').textContent=(t<s[0]?'Ouverture à ':'Réouverture demain à ')+s[0]+' h';}
+})();
+</script>
+</body>
+</html>
