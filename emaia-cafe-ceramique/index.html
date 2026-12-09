@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Émaïa – Café Céramique à Grabels (maquette)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --biscuit:#f6efe4;   /* faïence crue */
+  --argile:#c8653f;    /* terre cuite */
+  --email:#2f6f8f;     /* émail bleu */
+  --sauge:#9bb3a0;     /* vert sauge */
+  --cacao:#3a2a22;     /* texte */
+  --blanc:#fffdf9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Outfit",system-ui,sans-serif;background:var(--biscuit);color:var(--cacao);line-height:1.6;font-size:17px;overflow-x:hidden}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.15}
+a{color:inherit}
+.demo{background:var(--cacao);color:var(--biscuit);text-align:center;font-size:.85rem;padding:.5rem 1rem}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{position:relative;overflow:hidden;padding:64px 0}
+/* En-tête */
+header{position:relative;overflow:hidden;background:var(--email);color:var(--blanc);padding:28px 0 40px}
+.dripwrap{overflow:hidden;line-height:0}
+header .logo{font-family:"Fraunces",serif;font-size:1.3rem;letter-spacing:.02em}
+header .logo span{color:#f3c9a8}
+.hero{display:grid;gap:32px;align-items:center;margin-top:36px}
+.hero h1{font-size:clamp(2.4rem,7vw,4.2rem)}
+.hero p.lead{font-size:1.15rem;max-width:34ch;margin-top:12px;opacity:.95}
+.note{display:inline-flex;align-items:center;gap:.5rem;margin-top:18px;background:rgba(255,255,255,.14);padding:.4rem .8rem;border-radius:99px;font-weight:500}
+.stars{color:#f3c9a8;letter-spacing:2px}
+.quote-hero{margin-top:18px;font-style:italic;max-width:40ch;border-left:3px solid #f3c9a8;padding-left:12px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.4rem;border-radius:99px;font-weight:600;text-decoration:none;border:2px solid transparent}
+.btn-plein{background:var(--argile);color:var(--blanc)}
+.btn-ligne{border-color:var(--blanc);color:var(--blanc)}
+/* Coulure d'émail en bas de l'en-tête */
+.drip{width:100%;height:70px;display:block;margin-top:-1px}
+/* Bol décoratif */
+.bol{width:min(320px,80%);margin:0 auto}
+/* Encadré du jour */
+.today{background:var(--blanc);border-radius:20px;padding:20px 22px;box-shadow:0 6px 24px rgba(58,42,34,.08);margin-top:4px;position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.pastille{width:14px;height:14px;border-radius:50%;display:inline-block;background:#999}
+.ouvert .pastille{background:#3c9a5f}.ferme .pastille{background:var(--argile)}
+.today strong{font-size:1.15rem}
+.small{font-size:.9rem;opacity:.8}
+h2{font-size:clamp(1.8rem,4.5vw,2.6rem);margin-bottom:14px}
+h2 .trait{display:block;width:64px;height:8px;margin-top:10px;border-radius:8px;background:repeating-linear-gradient(90deg,var(--argile) 0 16px,var(--email) 16px 32px,var(--sauge) 32px 48px,#f3c9a8 48px 64px)}
+.exemple{font-size:.85rem;background:#efe3d1;display:inline-block;padding:.2rem .6rem;border-radius:6px;margin-bottom:10px}
+.grid2{display:grid;gap:28px}
+.photo{background:repeating-linear-gradient(45deg,#ebdfcc 0 12px,#e4d5be 12px 24px);border:2px dashed #c9b597;border-radius:18px;min-height:180px;display:flex;align-items:center;justify-content:center;text-align:center;color:#7a6650;font-weight:500;padding:12px}
+/* Étapes */
+.etapes{display:grid;gap:18px;counter-reset:e;margin-top:20px}
+.etape{background:var(--blanc);border-radius:18px;padding:20px;position:relative}
+.etape::before{counter-increment:e;content:counter(e);font-family:"Fraunces",serif;font-size:1.6rem;color:var(--blanc);background:var(--argile);width:46px;height:46px;border-radius:50% 50% 50% 12px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.etape:nth-child(2)::before{background:var(--email)}
+.etape:nth-child(3)::before{background:var(--sauge);color:var(--cacao)}
+.etape:nth-child(4)::before{background:#d9a07e}
+.etape h3{font-size:1.2rem;margin-bottom:4px}
+/* Onglets */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{font:inherit;font-weight:600;border:2px solid var(--email);background:transparent;color:var(--email);padding:.5rem 1.1rem;border-radius:99px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--email);color:var(--blanc)}
+.panel{display:none}.panel.actif{display:block}
+.liste{display:grid;gap:10px}
+.item{display:flex;justify-content:space-between;gap:12px;background:var(--blanc);padding:14px 16px;border-radius:12px;border-left:5px solid var(--sauge)}
+.item .prix{font-weight:600;white-space:nowrap;color:var(--argile)}
+.alerte{background:#fbe7d9;border-radius:14px;padding:14px 16px;margin-top:18px}
+/* Avis */
+.avis{background:var(--cacao);color:var(--biscuit)}
+.avis-grid{display:grid;gap:18px;margin-top:18px}
+.avis blockquote{background:rgba(255,255,255,.07);border-radius:18px;padding:20px;font-style:italic}
+.avis blockquote footer{font-style:normal;font-size:.85rem;opacity:.75;margin-top:8px}
+.tache{position:absolute;border-radius:50%;opacity:.18;pointer-events:none}
+/* Horaires */
+table{width:100%;border-collapse:collapse;background:var(--blanc);border-radius:16px;overflow:hidden}
+td{padding:12px 16px;border-bottom:1px solid #efe5d6}
+tr.jour td{background:#e2edf2;font-weight:600}
+tr.jour td:first-child{border-left:5px solid var(--email)}
+.carte{background:var(--blanc);border-radius:18px;padding:22px}
+footer.pied{background:var(--email);color:var(--blanc);padding:36px 0 110px;font-size:.92rem}
+footer.pied a{color:#f3c9a8}
+/* Barre mobile */
+.barre{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--blanc);box-shadow:0 -4px 18px rgba(0,0,0,.12);z-index:50}
+.barre a{flex:1;justify-content:center}
+.barre .btn-ligne{border-color:var(--email);color:var(--email)}
+@media(min-width:800px){
+  .hero{grid-template-columns:1.2fr .8fr}
+  .grid2{grid-template-columns:1fr 1fr}
+  .etapes{grid-template-columns:repeat(4,1fr)}
+  .avis-grid{grid-template-columns:repeat(3,1fr)}
+  .barre{display:none}
+  footer.pied{padding-bottom:40px}
+}
+@media(max-width:799px){
+  .bol{width:200px}
+  .tache{transform:scale(.6)}
+}
+</style>
+</head>
+<body>
+<div class="demo">Maquette de démonstration — proposition de site, non officielle</div>
+
+<header>
+  <div class="wrap">
+    <div class="logo">Émaïa <span>· café céramique</span></div>
+    <div class="hero">
+      <div>
+        <h1>Peindre, papoter, goûter.</h1>
+        <p class="lead">Un café céramique à Grabels où l'on choisit sa pièce, on la peint à son rythme et on fait une pause gourmande.</p>
+        <div class="note"><span class="stars">★★★★★</span> 4,8/5 · 49 avis Google</div>
+        <p class="quote-hero">« La cuisine et les boissons sont hyper bons et l'activité créative est géniale. »</p>
+        <div class="btns">
+          <a class="btn btn-plein" href="tel:+33743567036">Appeler pour réserver</a>
+          <a class="btn btn-ligne" href="https://www.google.com/maps/search/?api=1&query=Emaia%20Caf%C3%A9%20C%C3%A9ramique%2044%20Rue%20Antoine-J%C3%A9r%C3%B4me%20Balard%2034790%20Grabels" target="_blank" rel="noopener">Itinéraire</a>
+        </div>
+      </div>
+      <svg class="bol" viewBox="0 0 200 170" aria-hidden="true">
+        <ellipse cx="100" cy="160" rx="60" ry="7" fill="rgba(0,0,0,.18)"/>
+        <path d="M20 60 Q100 75 180 60 Q172 150 100 152 Q28 150 20 60Z" fill="#f6efe4"/>
+        <path d="M24 82 Q100 98 176 82" stroke="#c8653f" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M30 104 Q100 120 170 104" stroke="#9bb3a0" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="2 14"/>
+        <circle cx="70" cy="128" r="6" fill="#f3c9a8"/><circle cx="100" cy="132" r="6" fill="#c8653f"/><circle cx="130" cy="128" r="6" fill="#f3c9a8"/>
+        <ellipse cx="100" cy="60" rx="80" ry="12" fill="#e9dcc6"/>
+        <path d="M150 20 l14 -14" stroke="#f3c9a8" stroke-width="6" stroke-linecap="round"/>
+        <path d="M118 52 L150 20" stroke="#3a2a22" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+
+</header>
+<div class="dripwrap">
+<svg class="drip" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 0 H1200 V30 Q1170 30 1165 50 Q1160 70 1150 50 Q1145 30 1100 30 Q1020 30 1010 55 Q1000 70 990 52 Q985 30 900 30 Q800 30 795 44 Q790 60 780 44 Q775 30 640 30 Q560 30 552 58 Q545 70 538 56 Q530 30 420 30 Q330 30 322 46 Q315 62 306 46 Q300 30 200 30 Q120 30 112 52 Q105 68 96 52 Q90 30 0 30Z" fill="#2f6f8f"/>
+  </svg>
+</div>
+
+<div class="wrap">
+  <div class="today" id="today" aria-live="polite">
+    <span class="pastille"></span>
+    <div><strong id="etat">Aujourd'hui</strong><div class="small" id="detail"></div></div>
+    <div class="small">44 rue Antoine-Jérôme Balard, 1er étage, Espace la Valsière, Grabels</div>
+  </div>
+</div>
+
+<section id="presentation">
+  <div class="wrap grid2">
+    <div>
+      <h2>Bienvenue chez Émaïa<span class="trait"></span></h2>
+      <span class="exemple">Texte d'exemple : il sera réécrit avec vous</span>
+      <p>Chez Émaïa, pas besoin de savoir dessiner. On s'installe, on choisit une pièce en céramique, on prend ses pinceaux et on se lance, seul, entre amis ou en famille. Pendant ce temps, on profite d'une boisson et d'une douceur faite maison.</p>
+      <p style="margin-top:10px">Un lieu calme et chaleureux, ouvert à tous les âges et à tous les niveaux, pour une vraie pause créative au cœur de Grabels.</p>
+    </div>
+    <div class="photo">Votre photo ici<br>(l'atelier et ses tables)</div>
+  </div>
+</section>
+
+<section id="deroulement" style="background:#efe3d1">
+  <div class="wrap">
+    <h2>Comment ça se passe ?<span class="trait"></span></h2>
+    <p>Le déroulé d'une séance, étape par étape.</p>
+    <div class="etapes">
+      <div class="etape"><h3>Je choisis ma pièce</h3><p>Tasse, bol, assiette, vase, carafe, pot à fleurs, plat à cake…</p></div>
+      <div class="etape"><h3>Je peins</h3><p>Beaucoup de couleurs au choix, on vous explique tout, à votre rythme.</p></div>
+      <div class="etape"><h3>L'équipe émaille et cuit</h3><p>Émaillage et cuisson au four (à confirmer).</p></div>
+      <div class="etape"><h3>Je récupère ma création</h3><p>Quelques jours plus tard (délai à compléter).</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="carte">
+  <div class="wrap">
+    <h2>L'atelier et la carte<span class="trait"></span></h2>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-p="p1">Pièces à peindre</button>
+      <button class="tab" role="tab" aria-selected="false" data-p="p2">Boissons</button>
+      <button class="tab" role="tab" aria-selected="false" data-p="p3">Douceurs</button>
+    </div>
+    <div class="panel actif" id="p1"><div class="liste">
+      <div class="item"><span>Tasse</span><span class="prix">— €</span></div>
+      <div class="item"><span>Bol</span><span class="prix">— €</span></div>
+      <div class="item"><span>Assiette</span><span class="prix">— €</span></div>
+      <div class="item"><span>Vase</span><span class="prix">— €</span></div>
+      <div class="item"><span>Carafe</span><span class="prix">— €</span></div>
+      <div class="item"><span>Pot à fleurs</span><span class="prix">— €</span></div>
+      <div class="item"><span>Plat à cake</span><span class="prix">— €</span></div>
+    </div></div>
+    <div class="panel" id="p2"><div class="liste">
+      <div class="item"><span>Latte</span><span class="prix">— €</span></div>
+      <div class="item"><span>Thé</span><span class="prix">— €</span></div>
+      <div class="item"><span>Chocolat chaud</span><span class="prix">— €</span></div>
+      <div class="item"><span>Smoothie</span><span class="prix">— €</span></div>
+      <div class="item"><span>(à compléter)</span><span class="prix">— €</span></div>
+    </div></div>
+    <div class="panel" id="p3"><div class="liste">
+      <div class="item"><span>Cookies</span><span class="prix">— €</span></div>
+      <div class="item"><span>Banana bread</span><span class="prix">— €</span></div>
+      <div class="item"><span>Tarte aux pommes</span><span class="prix">— €</span></div>
+      <div class="item"><span>Pâtisserie à l'ube</span><span class="prix">— €</span></div>
+      <div class="item"><span>(à compléter)</span><span class="prix">— €</span></div>
+    </div></div>
+    <p class="small" style="margin-top:12px">Tarifs à compléter avec Émaïa.</p>
+    <div class="alerte"><strong>Fêtes de fin d'année :</strong> fermetures annoncées les 26, 27 et 31 décembre et le 1er janvier (à confirmer). Des bons cadeaux existent : renseignez-vous par téléphone.</div>
+  </div>
+</section>
+
+<section class="avis">
+  <span class="tache" style="width:220px;height:220px;background:#c8653f;top:-60px;right:-60px"></span>
+  <span class="tache" style="width:160px;height:160px;background:#9bb3a0;bottom:-50px;left:-40px"></span>
+  <div class="wrap">
+    <h2>Ils en parlent<span class="trait"></span></h2>
+    <div class="avis-grid">
+      <blockquote>« On ne nous presse pas. On est bien encadré. »<footer>Avis Google</footer></blockquote>
+      <blockquote>« L'ambiance est chaleureuse, cosy et super agréable. »<footer>Avis Google</footer></blockquote>
+      <blockquote>« Les cookies sont très bons. »<footer>Avis Google</footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="photos">
+  <div class="wrap">
+    <h2>En images<span class="trait"></span></h2>
+    <div class="grid2">
+      <div class="photo">Votre photo ici<br>(des pièces peintes)</div>
+      <div class="photo">Votre photo ici<br>(la terrasse)</div>
+      <div class="photo">Votre photo ici<br>(les douceurs maison)</div>
+      <div class="photo">Votre photo ici<br>(la devanture)</div>
+    </div>
+  </div>
+</section>
+
+<section id="infos" style="background:#efe3d1">
+  <div class="wrap grid2">
+    <div>
+      <h2>Horaires<span class="trait"></span></h2>
+      <table id="horaires">
+        <tr data-j="1"><td>Lundi</td><td>Fermé</td></tr>
+        <tr data-j="2"><td>Mardi</td><td>Fermé</td></tr>
+        <tr data-j="3"><td>Mercredi</td><td>10h – 19h</td></tr>
+        <tr data-j="4"><td>Jeudi</td><td>10h – 19h</td></tr>
+        <tr data-j="5"><td>Vendredi</td><td>10h – 21h</td></tr>
+        <tr data-j="6"><td>Samedi</td><td>10h – 21h</td></tr>
+        <tr data-j="0"><td>Dimanche</td><td>10h – 17h</td></tr>
+      </table>
+      <p class="small" style="margin-top:8px">Horaires du soir le vendredi et le samedi à confirmer.</p>
+    </div>
+    <div>
+      <h2>Nous trouver<span class="trait"></span></h2>
+      <div class="carte">
+        <p><strong>Émaïa – Café Céramique</strong><br>44 rue Antoine-Jérôme Balard<br>1er étage, Espace la Valsière<br>34790 Grabels</p>
+        <p style="margin-top:10px">Téléphone : <a href="tel:+33743567036">07 43 56 70 36</a></p>
+        <p class="small" style="margin-top:6px">Stationnement et accès : (à compléter)</p>
+        <div class="btns"><a class="btn btn-plein" href="https://www.google.com/maps/search/?api=1&query=Emaia%20Caf%C3%A9%20C%C3%A9ramique%2044%20Rue%20Antoine-J%C3%A9r%C3%B4me%20Balard%2034790%20Grabels" target="_blank" rel="noopener">Ouvrir dans Google Maps</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="pied">
+  <div class="wrap">
+    <p><strong>Émaïa – Café Céramique</strong> · 44 rue Antoine-Jérôme Balard, 34790 Grabels · <a href="tel:+33743567036">07 43 56 70 36</a></p>
+    <p style="margin-top:6px">Instagram : <a href="https://www.instagram.com/emaia.cafe.ceramique" target="_blank" rel="noopener">@emaia.cafe.ceramique</a></p>
+    <p class="small" style="margin-top:12px">Maquette de démonstration réalisée par Célian Khadri et Naim Bousnassel. Non officielle.</p>
+  </div>
+</footer>
+
+<div class="barre">
+  <a class="btn btn-plein" href="tel:+33743567036">Appeler</a>
+  <a class="btn btn-ligne" href="https://www.google.com/maps/search/?api=1&query=Emaia%20Caf%C3%A9%20C%C3%A9ramique%2044%20Rue%20Antoine-J%C3%A9r%C3%B4me%20Balard%2034790%20Grabels" target="_blank" rel="noopener">Itinéraire</a>
+</div>
+
+<script>
+// Onglets
+document.querySelectorAll('.tab').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(t){t.setAttribute('aria-selected','false')});
+    document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('actif')});
+    b.setAttribute('aria-selected','true');
+    document.getElementById(b.dataset.p).classList.add('actif');
+  });
+});
+// Ouvert / fermé, heure de Paris
+(function(){
+  var H={0:[[600,1020]],1:[],2:[],3:[[600,1140]],4:[[600,1140]],5:[[600,1260]],6:[[600,1260]]};
+  var noms=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+  var parts=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',weekday:'long',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+  var g={};parts.forEach(function(p){g[p.type]=p.value});
+  var j=noms.indexOf(g.weekday.toLowerCase());var m=(parseInt(g.hour,10)%24)*60+parseInt(g.minute,10);
+  function hm(x){return Math.floor(x/60)+'h'+(x%60?('0'+x%60).slice(-2):'')}
+  var box=document.getElementById('today'),etat=document.getElementById('etat'),det=document.getElementById('detail');
+  var cr=H[j],ouvert=false,txt='';
+  cr.forEach(function(c){if(m>=c[0]&&m<c[1]){ouvert=true;txt='Ferme à '+hm(c[1])}});
+  if(!ouvert){
+    var prochain=cr.filter(function(c){return c[0]>m})[0];
+    if(prochain){txt='Ouvre aujourd’hui à '+hm(prochain[0])}
+    else{for(var k=1;k<=7;k++){var d=(j+k)%7;if(H[d].length){txt='Réouverture '+noms[d]+' à '+hm(H[d][0][0]);break}}}
+  }
+  box.classList.add(ouvert?'ouvert':'ferme');
+  etat.textContent='Aujourd’hui ('+noms[j]+') : '+(ouvert?'ouvert':'fermé');
+  det.textContent=txt;
+  var tr=document.querySelector('#horaires tr[data-j="'+j+'"]');if(tr)tr.classList.add('jour');
+})();
+</script>
+</body>
+</html>
