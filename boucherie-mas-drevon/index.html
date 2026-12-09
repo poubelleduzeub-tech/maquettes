@@ -1,376 +1,253 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Boucherie Mas Drevon · Montpellier (maquette)</title>
+<title>Boucherie Mas Drevon – Boucherie à Montpellier (maquette)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bordeaux:#7a1f24;
-  --bordeaux-dark:#55141a;
-  --carreau:#f4f1ea;
-  --joint:#d9d3c6;
-  --ardoise:#26292b;
-  --laiton:#b8893b;
-  --encre:#1e1c1a;
-  --gris:#5d5850;
+  --bordeaux:#8E1B22;   /* rouge boucherie */
+  --ardoise:#1F2326;    /* tableau noir */
+  --carrelage:#F7F5F0;  /* carrelage blanc */
+  --ocre:#C8963E;       /* doré, étiquettes */
+  --joint:#D9D4CA;      /* joints du carrelage */
+  --texte:#232323;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--encre);background:var(--carreau);line-height:1.55;overflow-x:hidden;padding-bottom:76px}
+body{font-family:"Barlow",system-ui,sans-serif;background:var(--carrelage);color:var(--texte);line-height:1.55;overflow-x:hidden;padding-bottom:72px}
 h1,h2,h3{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.1}
 a{color:inherit}
-img{max-width:100%}
-.demo{background:var(--ardoise);color:#fff;text-align:center;font-size:.8rem;padding:.5rem 1rem;letter-spacing:.02em}
-.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
-section{position:relative;overflow:hidden}
-
-/* Carrelage métro */
-.tiles{background-color:var(--carreau);background-image:
-  linear-gradient(var(--joint) 2px,transparent 2px),
-  linear-gradient(90deg,var(--joint) 2px,transparent 2px),
-  linear-gradient(90deg,var(--joint) 2px,transparent 2px);
-  background-size:64px 32px,64px 64px,64px 64px;
-  background-position:0 0,0 0,32px 32px;}
-
-header{position:relative;overflow:hidden;background:var(--bordeaux);color:#fff}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;max-width:1080px;margin:0 auto}
-.logo{font-family:"Alfa Slab One",serif;font-size:1.05rem;letter-spacing:.03em;text-decoration:none;display:flex;align-items:center;gap:10px}
-.logo svg{flex:none}
-.topbar nav{display:none;gap:22px;font-weight:600;font-size:.92rem}
-.topbar nav a{text-decoration:none;opacity:.9}
-.topbar nav a:hover{opacity:1;text-decoration:underline}
-.store{position:absolute;left:0;right:0;bottom:0;height:22px;background:repeating-linear-gradient(90deg,#fff 0 28px,var(--bordeaux-dark) 28px 56px);clip-path:polygon(0 0,100% 0,100% 40%,98% 100%,96% 40%,94% 100%,92% 40%,90% 100%,88% 40%,86% 100%,84% 40%,82% 100%,80% 40%,78% 100%,76% 40%,74% 100%,72% 40%,70% 100%,68% 40%,66% 100%,64% 40%,62% 100%,60% 40%,58% 100%,56% 40%,54% 100%,52% 40%,50% 100%,48% 40%,46% 100%,44% 40%,42% 100%,40% 40%,38% 100%,36% 40%,34% 100%,32% 40%,30% 100%,28% 40%,26% 100%,24% 40%,22% 100%,20% 40%,18% 100%,16% 40%,14% 100%,12% 40%,10% 100%,8% 40%,6% 100%,4% 40%,2% 100%,0 40%)}
-.hero{padding:34px 18px 70px;max-width:1080px;margin:0 auto;position:relative}
-.kicker{display:inline-block;border:2px solid var(--laiton);color:#f3dcae;padding:4px 10px;font-weight:700;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;border-radius:3px}
-.hero h1{font-size:clamp(2.3rem,9vw,4.4rem);margin:14px 0 10px;color:#fff;text-shadow:0 3px 0 var(--bordeaux-dark)}
-.hero p.lead{font-size:1.08rem;max-width:560px;color:#f7e9e6}
-.rating{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 6px}
-.stars{color:#f1c25b;font-size:1.15rem;letter-spacing:2px}
-.rating strong{font-size:1.25rem}
-.quote{margin-top:14px;background:rgba(0,0,0,.18);border-left:4px solid var(--laiton);padding:10px 14px;max-width:520px;font-style:italic;border-radius:0 6px 6px 0}
-.quote small{display:block;font-style:normal;opacity:.75;margin-top:4px;font-size:.78rem}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:6px;font-weight:700;text-decoration:none;font-size:1rem;border:2px solid transparent}
-.btn-light{background:#fff;color:var(--bordeaux)}
-.btn-ghost{border-color:#fff;color:#fff}
+.demo{background:var(--ardoise);color:#fff;text-align:center;font-size:.8rem;padding:.45rem 1rem}
+section{position:relative;overflow:hidden;padding:3rem 1.1rem}
+.wrap{max-width:1040px;margin:0 auto;position:relative;z-index:1}
+/* fond carrelage métro */
+.carreaux{background-color:var(--carrelage);
+  background-image:linear-gradient(var(--joint) 1px,transparent 1px),linear-gradient(90deg,var(--joint) 1px,transparent 1px);
+  background-size:56px 28px}
+header.hero{position:relative;overflow:hidden;background:var(--bordeaux);color:#fff;padding:2.6rem 1.1rem 3.4rem}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:56px 28px;z-index:0}
+.enseigne{display:inline-block;border:2px solid var(--ocre);color:var(--ocre);font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:.75rem;padding:.3rem .8rem;margin-bottom:1rem}
+.hero h1{font-size:clamp(2.2rem,9vw,4rem);color:#fff}
+.devise{font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--ocre);margin-top:.6rem;font-size:.9rem}
+.lead{font-size:1.1rem;max-width:34rem;margin:1rem 0}
+.note{font-weight:600}
+.stars{color:var(--ocre);letter-spacing:2px}
+.quote-hero{margin-top:1rem;font-style:italic;border-left:3px solid var(--ocre);padding-left:.8rem;max-width:30rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.btn{display:inline-flex;align-items:center;gap:.45rem;padding:.8rem 1.25rem;border-radius:6px;font-weight:700;text-decoration:none;border:2px solid transparent;text-transform:uppercase;letter-spacing:.04em;font-size:.95rem}
+.btn-call{background:var(--ocre);color:var(--ardoise)}
+.btn-go{border-color:#fff;color:#fff}
 .btn-dark{background:var(--bordeaux);color:#fff}
-.hook{position:absolute;right:6%;top:18px;width:120px;opacity:.22;pointer-events:none}
-
-/* Statut du jour */
-.status{max-width:1080px;margin:-34px auto 0;padding:0 18px;position:relative;z-index:2}
-.status-card{background:var(--ardoise);color:#fff;border-radius:10px;padding:16px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;box-shadow:0 10px 24px rgba(0,0,0,.18);border:3px solid #3a3e41}
-.dot{width:12px;height:12px;border-radius:50%;background:#888;flex:none}
-.open .dot{background:#5fd07a;box-shadow:0 0 0 4px rgba(95,208,122,.25)}
-.closed .dot{background:#e2614f;box-shadow:0 0 0 4px rgba(226,97,79,.25)}
-#statusText{font-family:"Alfa Slab One",serif;font-size:1.15rem}
-#statusSub{color:#d6d2c9;font-size:.92rem}
-
-.block{padding:58px 0}
-.title-row{display:flex;align-items:center;gap:12px;margin-bottom:18px}
-.title-row h2{font-size:clamp(1.6rem,5vw,2.3rem);color:var(--bordeaux)}
-.title-row .knife{flex:none}
-.note{font-size:.82rem;color:var(--gris);font-style:italic}
-.cols{display:grid;gap:22px}
-.card{background:#fff;border-radius:10px;padding:20px;border:1px solid #e6e0d4;box-shadow:0 2px 0 #e6e0d4}
-
-/* Présentation */
-.photo{background:repeating-linear-gradient(45deg,#ece6da 0 12px,#f6f2ea 12px 24px);border:2px dashed #c9bfae;border-radius:10px;min-height:190px;display:flex;align-items:center;justify-content:center;color:var(--gris);font-weight:600;text-align:center;padding:12px}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.badge{background:var(--carreau);border:1px solid var(--joint);padding:6px 10px;border-radius:30px;font-size:.85rem;font-weight:600}
-
-/* Ardoise / prestations */
-.ardoise{background:var(--ardoise);color:#f3f0ea;border-radius:12px;padding:22px 18px;border:10px solid #8a6a43;box-shadow:inset 0 0 40px rgba(0,0,0,.45)}
+/* couperet décoratif */
+.couperet{position:absolute;right:-30px;bottom:-20px;width:190px;height:120px;z-index:0;opacity:.18}
+.couperet .lame{position:absolute;left:0;top:0;width:130px;height:95px;background:#fff;border-radius:6px 6px 6px 30px}
+.couperet .trou{position:absolute;left:18px;top:16px;width:22px;height:22px;border-radius:50%;background:var(--bordeaux)}
+.couperet .manche{position:absolute;left:128px;top:30px;width:70px;height:26px;background:#fff;border-radius:0 13px 13px 0}
+.statut-wrap{padding:0 1.1rem}
+.statut{background:#fff;border:3px solid var(--ardoise);border-radius:8px;padding:1rem 1.2rem;margin:-1.8rem auto 0;position:relative;z-index:2;max-width:1040px;display:flex;gap:.8rem;align-items:center}
+.pastille{width:14px;height:14px;border-radius:50%;background:#999;flex:none}
+.ouvert .pastille{background:#2e8b47}
+.ferme .pastille{background:var(--bordeaux)}
+.statut strong{font-size:1.15rem}
+h2{font-size:clamp(1.6rem,5.5vw,2.4rem);margin-bottom:.8rem;color:var(--bordeaux)}
+.sur{display:block;font-family:"Barlow";font-weight:700;letter-spacing:.15em;text-transform:uppercase;font-size:.8rem;color:var(--ocre);margin-bottom:.3rem}
+.grid2{display:grid;gap:1.6rem}
+.photo{background:#fff;border:2px dashed #bdb6a8;border-radius:8px;min-height:200px;display:flex;align-items:center;justify-content:center;text-align:center;color:#8a8478;font-weight:600;padding:1rem}
+/* ardoise */
+.ardoise{background:var(--ardoise);color:#f2f2f2}
 .ardoise h2{color:#fff}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
-.tab{background:transparent;border:2px solid #6b6f72;color:#e8e4dc;padding:8px 14px;border-radius:30px;font:inherit;font-weight:600;cursor:pointer;font-size:.9rem}
-.tab[aria-selected="true"]{background:#f3f0ea;color:var(--ardoise);border-color:#f3f0ea}
-.panel{display:none}
-.panel.active{display:block}
-.item{display:flex;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px dashed #555a5d;font-size:1.02rem}
-.item span.name{flex:none;max-width:72%}
-.item span.fill{flex:1;border-bottom:2px dotted #6b6f72;transform:translateY(-4px)}
-.item span.price{flex:none;font-family:"Alfa Slab One",serif;color:#f1c25b}
-.ardoise .note{color:#bdb8ae;margin-top:12px}
-
-/* Accès */
-.access-grid{display:grid;gap:14px}
-.access{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:10px;padding:16px;border:1px solid #e6e0d4}
-.access .ico{width:44px;height:44px;border-radius:50%;background:var(--bordeaux);color:#fff;display:flex;align-items:center;justify-content:center;flex:none;font-weight:800}
-.access h3{font-family:"Work Sans",sans-serif;font-weight:700;font-size:1.02rem}
-.access p{color:var(--gris);font-size:.95rem}
-
-/* Avis */
-.reviews{display:grid;gap:16px}
-.review{background:#fff;border-radius:10px;padding:18px;border-top:5px solid var(--bordeaux);box-shadow:0 2px 0 #e6e0d4}
-.review p{font-style:italic}
-.review small{display:block;color:var(--gris);margin-top:8px;font-size:.8rem}
-
-/* Photos */
-.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.gallery .photo{min-height:130px;font-size:.9rem}
-
-/* Horaires */
-table.hours{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden}
-table.hours td{padding:12px 14px;border-bottom:1px solid #eee7da}
-table.hours td:last-child{text-align:right;font-weight:600}
-table.hours tr.today{background:var(--bordeaux);color:#fff}
-table.hours tr.today td:first-child::after{content:" · aujourd'hui";font-weight:400;font-size:.85rem;opacity:.85}
-.map-card{background:#fff;border-radius:10px;padding:20px;border:1px solid #e6e0d4}
-.map-card address{font-style:normal;font-size:1.1rem;font-weight:600;margin:6px 0 14px}
-
-footer{background:var(--bordeaux-dark);color:#f0dcd9;padding:34px 0 30px;font-size:.92rem}
-footer a{color:#fff}
-footer .wrap{display:grid;gap:14px}
-footer .demo-note{opacity:.8;font-size:.8rem}
-
-.mobilebar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(30,28,26,.96);z-index:20}
-.mobilebar a{flex:1;justify-content:center}
-
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.tab{background:transparent;color:#fff;border:2px solid var(--ocre);padding:.5rem .9rem;border-radius:4px;font:inherit;font-weight:700;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ocre);color:var(--ardoise)}
+.panel{display:none}.panel.actif{display:block}
+.ligne{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-bottom:1px dashed rgba(255,255,255,.25)}
+.ligne span:last-child{color:var(--ocre);font-weight:700;white-space:nowrap}
+.mini{font-size:.85rem;opacity:.8;margin-top:.8rem}
+.badges{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.badge{background:var(--bordeaux);color:#fff;padding:.3rem .7rem;border-radius:4px;font-weight:600;font-size:.85rem}
+/* accès */
+.acces{display:grid;gap:1rem;margin-top:1rem}
+.bloc{background:#fff;border-left:6px solid var(--bordeaux);border-radius:6px;padding:1.1rem 1.2rem}
+.bloc h3{font-size:1.1rem;color:var(--ardoise);margin-bottom:.3rem}
+.ico{font-size:1.5rem}
+/* avis */
+.avis{display:grid;gap:1rem;margin-top:1rem}
+blockquote{background:#fff;border-radius:8px;padding:1.2rem;border-top:5px solid var(--ocre)}
+blockquote p{font-style:italic;font-size:1.05rem}
+blockquote footer{font-size:.8rem;color:#777;margin-top:.5rem}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:8px;overflow:hidden}
+td{padding:.7rem 1rem;border-bottom:1px solid #eee}
+td:last-child{text-align:right}
+tr.today{background:var(--bordeaux);color:#fff;font-weight:700}
+.adresse{background:#fff;border-radius:8px;padding:1.3rem}
+.adresse p{margin-bottom:.6rem}
+footer.pied{background:var(--ardoise);color:#ddd;padding:2rem 1.1rem;text-align:center;font-size:.85rem}
+footer.pied a{color:var(--ocre)}
+.barre{position:fixed;left:0;right:0;bottom:0;display:flex;z-index:50;box-shadow:0 -2px 10px rgba(0,0,0,.2)}
+.barre a{flex:1;text-align:center;padding:1rem .5rem;font-weight:700;text-decoration:none;text-transform:uppercase;letter-spacing:.04em}
+.barre a:first-child{background:var(--ocre);color:var(--ardoise)}
+.barre a:last-child{background:var(--bordeaux);color:#fff}
+@media (max-width:759px){.couperet{transform:scale(.6);transform-origin:right top;right:-40px;top:10px;bottom:auto;opacity:.12}}
 @media (min-width:760px){
-  body{padding-bottom:0}
-  .mobilebar{display:none}
-  .topbar nav{display:flex}
-  .cols{grid-template-columns:1.1fr .9fr;align-items:start}
-  .access-grid{grid-template-columns:repeat(2,1fr)}
-  .reviews{grid-template-columns:repeat(3,1fr)}
-  .gallery{grid-template-columns:repeat(4,1fr)}
-  .hook{opacity:.35;width:150px}
-  .ardoise{padding:30px 34px}
-}
-@media (max-width:420px){
-  .hook{width:80px;right:-10px;top:60px;opacity:.15}
+  body{padding-bottom:0}.barre{display:none}
+  .grid2{grid-template-columns:1.1fr .9fr;align-items:center}
+  .acces{grid-template-columns:repeat(3,1fr)}
+  .avis{grid-template-columns:repeat(3,1fr)}
+  header.hero{padding:4rem 1.5rem 4.6rem}
+  section{padding:4rem 1.5rem}
+  .couperet{width:300px;height:190px;right:40px;bottom:30px;transform:scale(1.5);transform-origin:right bottom}
 }
 </style>
 </head>
 <body>
-
 <div class="demo">Maquette de démonstration — proposition de site, non officielle</div>
 
-<header>
-  <div class="topbar">
-    <a class="logo" href="#accueil" aria-label="Boucherie Mas Drevon, accueil">
-      <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="#b8893b" stroke-width="3"/><path d="M14 38 L40 20 L48 26 L22 44 Z" fill="#fff"/><rect x="40" y="16" width="14" height="6" rx="3" transform="rotate(-34 47 19)" fill="#b8893b"/></svg>
-      Boucherie Mas Drevon
-    </a>
-    <nav aria-label="Navigation principale">
-      <a href="#maison">La boucherie</a>
-      <a href="#etal">L'étal</a>
-      <a href="#acces">Accès</a>
-      <a href="#horaires">Horaires</a>
-    </nav>
-  </div>
-  <div class="hero" id="accueil">
-    <svg class="hook" viewBox="0 0 100 160" aria-hidden="true"><rect x="10" y="6" width="80" height="8" rx="4" fill="#fff"/><path d="M50 14 v40 c0 10 -22 10 -22 30 c0 18 14 26 26 26 c12 0 22 -8 22 -20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>
-    <span class="kicker">Boucherie · Charcuterie · Rôtisserie</span>
-    <h1>Boucherie<br>Mas Drevon</h1>
-    <p class="lead">La boucherie du boulevard Pedro de Luna : viandes de Blonde d'Aquitaine et de Charolais, merguez, saucisses et rôtisserie. Ouverte 7 jours sur 7, le dimanche matin compris.</p>
-    <div class="rating" aria-label="Note Google 4,5 sur 5, 170 avis">
-      <span class="stars" aria-hidden="true">★★★★★</span>
-      <strong>4,5 / 5</strong>
-      <span>· 170 avis Google</span>
-    </div>
-    <div class="quote">« Enfin un steak haché qui a du goût ! »<small>Avis Google, novembre 2026</small></div>
-    <div class="ctas">
-      <a class="btn btn-light" href="tel:+33467272084">📞 Appeler</a>
-      <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Boucherie+Mas+Drevon+238+Bd+Pedro+de+Luna+34070+Montpellier" target="_blank" rel="noopener">📍 Itinéraire</a>
+<header class="hero">
+  <div class="couperet" aria-hidden="true"><div class="lame"><div class="trou"></div></div><div class="manche"></div></div>
+  <div class="wrap">
+    <span class="enseigne">Boucherie · Charcuterie · Montpellier</span>
+    <h1>Boucherie Mas Drevon</h1>
+    <p class="devise">Qualité · Prix · Service</p>
+    <p class="lead">Viandes, préparations maison et rôtisserie, boulevard Pedro de Luna. Ouvert du lundi au samedi, et le dimanche matin.</p>
+    <p class="note"><span class="stars" aria-hidden="true">★★★★½</span> 4,5/5 sur Google (170 avis)</p>
+    <p class="quote-hero">« Enfin un steak haché qui a du goût ! »</p>
+    <div class="btns">
+      <a class="btn btn-call" href="tel:+33467272084">📞 Appeler</a>
+      <a class="btn btn-go" href="https://www.google.com/maps/search/?api=1&query=Boucherie+Mas+Drevon+238+Boulevard+Pedro+de+Luna+34070+Montpellier" target="_blank" rel="noopener">📍 Itinéraire</a>
     </div>
   </div>
-  <div class="store" aria-hidden="true"></div>
 </header>
 
-<div class="status">
-  <div class="status-card" id="statusCard">
-    <span class="dot" aria-hidden="true"></span>
-    <span id="statusText">Aujourd'hui</span>
-    <span id="statusSub"></span>
+<div class="statut-wrap">
+  <div class="statut" id="statut" role="status">
+    <span class="pastille"></span>
+    <div><strong id="statut-titre">Aujourd'hui</strong><br><span id="statut-detail">Lun–sam 9 h – 19 h · dim 9 h – 13 h</span></div>
   </div>
 </div>
 
-<section class="block tiles" id="maison">
-  <div class="wrap cols">
-    <div class="card">
-      <div class="title-row">
-        <svg class="knife" width="36" height="20" viewBox="0 0 72 40" aria-hidden="true"><path d="M2 26 L46 6 L54 14 L10 34 Z" fill="#7a1f24"/><rect x="48" y="6" width="22" height="9" rx="4" transform="rotate(-24 59 10)" fill="#b8893b"/></svg>
-        <h2>La boucherie</h2>
-      </div>
-      <p class="note">Texte d'exemple : il sera réécrit avec vous.</p>
-      <p style="margin-top:10px">Au Mas Drevon, la boucherie accueille les habitants du quartier tous les jours de la semaine. Sur l'étal : de la viande de Blonde d'Aquitaine et de Charolais, des préparations prêtes à cuire, des merguez et des saucisses, et une rôtisserie.</p>
-      <p style="margin-top:10px">Ce que les clients remarquent d'abord, c'est la propreté de la boutique, la fraîcheur de la viande et une équipe souriante. Notre histoire et notre façon de travailler : (à compléter).</p>
-      <div class="badges">
-        <span class="badge">Blonde d'Aquitaine</span>
-        <span class="badge">Charolais</span>
-        <span class="badge">Rôtisserie</span>
-        <span class="badge">Boucherie halal (à confirmer)</span>
-        <span class="badge">Ouvert le dimanche matin</span>
-      </div>
-    </div>
-    <div class="photo">Votre photo ici<br>(la devanture)</div>
-  </div>
-</section>
-
-<section class="block" id="etal" style="background:#ebe5d9">
-  <div class="wrap">
-    <div class="ardoise">
-      <div class="title-row"><h2>À l'ardoise</h2></div>
-      <div class="tabs" role="tablist" aria-label="Catégories">
-        <button class="tab" role="tab" aria-selected="true" aria-controls="p1" id="t1">Viandes</button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2">Saucisses &amp; merguez</button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="p3" id="t3">Rôtisserie</button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="p4" id="t4">Préparations</button>
-      </div>
-      <div class="panel active" id="p1" role="tabpanel" aria-labelledby="t1">
-        <div class="item"><span class="name">Bœuf Blonde d'Aquitaine</span><span class="fill"></span><span class="price">— €</span></div>
-        <div class="item"><span class="name">Bœuf Charolais</span><span class="fill"></span><span class="price">— €</span></div>
-        <div class="item"><span class="name">Steak haché</span><span class="fill"></span><span class="price">— €</span></div>
-        <div class="item"><span class="name">Agneau, veau, volaille (à compléter)</span><span class="fill"></span><span class="price">— €</span></div>
-      </div>
-      <div class="panel" id="p2" role="tabpanel" aria-labelledby="t2">
-        <div class="item"><span class="name">Merguez</span><span class="fill"></span><span class="price">— €</span></div>
-        <div class="item"><span class="name">Saucisses</span><span class="fill"></span><span class="price">— €</span></div>
-        <div class="item"><span class="name">Autres spécialités (à compléter)</span><span class="fill"></span><span class="price">— €</span></div>
-      </div>
-      <div class="panel" id="p3" role="tabpanel" aria-labelledby="t3">
-        <div class="item"><span class="name">Rôtisserie : produits et jours (à compléter)</span><span class="fill"></span><span class="price">— €</span></div>
-      </div>
-      <div class="panel" id="p4" role="tabpanel" aria-labelledby="t4">
-        <div class="item"><span class="name">Préparations prêtes à cuire (à compléter)</span><span class="fill"></span><span class="price">— €</span></div>
-        <div class="item"><span class="name">Commandes pour les fêtes ou les grandes tablées (à confirmer)</span><span class="fill"></span><span class="price">— €</span></div>
-      </div>
-      <p class="note">Tarifs à compléter avec la boucherie. Pour une commande, le plus simple est d'appeler.</p>
-      <div class="ctas"><a class="btn btn-light" href="tel:+33467272084">📞 Appeler la boucherie</a></div>
-    </div>
-  </div>
-</section>
-
-<section class="block tiles" id="acces">
-  <div class="wrap">
-    <div class="title-row"><h2>Venir à la boucherie</h2></div>
-    <div class="access-grid">
-      <div class="access"><div class="ico">T2</div><div><h3>En tramway</h3><p>Ligne 2, arrêts Lemasson ou Croix d'Argent.</p></div></div>
-      <div class="access"><div class="ico">53</div><div><h3>En bus</h3><p>Ligne 53, arrêt Saint-Cléophas.</p></div></div>
-      <div class="access"><div class="ico">P</div><div><h3>En voiture</h3><p>Parking privé sur place, avec des places adaptées.</p></div></div>
-      <div class="access"><div class="ico">♿</div><div><h3>Accès facile</h3><p>Entrée de plain-pied, large porte vitrée : on entre facilement avec une poussette ou un fauteuil.</p></div></div>
-    </div>
-    <p class="note" style="margin-top:12px">Informations relevées sur acceslibre.beta.gouv.fr, à confirmer avec la boucherie.</p>
-  </div>
-</section>
-
-<section class="block" style="background:#ebe5d9">
-  <div class="wrap">
-    <div class="title-row"><h2>Ils en parlent</h2></div>
-    <div class="reviews">
-      <div class="review"><p>« Des viandes de bonne qualité, des préparations appétissantes, une boutique très propre. »</p><small>Avis Google</small></div>
-      <div class="review"><p>« Cette boucherie est d'une propreté exceptionnelle. »</p><small>Avis Google</small></div>
-      <div class="review"><p>« Viande fraîche, bon goût, surtout saucisses et merguez. »</p><small>Avis Google</small></div>
-    </div>
-  </div>
-</section>
-
-<section class="block tiles">
-  <div class="wrap">
-    <div class="title-row"><h2>En images</h2></div>
-    <div class="gallery">
-      <div class="photo">Votre photo ici<br>(l'étal)</div>
-      <div class="photo">Votre photo ici<br>(la rôtisserie)</div>
-      <div class="photo">Votre photo ici<br>(les merguez)</div>
-      <div class="photo">Votre photo ici<br>(l'équipe)</div>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="horaires" style="background:#ebe5d9">
-  <div class="wrap cols">
+<section class="carreaux" id="presentation">
+  <div class="wrap grid2">
     <div>
-      <div class="title-row"><h2>Horaires</h2></div>
-      <table class="hours" id="hoursTable" aria-label="Horaires d'ouverture"></table>
+      <h2><span class="sur">La boutique</span>Votre boucherie de quartier</h2>
+      <p>(Texte d'exemple, à valider avec vous.) Au 238 boulevard Pedro de Luna, la Boucherie Mas Drevon sert le quartier avec une viande fraîche et des préparations appétissantes. Les clients reviennent pour la propreté de la boutique, le sourire de l'équipe et des prix raisonnables.</p>
+      <div class="badges"><span class="badge">Viande halal</span><span class="badge">Rôtisserie</span><span class="badge">Parking</span></div>
+      <p class="mini" style="opacity:.7">Informations à confirmer avec la boucherie.</p>
     </div>
-    <div class="map-card">
-      <div class="title-row"><h2>Adresse</h2></div>
-      <address>238 boulevard Pedro de Luna<br>34070 Montpellier</address>
-      <p><a href="tel:+33467272084"><strong>04 67 27 20 84</strong></a></p>
-      <p style="margin:4px 0 16px"><a href="mailto:boucheriemasdrevon@gmail.com">boucheriemasdrevon@gmail.com</a></p>
-      <div class="ctas">
-        <a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&query=Boucherie+Mas+Drevon+238+Bd+Pedro+de+Luna+34070+Montpellier" target="_blank" rel="noopener">📍 Ouvrir dans Google Maps</a>
-      </div>
+    <div class="photo">Votre photo ici<br>(la vitrine ou le comptoir)</div>
+  </div>
+</section>
+
+<section class="ardoise" id="carte">
+  <div class="wrap">
+    <h2><span class="sur">À l'ardoise</span>Nos viandes et préparations</h2>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-p="p1">Bœuf</button>
+      <button class="tab" role="tab" aria-selected="false" data-p="p2">Préparations</button>
+      <button class="tab" role="tab" aria-selected="false" data-p="p3">Rôtisserie</button>
+    </div>
+    <div class="panel actif" id="p1">
+      <div class="ligne"><span>Blonde d'Aquitaine</span><span>— €/kg</span></div>
+      <div class="ligne"><span>Charolais</span><span>— €/kg</span></div>
+      <div class="ligne"><span>Steak haché</span><span>— €/kg</span></div>
+      <div class="ligne"><span>(à compléter)</span><span>— €</span></div>
+    </div>
+    <div class="panel" id="p2">
+      <div class="ligne"><span>Merguez</span><span>— €/kg</span></div>
+      <div class="ligne"><span>Préparations bouchères (à compléter)</span><span>— €</span></div>
+    </div>
+    <div class="panel" id="p3">
+      <div class="ligne"><span>Rôtisserie (produits et jours à compléter)</span><span>— €</span></div>
+    </div>
+    <p class="mini">Carte et tarifs à compléter avec la boucherie.</p>
+  </div>
+</section>
+
+<section id="acces">
+  <div class="wrap">
+    <h2><span class="sur">Venir à la boucherie</span>L'accès, simplement</h2>
+    <div class="acces">
+      <div class="bloc"><span class="ico">🚋</span><h3>En tram</h3><p>Arrêt Lemasson à proximité (à confirmer).</p></div>
+      <div class="bloc"><span class="ico">🅿️</span><h3>En voiture</h3><p>Parking sur place, avec places adaptées.</p></div>
+      <div class="bloc"><span class="ico">♿</span><h3>Accessible</h3><p>Entrée de plain-pied, sans marche, large porte vitrée.</p></div>
+    </div>
+    <p class="mini" style="opacity:.7">D'après la fiche AccesLibre de la boucherie, à vérifier.</p>
+  </div>
+</section>
+
+<section class="carreaux" id="avis">
+  <div class="wrap">
+    <h2><span class="sur">Avis Google</span>Ce qu'en disent les clients</h2>
+    <div class="avis">
+      <blockquote><p>Des viandes de bonne qualité, des préparations appétissantes, une boutique très propre.</p><footer>Avis Google</footer></blockquote>
+      <blockquote><p>Nous avons apprécié la fraîcheur de la viande et la propreté des lieux.</p><footer>Avis Google</footer></blockquote>
+      <blockquote><p>Méchante merguez</p><footer>Avis Google</footer></blockquote>
     </div>
   </div>
 </section>
 
-<footer>
-  <div class="wrap">
-    <strong style="font-family:'Alfa Slab One',serif;font-size:1.2rem;color:#fff">Boucherie Mas Drevon</strong>
-    <span>238 bd Pedro de Luna, 34070 Montpellier · <a href="tel:+33467272084">04 67 27 20 84</a> · <a href="https://www.facebook.com/boucheriemasdrevon/" target="_blank" rel="noopener">Facebook</a></span>
-    <span class="demo-note">Maquette de démonstration réalisée par Célian Khadri et Naim Bousnassel. Site non officiel, contenu à valider avec la boucherie.</span>
+<section id="infos">
+  <div class="wrap grid2" style="align-items:start">
+    <div>
+      <h2><span class="sur">Horaires</span>Quand passer</h2>
+      <table>
+        <tr data-j="1"><td>Lundi</td><td>9:00 – 19:00</td></tr>
+        <tr data-j="2"><td>Mardi</td><td>9:00 – 19:00</td></tr>
+        <tr data-j="3"><td>Mercredi</td><td>9:00 – 19:00</td></tr>
+        <tr data-j="4"><td>Jeudi</td><td>9:00 – 19:00</td></tr>
+        <tr data-j="5"><td>Vendredi</td><td>9:00 – 19:00</td></tr>
+        <tr data-j="6"><td>Samedi</td><td>9:00 – 19:00</td></tr>
+        <tr data-j="0"><td>Dimanche</td><td>9:00 – 13:00</td></tr>
+      </table>
+    </div>
+    <div class="adresse">
+      <h2><span class="sur">Nous trouver</span>Adresse</h2>
+      <p><strong>238 boulevard Pedro de Luna<br>34070 Montpellier</strong></p>
+      <p>📞 <a href="tel:+33467272084">04 67 27 20 84</a></p>
+      <div class="btns"><a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&query=Boucherie+Mas+Drevon+238+Boulevard+Pedro+de+Luna+34070+Montpellier" target="_blank" rel="noopener">Ouvrir dans Google Maps</a></div>
+      <div class="photo" style="margin-top:1rem;min-height:140px">Votre photo ici<br>(la devanture)</div>
+    </div>
   </div>
+</section>
+
+<footer class="pied">
+  <p><strong>Boucherie Mas Drevon</strong> · 238 bd Pedro de Luna, 34070 Montpellier · 04 67 27 20 84</p>
+  <p style="margin-top:.5rem">Maquette réalisée par Célian Khadri et Naim Bousnassel · <a href="mailto:celian.khadri@gmail.com">celian.khadri@gmail.com</a></p>
 </footer>
 
-<div class="mobilebar">
-  <a class="btn btn-light" href="tel:+33467272084">📞 Appeler</a>
-  <a class="btn btn-dark" style="border-color:#fff" href="https://www.google.com/maps/search/?api=1&query=Boucherie+Mas+Drevon+238+Bd+Pedro+de+Luna+34070+Montpellier" target="_blank" rel="noopener">📍 Itinéraire</a>
-</div>
+<nav class="barre" aria-label="Actions rapides">
+  <a href="tel:+33467272084">📞 Appeler</a>
+  <a href="https://www.google.com/maps/search/?api=1&query=Boucherie+Mas+Drevon+238+Boulevard+Pedro+de+Luna+34070+Montpellier" target="_blank" rel="noopener">📍 Itinéraire</a>
+</nav>
 
 <script>
-// Horaires : [ouverture, fermeture] en minutes ; index 0 = dimanche
-const HOURS = {
-  0: [[540, 780]],
-  1: [[540, 1140]], 2: [[540, 1140]], 3: [[540, 1140]],
-  4: [[540, 1140]], 5: [[540, 1140]], 6: [[540, 1140]]
-};
-const DAYS = ["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
-const ORDER = [1,2,3,4,5,6,0];
-const fmt = m => String(Math.floor(m/60)).padStart(2,"0") + "h" + String(m%60).padStart(2,"0");
-function parisNow(){
-  const p = new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Paris",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
-  const g = t => p.find(x => x.type === t).value;
-  const wd = {Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[g("weekday")];
-  return {day: wd, min: (parseInt(g("hour"),10) % 24) * 60 + parseInt(g("minute"),10)};
-}
-function renderStatus(){
-  const {day, min} = parisNow();
-  const card = document.getElementById("statusCard");
-  const slots = HOURS[day] || [];
-  const cur = slots.find(s => min >= s[0] && min < s[1]);
-  card.classList.remove("open","closed");
-  if (cur){
-    card.classList.add("open");
-    document.getElementById("statusText").textContent = "Aujourd'hui : ouvert";
-    document.getElementById("statusSub").textContent = "Jusqu'à " + fmt(cur[1]) + " · " + slots.map(s => fmt(s[0]) + " – " + fmt(s[1])).join(", ");
-  } else {
-    card.classList.add("closed");
-    document.getElementById("statusText").textContent = "Aujourd'hui : fermé";
-    const next = slots.find(s => min < s[0]);
-    let sub;
-    if (next) sub = "Ouvre à " + fmt(next[0]);
-    else {
-      let d = (day + 1) % 7, n = 0;
-      while (!(HOURS[d] && HOURS[d].length) && n < 7){ d = (d + 1) % 7; n++; }
-      sub = "Réouverture " + DAYS[d].toLowerCase() + " à " + fmt(HOURS[d][0][0]);
-    }
-    document.getElementById("statusSub").textContent = sub;
-  }
-  const t = document.getElementById("hoursTable");
-  t.innerHTML = ORDER.map(d => {
-    const s = HOURS[d] || [];
-    return '<tr class="' + (d === day ? "today" : "") + '"><td>' + DAYS[d] + '</td><td>' + (s.length ? s.map(x => fmt(x[0]) + " – " + fmt(x[1])).join(", ") : "Fermé") + '</td></tr>';
-  }).join("");
-}
-renderStatus();
-setInterval(renderStatus, 60000);
-
-// Onglets
-document.querySelectorAll(".tab").forEach(tab => {
-  tab.addEventListener("click", () => {
-    document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected","false"));
-    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-    tab.setAttribute("aria-selected","true");
-    document.getElementById(tab.getAttribute("aria-controls")).classList.add("active");
+document.querySelectorAll('.tab').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected','false')});
+    document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('actif')});
+    b.setAttribute('aria-selected','true');
+    document.getElementById(b.dataset.p).classList.add('actif');
   });
 });
+(function(){
+  var H={0:[9,13],1:[9,19],2:[9,19],3:[9,19],4:[9,19],5:[9,19],6:[9,19]};
+  var parts=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+  var wd=parts.find(function(p){return p.type==='weekday'}).value.replace('.','').toLowerCase();
+  var map={dim:0,lun:1,mar:2,mer:3,jeu:4,ven:5,sam:6};
+  var j=map[wd.slice(0,3)];
+  var h=parseInt(parts.find(function(p){return p.type==='hour'}).value,10)%24;
+  var m=parseInt(parts.find(function(p){return p.type==='minute'}).value,10);
+  var t=h+m/60, s=H[j], el=document.getElementById('statut');
+  var row=document.querySelector('tr[data-j="'+j+'"]'); if(row) row.classList.add('today');
+  var titre=document.getElementById('statut-titre'), det=document.getElementById('statut-detail');
+  if(t>=s[0] && t<s[1]){el.classList.add('ouvert');titre.textContent="Aujourd'hui : ouvert";det.textContent='Jusqu’à '+s[1]+' h';}
+  else{el.classList.add('ferme');titre.textContent="Aujourd'hui : fermé pour le moment";
+    var n=H[(j+1)%7]; det.textContent=(t<s[0]?'Ouverture à '+s[0]+' h':'Réouverture demain à '+n[0]+' h');}
+})();
 </script>
 </body>
 </html>
