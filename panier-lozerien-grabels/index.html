@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Le Panier Lozérien &amp; Co – Épicerie à Grabels (maquette)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --granit:#4b5250;   /* granit du mont Lozère */
+  --paille:#e9d9a8;   /* herbe sèche des causses */
+  --pin:#2f5135;      /* forêts de pins */
+  --chataigne:#7a4a2a;/* châtaigne des Cévennes */
+  --laine:#faf6ec;    /* laine écrue */
+  --texte:#262a28;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Work Sans",system-ui,sans-serif;background:var(--laine);color:var(--texte);line-height:1.6;font-size:17px;overflow-x:hidden}
+h1,h2,h3{font-family:"Alegreya",Georgia,serif;line-height:1.12}
+a{color:inherit}
+.demo{background:var(--texte);color:var(--laine);text-align:center;font-size:.85rem;padding:.5rem 1rem}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{position:relative;overflow:hidden;padding:64px 0}
+header{position:relative;overflow:hidden;background:var(--pin);color:var(--laine);padding:26px 0 0}
+.logo{font-family:"Alegreya",serif;font-weight:800;font-size:1.25rem;display:flex;align-items:center;gap:.5rem}
+.logo svg{width:30px;height:30px}
+.hero{padding:40px 0 30px;max-width:640px;position:relative;z-index:2}
+.hero h1{font-size:clamp(2.3rem,7vw,4rem)}
+.hero .slogan{font-size:1.2rem;margin-top:10px;color:var(--paille);font-weight:500}
+.note{display:inline-flex;gap:.5rem;align-items:center;margin-top:18px;background:rgba(255,255,255,.12);padding:.4rem .85rem;border-radius:8px;font-weight:500}
+.stars{color:var(--paille);letter-spacing:2px}
+.quote-hero{margin-top:16px;font-style:italic;max-width:42ch;border-left:3px solid var(--paille);padding-left:12px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:.85rem 1.4rem;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid transparent}
+.btn-plein{background:var(--paille);color:var(--pin)}
+.btn-ligne{border-color:var(--laine);color:var(--laine)}
+.montagnes{display:block;width:100%;height:110px;margin-top:-10px}
+/* Encadré du jour */
+.today{background:#fff;border-radius:14px;padding:18px 20px;box-shadow:0 6px 24px rgba(0,0,0,.08);margin-top:-36px;position:relative;z-index:3;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;border-top:6px solid var(--chataigne)}
+.pastille{width:14px;height:14px;border-radius:50%;display:inline-block;background:#999}
+.ouvert .pastille{background:#3c8a4f}.ferme .pastille{background:#b5462f}.pause .pastille{background:#d99a2b}
+.today strong{font-size:1.15rem}
+.small{font-size:.9rem;opacity:.8}
+h2{font-size:clamp(1.8rem,4.5vw,2.6rem);margin-bottom:14px;color:var(--pin)}
+/* Motif vannerie sous les titres */
+h2::after{content:"";display:block;width:90px;height:10px;margin-top:10px;background:
+  repeating-linear-gradient(45deg,var(--chataigne) 0 4px,transparent 4px 8px),
+  repeating-linear-gradient(-45deg,#b98652 0 4px,transparent 4px 8px);border-radius:3px}
+.exemple{font-size:.85rem;background:#efe6cc;display:inline-block;padding:.2rem .6rem;border-radius:6px;margin-bottom:10px}
+.grid2{display:grid;gap:28px}
+.photo{background:repeating-linear-gradient(45deg,#efe7d3 0 12px,#e7ddc4 12px 24px);border:2px dashed #c4b186;border-radius:14px;min-height:180px;display:flex;align-items:center;justify-content:center;text-align:center;color:#6c5b3c;font-weight:500;padding:12px}
+/* Rayons */
+.rayons{background:var(--paille)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{font:inherit;font-weight:600;border:2px solid var(--pin);background:transparent;color:var(--pin);padding:.5rem 1rem;border-radius:10px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--pin);color:var(--laine)}
+.panel{display:none}.panel.actif{display:block}
+.liste{display:grid;gap:10px}
+.item{display:flex;justify-content:space-between;gap:12px;background:var(--laine);padding:14px 16px;border-radius:10px;border-left:5px solid var(--chataigne)}
+.item .prix{font-weight:600;white-space:nowrap;color:var(--chataigne)}
+/* Point relais */
+.relais{display:grid;gap:18px;margin-top:10px}
+.bloc{background:#fff;border-radius:14px;padding:20px;border:2px solid #e3d9bf}
+.bloc h3{font-size:1.3rem;color:var(--chataigne);margin-bottom:6px}
+.icone{width:44px;height:44px;margin-bottom:8px}
+/* Avis */
+.avis{background:var(--granit);color:var(--laine)}
+.avis h2{color:var(--laine)}
+.avis-grid{display:grid;gap:18px;margin-top:18px}
+.avis blockquote{background:rgba(255,255,255,.08);border-radius:14px;padding:20px;font-style:italic;border-top:4px solid var(--paille)}
+.avis blockquote footer{font-style:normal;font-size:.85rem;opacity:.75;margin-top:8px}
+.pin-deco{position:absolute;right:-30px;bottom:-20px;width:200px;opacity:.12;pointer-events:none}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}
+td{padding:12px 16px;border-bottom:1px solid #eee5cf}
+tr.jour td{background:#e7efe3;font-weight:600}
+tr.jour td:first-child{border-left:5px solid var(--pin)}
+.carte{background:#fff;border-radius:14px;padding:22px}
+footer.pied{background:var(--pin);color:var(--laine);padding:36px 0 110px;font-size:.92rem}
+.barre{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -4px 18px rgba(0,0,0,.12);z-index:50}
+.barre a{flex:1}
+.barre .btn-plein{background:var(--pin);color:var(--laine)}
+.barre .btn-ligne{border-color:var(--pin);color:var(--pin)}
+@media(min-width:800px){
+  .grid2{grid-template-columns:1fr 1fr}
+  .relais{grid-template-columns:repeat(3,1fr)}
+  .avis-grid{grid-template-columns:repeat(3,1fr)}
+  .barre{display:none}
+  footer.pied{padding-bottom:40px}
+}
+@media(max-width:799px){.pin-deco{width:120px}}
+</style>
+</head>
+<body>
+<div class="demo">Maquette de démonstration — proposition de site, non officielle</div>
+
+<header>
+  <div class="wrap">
+    <div class="logo">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 18h28l-3 16H9z" fill="#e9d9a8"/><path d="M11 18c0-7 4-11 9-11s9 4 9 11" stroke="#e9d9a8" stroke-width="3" fill="none"/><path d="M8 24h24M9 29h22" stroke="#7a4a2a" stroke-width="2"/></svg>
+      Le Panier Lozérien &amp; Co
+    </div>
+    <div class="hero">
+      <h1>L'épicerie de Grabels qui sent bon la Lozère.</h1>
+      <p class="slogan">« Le bon goût de Lozère, chez vous. »</p>
+      <div class="note"><span class="stars">★★★★★</span> 4,8/5 · 64 avis Google</div>
+      <p class="quote-hero">« L'accueil est vraiment sympa, je n'ai jamais attendu plus que 2 à 3 minutes. »</p>
+      <div class="btns">
+        <a class="btn btn-plein" href="tel:+33467793301">Appeler</a>
+        <a class="btn btn-ligne" href="https://www.google.com/maps/search/?api=1&query=Le%20Panier%20Lozerien%20%26%20Co%20404%20Rue%20de%20la%20Valsi%C3%A8re%2034790%20Grabels" target="_blank" rel="noopener">Itinéraire</a>
+      </div>
+    </div>
+  </div>
+  <svg class="montagnes" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 70 L120 40 L210 62 L330 22 L450 58 L560 34 L680 66 L800 28 L930 60 L1040 36 L1200 64 V110 H0Z" fill="#4b5250" opacity=".55"/>
+    <path d="M0 90 L150 66 L280 84 L420 56 L560 86 L700 62 L860 88 L1000 64 L1200 86 V110 H0Z" fill="#faf6ec"/>
+  </svg>
+</header>
+
+<div class="wrap">
+  <div class="today" id="today" aria-live="polite">
+    <span class="pastille"></span>
+    <div><strong id="etat">Aujourd'hui</strong><div class="small" id="detail"></div></div>
+    <div class="small">404 rue de la Valsière, Grabels · fermé le dimanche</div>
+  </div>
+</div>
+
+<section id="presentation">
+  <div class="wrap grid2">
+    <div>
+      <h2>Une épicerie de producteurs</h2>
+      <span class="exemple">Texte d'exemple : il sera réécrit avec vous</span>
+      <p>Au Panier Lozérien &amp; Co, on fait ses courses comme au marché : du bon pain, des fruits et légumes de saison, de la viande locale, des produits fermiers et plein de gourmandises.</p>
+      <p style="margin-top:10px">Des producteurs passionnés, du savoir-faire et des produits choisis avec soin, avec un accueil qui donne envie de revenir. L'histoire de la boutique et de ses liens avec la Lozère : (à compléter).</p>
+    </div>
+    <div class="photo">Votre photo ici<br>(la devanture)</div>
+  </div>
+</section>
+
+<section class="rayons" id="rayons">
+  <div class="wrap">
+    <h2>Les rayons</h2>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-p="p1">Frais</button>
+      <button class="tab" role="tab" aria-selected="false" data-p="p2">Boulangerie et épicerie</button>
+      <button class="tab" role="tab" aria-selected="false" data-p="p3">Boissons</button>
+    </div>
+    <div class="panel actif" id="p1"><div class="liste">
+      <div class="item"><span>Fruits et légumes de saison</span><span class="prix">— €</span></div>
+      <div class="item"><span>Viande locale</span><span class="prix">— €</span></div>
+      <div class="item"><span>Produits laitiers et fromages</span><span class="prix">— €</span></div>
+      <div class="item"><span>Œufs</span><span class="prix">— €</span></div>
+      <div class="item"><span>Poisson</span><span class="prix">— €</span></div>
+    </div></div>
+    <div class="panel" id="p2"><div class="liste">
+      <div class="item"><span>Pain</span><span class="prix">— €</span></div>
+      <div class="item"><span>Confitures (dont l'abricot, saluée par les clients)</span><span class="prix">— €</span></div>
+      <div class="item"><span>Produits fermiers et gourmandises</span><span class="prix">— €</span></div>
+      <div class="item"><span>Spécialités de Lozère (à compléter)</span><span class="prix">— €</span></div>
+    </div></div>
+    <div class="panel" id="p3"><div class="liste">
+      <div class="item"><span>Boissons sans alcool</span><span class="prix">— €</span></div>
+      <div class="item"><span>Vins et boissons alcoolisées</span><span class="prix">— €</span></div>
+    </div></div>
+    <p class="small" style="margin-top:12px">Produits et tarifs à compléter avec la boutique. Nos producteurs : (à compléter).</p>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <h2>Pratique au quotidien</h2>
+    <div class="relais">
+      <div class="bloc">
+        <svg class="icone" viewBox="0 0 44 44" aria-hidden="true"><rect x="6" y="12" width="32" height="24" rx="3" fill="#e9d9a8"/><path d="M6 18h32M22 12v24" stroke="#7a4a2a" stroke-width="2.5"/></svg>
+        <h3>Point relais colis</h3>
+        <p>Déposez ou récupérez vos colis Mondial Relais pendant les heures d'ouverture, et profitez-en pour faire un tour dans les rayons.</p>
+      </div>
+      <div class="bloc">
+        <svg class="icone" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="16" fill="#e9d9a8"/><path d="M22 12v10l7 5" stroke="#2f5135" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+        <h3>Pause de midi</h3>
+        <p>La boutique ferme entre 13h et 15h. L'encadré en haut de page vous dit si c'est ouvert en ce moment.</p>
+      </div>
+      <div class="bloc">
+        <svg class="icone" viewBox="0 0 44 44" aria-hidden="true"><path d="M8 30 L18 14 L24 22 L30 12 L38 30Z" fill="#4b5250"/><path d="M4 34h36" stroke="#2f5135" stroke-width="3"/></svg>
+        <h3>Circuit court</h3>
+        <p>Recensée sur la carte des circuits courts de l'UFC-Que Choisir. Commandes et paniers : (à compléter).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="avis">
+  <svg class="pin-deco" viewBox="0 0 100 140" aria-hidden="true"><path d="M50 0 L80 50 H64 L90 90 H60 L96 130 H4 L40 90 H10 L36 50 H20Z" fill="#e9d9a8"/></svg>
+  <div class="wrap">
+    <h2>Ce qu'en disent les clients</h2>
+    <div class="avis-grid">
+      <blockquote>« La gérante a été très accueillante, souriante et disponible. »<footer>Avis Google</footer></blockquote>
+      <blockquote>« Je repars avec quelques bons produits alimentaires. »<footer>Avis Google</footer></blockquote>
+      <blockquote>« J'ai découvert ce joli magasin par la même occasion. »<footer>Avis Google</footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="photos">
+  <div class="wrap">
+    <h2>En images</h2>
+    <div class="grid2">
+      <div class="photo">Votre photo ici<br>(l'étal de fruits et légumes)</div>
+      <div class="photo">Votre photo ici<br>(le rayon boucherie)</div>
+      <div class="photo">Votre photo ici<br>(les produits de Lozère)</div>
+      <div class="photo">Votre photo ici<br>(l'équipe, si elle le souhaite)</div>
+    </div>
+  </div>
+</section>
+
+<section id="infos" style="background:#f1ead6">
+  <div class="wrap grid2">
+    <div>
+      <h2>Horaires</h2>
+      <table id="horaires">
+        <tr data-j="1"><td>Lundi</td><td>9h30 – 13h · 15h – 19h</td></tr>
+        <tr data-j="2"><td>Mardi</td><td>9h30 – 13h · 15h – 19h</td></tr>
+        <tr data-j="3"><td>Mercredi</td><td>9h30 – 13h · 15h – 19h</td></tr>
+        <tr data-j="4"><td>Jeudi</td><td>9h30 – 13h · 15h – 19h</td></tr>
+        <tr data-j="5"><td>Vendredi</td><td>9h30 – 13h · 15h – 19h</td></tr>
+        <tr data-j="6"><td>Samedi</td><td>9h30 – 13h · 15h – 19h</td></tr>
+        <tr data-j="0"><td>Dimanche</td><td>Fermé</td></tr>
+      </table>
+      <p class="small" style="margin-top:8px">Heure de réouverture l'après-midi à confirmer.</p>
+    </div>
+    <div>
+      <h2>Nous trouver</h2>
+      <div class="carte">
+        <p><strong>Le Panier Lozérien &amp; Co</strong><br>404 rue de la Valsière<br>34790 Grabels</p>
+        <p style="margin-top:10px">Téléphone : <a href="tel:+33467793301">04 67 79 33 01</a></p>
+        <p class="small" style="margin-top:6px">Repère et stationnement : (à compléter)</p>
+        <div class="btns"><a class="btn btn-plein" style="background:var(--pin);color:var(--laine)" href="https://www.google.com/maps/search/?api=1&query=Le%20Panier%20Lozerien%20%26%20Co%20404%20Rue%20de%20la%20Valsi%C3%A8re%2034790%20Grabels" target="_blank" rel="noopener">Ouvrir dans Google Maps</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="pied">
+  <div class="wrap">
+    <p><strong>Le Panier Lozérien &amp; Co</strong> · 404 rue de la Valsière, 34790 Grabels · <a href="tel:+33467793301">04 67 79 33 01</a></p>
+    <p class="small" style="margin-top:12px">Maquette de démonstration réalisée par Célian Khadri et Naim Bousnassel. Non officielle.</p>
+  </div>
+</footer>
+
+<div class="barre">
+  <a class="btn btn-plein" href="tel:+33467793301">Appeler</a>
+  <a class="btn btn-ligne" href="https://www.google.com/maps/search/?api=1&query=Le%20Panier%20Lozerien%20%26%20Co%20404%20Rue%20de%20la%20Valsi%C3%A8re%2034790%20Grabels" target="_blank" rel="noopener">Itinéraire</a>
+</div>
+
+<script>
+document.querySelectorAll('.tab').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(t){t.setAttribute('aria-selected','false')});
+    document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('actif')});
+    b.setAttribute('aria-selected','true');
+    document.getElementById(b.dataset.p).classList.add('actif');
+  });
+});
+(function(){
+  var S=[[570,780],[900,1140]];
+  var H={0:[],1:S,2:S,3:S,4:S,5:S,6:S};
+  var noms=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+  var parts=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',weekday:'long',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+  var g={};parts.forEach(function(p){g[p.type]=p.value});
+  var j=noms.indexOf(g.weekday.toLowerCase());var m=(parseInt(g.hour,10)%24)*60+parseInt(g.minute,10);
+  function hm(x){return Math.floor(x/60)+'h'+(x%60?('0'+x%60).slice(-2):'')}
+  var box=document.getElementById('today'),etat=document.getElementById('etat'),det=document.getElementById('detail');
+  var cr=H[j],ouvert=false,txt='',cls='ferme';
+  cr.forEach(function(c){if(m>=c[0]&&m<c[1]){ouvert=true;txt='Ferme à '+hm(c[1])}});
+  if(ouvert){cls='ouvert'}else{
+    var prochain=cr.filter(function(c){return c[0]>m})[0];
+    if(prochain){txt='Rouvre aujourd’hui à '+hm(prochain[0]);if(m>=cr[0][0])cls='pause'}
+    else{for(var k=1;k<=7;k++){var d=(j+k)%7;if(H[d].length){txt='Réouverture '+noms[d]+' à '+hm(H[d][0][0]);break}}}
+  }
+  box.classList.add(cls);
+  etat.textContent='Aujourd’hui ('+noms[j]+') : '+(ouvert?'ouvert':(cls==='pause'?'pause de midi':'fermé'));
+  det.textContent=txt;
+  var tr=document.querySelector('#horaires tr[data-j="'+j+'"]');if(tr)tr.classList.add('jour');
+})();
+</script>
+</body>
+</html>
