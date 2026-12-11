@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Aliciane – Artisan fleuriste à Saint-Jean-de-Védas (maquette)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --feuille:#2f4a3a;
+  --feuille-fonce:#1f3328;
+  --petale:#e9b8bc;
+  --petale-clair:#f7e3e3;
+  --creme:#fbf6ef;
+  --corail:#c4634d;
+  --or:#c9a45c;
+  --texte:#26302a;
+  --gris:#5e6b63;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Karla',system-ui,sans-serif;color:var(--texte);background:var(--creme);line-height:1.6;overflow-x:hidden;padding-bottom:76px}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.15;color:var(--feuille-fonce)}
+a{color:inherit}
+.demo{background:var(--feuille-fonce);color:#fff;text-align:center;font-size:.82rem;padding:.55rem 1rem;letter-spacing:.02em}
+.demo strong{color:var(--petale)}
+header.top{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;padding:1rem 1.25rem;background:var(--creme);border-bottom:1px solid #eadfd2}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none}
+.logo svg{width:38px;height:38px}
+.logo span{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:700;color:var(--feuille);letter-spacing:.04em}
+nav.menu{display:none;gap:1.4rem;font-size:.95rem}
+nav.menu a{text-decoration:none;color:var(--gris)}
+nav.menu a:hover{color:var(--corail)}
+.hero{position:relative;overflow:hidden;padding:3rem 1.25rem 3.5rem;background:linear-gradient(180deg,var(--petale-clair) 0%,var(--creme) 100%)}
+.hero .branche{position:absolute;right:-50px;top:-20px;width:130px;opacity:.22;pointer-events:none}
+.hero .branche2{display:none;position:absolute;left:-110px;bottom:-60px;width:180px;opacity:.3;transform:rotate(160deg);pointer-events:none}
+.hero-inner{position:relative;max-width:1100px;margin:0 auto}
+.surtitre{font-size:.8rem;text-transform:uppercase;letter-spacing:.18em;color:var(--corail);font-weight:700}
+.hero h1{font-size:2.6rem;margin:.4rem 0 .8rem}
+.hero h1 em{font-style:italic;color:var(--corail)}
+.accroche{font-size:1.1rem;color:var(--gris);max-width:34rem}
+.note{display:inline-flex;align-items:center;gap:.5rem;margin:1.2rem 0 .6rem;background:#fff;border-radius:999px;padding:.4rem .9rem;box-shadow:0 2px 10px rgba(47,74,58,.08);font-size:.92rem}
+.etoiles{color:var(--or);letter-spacing:.1em}
+.citation{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.25rem;color:var(--feuille);border-left:3px solid var(--petale);padding-left:.9rem;margin:1rem 0 1.6rem;max-width:32rem}
+.citation small{display:block;font-family:'Karla',sans-serif;font-style:normal;font-size:.78rem;color:var(--gris);margin-top:.2rem}
+.boutons{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.4rem;border-radius:999px;text-decoration:none;font-weight:700;font-size:.98rem;border:2px solid transparent;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn-plein{background:var(--feuille);color:#fff}
+.btn-plein:hover{background:var(--feuille-fonce)}
+.btn-ligne{border-color:var(--feuille);color:var(--feuille);background:#fff}
+.btn svg{width:18px;height:18px}
+.aujourdhui{max-width:1100px;margin:-1.6rem auto 0;position:relative;z-index:2;padding:0 1.25rem}
+.aujourdhui .carte{background:#fff;border-radius:18px;padding:1.1rem 1.3rem;box-shadow:0 8px 30px rgba(47,74,58,.12);display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.pastille{width:14px;height:14px;border-radius:50%;flex:none}
+.ouvert .pastille{background:#3f9b62;box-shadow:0 0 0 5px rgba(63,155,98,.18)}
+.ferme .pastille{background:var(--corail);box-shadow:0 0 0 5px rgba(196,99,77,.18)}
+.aujourdhui strong{font-size:1.05rem}
+.aujourdhui .detail{color:var(--gris);font-size:.93rem}
+section{position:relative;overflow:hidden;padding:3.5rem 1.25rem}
+.wrap{max-width:1100px;margin:0 auto;position:relative}
+.titre-section{font-size:2.1rem;margin-bottom:.4rem}
+.sous-titre{color:var(--gris);margin-bottom:1.8rem;max-width:40rem}
+.exemple{display:inline-block;font-size:.75rem;background:var(--petale-clair);color:var(--corail);border-radius:6px;padding:.15rem .5rem;margin-bottom:.8rem;font-weight:700}
+.presentation .grille{display:grid;gap:2rem}
+.presentation p{margin-bottom:1rem}
+.chiffres{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1rem}
+.chiffres div{background:#fff;border-radius:14px;padding:1rem .6rem;text-align:center;border:1px solid #efe5d8}
+.chiffres b{display:block;font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--feuille)}
+.chiffres span{font-size:.78rem;color:var(--gris)}
+.photo{background:repeating-linear-gradient(45deg,#f3ebe0,#f3ebe0 10px,#efe4d6 10px,#efe4d6 20px);border:2px dashed #d9c8b4;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#9a8670;font-weight:700;font-size:.9rem;min-height:200px;text-align:center;padding:1rem}
+.prestations{background:#fff}
+.onglets{display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.5rem;margin-bottom:1.4rem;scrollbar-width:none}
+.onglets::-webkit-scrollbar{display:none}
+.onglet{flex:none;border:1.5px solid #e1d5c6;background:var(--creme);color:var(--texte);border-radius:999px;padding:.55rem 1.1rem;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+.onglet[aria-selected="true"]{background:var(--feuille);border-color:var(--feuille);color:#fff}
+.panneau{display:none}
+.panneau.actif{display:block}
+.ligne{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.85rem 0;border-bottom:1px dashed #e5d9ca}
+.ligne span:first-child{font-weight:500}
+.ligne .prix{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--corail);white-space:nowrap}
+.note-tarif{font-size:.85rem;color:var(--gris);margin-top:1rem;font-style:italic}
+.distance{background:var(--feuille);color:#fff}
+.distance h2{color:#fff}
+.distance .sous-titre{color:#d7e3da}
+.etapes{display:grid;gap:1rem;counter-reset:e}
+.etape{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:1.2rem 1.2rem 1.2rem 4rem;position:relative}
+.etape::before{counter-increment:e;content:counter(e);position:absolute;left:1.1rem;top:1.1rem;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--petale);color:var(--feuille-fonce);font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.3rem;display:flex;align-items:center;justify-content:center}
+.etape h3{color:#fff;font-size:1.35rem;margin-bottom:.2rem}
+.etape p{color:#d7e3da;font-size:.95rem}
+.distance .petales{position:absolute;right:-30px;bottom:-40px;width:200px;opacity:.15;pointer-events:none}
+.distance .btn-plein{background:var(--petale);color:var(--feuille-fonce);margin-top:1.4rem}
+.avis-liste{display:grid;gap:1rem}
+.avis-carte{background:#fff;border-radius:16px;padding:1.3rem;border:1px solid #efe5d8;position:relative}
+.avis-carte::before{content:"“";font-family:'Cormorant Garamond',serif;font-size:4rem;color:var(--petale);position:absolute;top:-.6rem;left:.8rem;line-height:1}
+.avis-carte p{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-style:italic;padding-top:1rem}
+.avis-carte small{color:var(--gris);font-size:.8rem}
+.galerie{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.galerie .photo{min-height:150px}
+.galerie .photo.grande{grid-column:span 2;min-height:220px}
+.horaires{background:#fff}
+.horaires .grille{display:grid;gap:2rem}
+table.h{width:100%;border-collapse:collapse}
+table.h td{padding:.7rem .6rem;border-bottom:1px solid #f0e7dc}
+table.h td:last-child{text-align:right;color:var(--gris)}
+table.h tr.jour-actuel td{background:var(--petale-clair);font-weight:700;color:var(--feuille-fonce)}
+table.h tr.jour-actuel td:first-child{border-radius:10px 0 0 10px}
+table.h tr.jour-actuel td:last-child{border-radius:0 10px 10px 0;color:var(--feuille-fonce)}
+.adresse-carte{background:var(--creme);border-radius:18px;padding:1.4rem;border:1px solid #efe5d8}
+.adresse-carte p{margin-bottom:.6rem}
+.a-confirmer{font-size:.82rem;color:var(--corail);font-style:italic}
+footer{background:var(--feuille-fonce);color:#c9d6cd;padding:2.5rem 1.25rem 2rem;font-size:.9rem}
+footer .wrap{display:grid;gap:1.2rem}
+footer b{color:#fff;font-family:'Cormorant Garamond',serif;font-size:1.5rem}
+footer .mention{font-size:.78rem;color:#8fa596;border-top:1px solid rgba(255,255,255,.1);padding-top:1rem}
+.barre-mobile{position:fixed;left:0;right:0;bottom:0;display:flex;gap:.5rem;padding:.6rem .7rem calc(.6rem + env(safe-area-inset-bottom));background:rgba(251,246,239,.97);border-top:1px solid #e7dccd;z-index:50;box-shadow:0 -4px 18px rgba(0,0,0,.06)}
+.barre-mobile a{flex:1;justify-content:center}
+@media (min-width:760px){
+  body{padding-bottom:0}
+  .barre-mobile{display:none}
+  nav.menu{display:flex}
+  .hero{padding:4.5rem 2rem 5rem}
+  .hero h1{font-size:3.8rem;max-width:15ch}
+  .hero .branche{width:340px;right:0;top:-20px;opacity:.6}
+  .hero .branche2{display:block;width:220px}
+  .presentation .grille,.horaires .grille{grid-template-columns:1.1fr .9fr;align-items:start}
+  .etapes{grid-template-columns:repeat(3,1fr)}
+  .avis-liste{grid-template-columns:repeat(3,1fr)}
+  .galerie{grid-template-columns:repeat(4,1fr)}
+  .galerie .photo.grande{grid-column:span 2;grid-row:span 2;min-height:100%}
+  section{padding:4.5rem 2rem}
+  footer .wrap{grid-template-columns:2fr 1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="demo"><strong>Maquette de démonstration</strong> — proposition de site, non officielle</div>
+
+<header class="top">
+  <a class="logo" href="#accueil" aria-label="Aliciane, accueil">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none"><circle cx="20" cy="20" r="19" fill="#f7e3e3"/><g fill="#e9b8bc"><ellipse cx="20" cy="12.5" rx="4.2" ry="6.5"/><ellipse cx="20" cy="12.5" rx="4.2" ry="6.5" transform="rotate(72 20 20)"/><ellipse cx="20" cy="12.5" rx="4.2" ry="6.5" transform="rotate(144 20 20)"/><ellipse cx="20" cy="12.5" rx="4.2" ry="6.5" transform="rotate(216 20 20)"/><ellipse cx="20" cy="12.5" rx="4.2" ry="6.5" transform="rotate(288 20 20)"/></g><circle cx="20" cy="20" r="3.6" fill="#c9a45c"/></g></svg>
+    <span>Aliciane</span>
+  </a>
+  <nav class="menu" aria-label="Navigation principale">
+    <a href="#creations">Créations</a>
+    <a href="#a-distance">Commander à distance</a>
+    <a href="#avis">Avis</a>
+    <a href="#horaires">Horaires &amp; accès</a>
+  </nav>
+</header>
+
+<main id="accueil">
+<section class="hero">
+  <svg class="branche" viewBox="0 0 200 260" aria-hidden="true"><g fill="none" stroke="#2f4a3a" stroke-width="2" stroke-linecap="round"><path d="M180 10 C140 70 120 140 60 250"/><path d="M155 60 c-30 -10 -45 5 -50 20 c20 5 40 0 50 -20z" fill="#2f4a3a" fill-opacity=".25"/><path d="M140 100 c30 -5 45 10 48 25 c-20 3 -38 -5 -48 -25z" fill="#2f4a3a" fill-opacity=".25"/><path d="M118 140 c-32 -6 -48 10 -52 25 c22 4 42 -3 52 -25z" fill="#2f4a3a" fill-opacity=".25"/><path d="M100 180 c28 -2 42 12 44 27 c-20 2 -36 -7 -44 -27z" fill="#2f4a3a" fill-opacity=".25"/></g><g fill="#e9b8bc"><circle cx="178" cy="12" r="9"/><circle cx="168" cy="20" r="7"/><circle cx="186" cy="24" r="6"/></g></svg>
+  <svg class="branche2" viewBox="0 0 200 260" aria-hidden="true"><g fill="none" stroke="#c4634d" stroke-width="2" stroke-linecap="round"><path d="M180 10 C140 70 120 140 60 250"/><path d="M155 60 c-30 -10 -45 5 -50 20 c20 5 40 0 50 -20z" fill="#c4634d" fill-opacity=".25"/><path d="M118 140 c-32 -6 -48 10 -52 25 c22 4 42 -3 52 -25z" fill="#c4634d" fill-opacity=".25"/></g></svg>
+  <div class="hero-inner">
+    <p class="surtitre">Artisan fleuriste · Saint-Jean-de-Védas</p>
+    <h1>Des bouquets faits <em>avec goût</em>, pour chaque moment de la vie</h1>
+    <p class="accroche">Bouquets, compositions et décorations florales pour les mariages, baptêmes, anniversaires et obsèques, sur la route de Béziers.</p>
+    <div class="note"><span class="etoiles" aria-hidden="true">★★★★★</span> <strong>4,6/5</strong> · 85 avis Google</div>
+    <blockquote class="citation">« Bouquet de mariée magnifique et correspondant exactement à mes attentes. »<small>Avis client sur Google</small></blockquote>
+    <div class="boutons">
+      <a class="btn btn-plein" href="tel:+33467473626"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Appeler la boutique</a>
+      <a class="btn btn-ligne" href="https://www.google.com/maps/search/?api=1&amp;query=Aliciane+fleuriste+10+Route+de+B%C3%A9ziers+34430+Saint-Jean-de-V%C3%A9das" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Itinéraire</a>
+    </div>
+  </div>
+</section>
+
+<div class="aujourdhui"><div class="carte" id="etat"><span class="pastille"></span><div><strong id="etat-titre">Aujourd'hui</strong><div class="detail" id="etat-detail">Chargement des horaires…</div></div></div></div>
+
+<section class="presentation" id="boutique">
+  <div class="wrap grille">
+    <div>
+      <span class="exemple">Texte d'exemple : il sera réécrit avec vous</span>
+      <h2 class="titre-section">Une boutique parfumée, des fleurs choisies avec soin</h2>
+      <p>Chez Aliciane, chaque bouquet est composé à la main, selon l'occasion, les couleurs que vous aimez et le message que vous voulez faire passer.</p>
+      <p>Pour un mariage, nous imaginons le bouquet de la mariée, les boutonnières et la décoration de la salle, des tables ou de l'église. Pour un moment plus difficile, nous vous conseillons avec délicatesse, y compris à distance.</p>
+      <p>Poussez la porte : on prend le temps de vous écouter. (à compléter avec l'histoire de la boutique)</p>
+      <div class="chiffres">
+        <div><b>2002</b><span>création de la société</span></div>
+        <div><b>4,6</b><span>note Google</span></div>
+        <div><b>6j/7</b><span>fermé le lundi</span></div>
+      </div>
+    </div>
+    <div class="photo" style="min-height:320px">Votre photo ici<br>(la devanture de la boutique)</div>
+  </div>
+</section>
+
+<section class="prestations" id="creations">
+  <div class="wrap">
+    <h2 class="titre-section">Nos créations</h2>
+    <p class="sous-titre">Choisissez une occasion pour voir ce que nous réalisons. Les tarifs seront complétés avec la boutique.</p>
+    <div class="onglets" role="tablist">
+      <button class="onglet" role="tab" aria-selected="true" data-cible="p-quotidien">Bouquets</button>
+      <button class="onglet" role="tab" aria-selected="false" data-cible="p-mariage">Mariage</button>
+      <button class="onglet" role="tab" aria-selected="false" data-cible="p-fetes">Baptêmes &amp; anniversaires</button>
+      <button class="onglet" role="tab" aria-selected="false" data-cible="p-deco">Décoration</button>
+      <button class="onglet" role="tab" aria-selected="false" data-cible="p-deuil">Obsèques</button>
+    </div>
+    <div class="panneau actif" id="p-quotidien">
+      <div class="ligne"><span>Bouquet composé</span><span class="prix">— €</span></div>
+      <div class="ligne"><span>Composition florale</span><span class="prix">— €</span></div>
+      <div class="ligne"><span>Livraison (zone à préciser)</span><span class="prix">— €</span></div>
+    </div>
+    <div class="panneau" id="p-mariage">
+      <div class="ligne"><span>Bouquet de mariée</span><span class="prix">— €</span></div>
+      <div class="ligne"><span>Boutonnière</span><span class="prix">— €</span></div>
+      <div class="ligne"><span>Décoration de l'église ou de la cérémonie</span><span class="prix">— €</span></div>
+    </div>
+    <div class="panneau" id="p-fetes">
+      <div class="ligne"><span>Composition pour un baptême</span><span class="prix">— €</span></div>
+      <div class="ligne"><span>Bouquet d'anniversaire</span><span class="prix">— €</span></div>
+    </div>
+    <div class="panneau" id="p-deco">
+      <div class="ligne"><span>Décoration de salle</span><span class="prix">— €</span></div>
+      <div class="ligne"><span>Décoration de tables</span><span class="prix">— €</span></div>
+      <div class="ligne"><span>Décoration d'église</span><span class="prix">— €</span></div>
+    </div>
+    <div class="panneau" id="p-deuil">
+      <div class="ligne"><span>Composition pour obsèques</span><span class="prix">— €</span></div>
+      <div class="ligne"><span>Commande à distance par téléphone</span><span class="prix">— €</span></div>
+    </div>
+    <p class="note-tarif">Tarifs à compléter avec la boutique.</p>
+  </div>
+</section>
+
+<section class="distance" id="a-distance">
+  <svg class="petales" viewBox="0 0 40 40" aria-hidden="true"><g fill="#e9b8bc"><ellipse cx="20" cy="12.5" rx="4.2" ry="6.5"/><ellipse cx="20" cy="12.5" rx="4.2" ry="6.5" transform="rotate(72 20 20)"/><ellipse cx="20" cy="12.5" rx="4.2" ry="6.5" transform="rotate(144 20 20)"/><ellipse cx="20" cy="12.5" rx="4.2" ry="6.5" transform="rotate(216 20 20)"/><ellipse cx="20" cy="12.5" rx="4.2" ry="6.5" transform="rotate(288 20 20)"/></g></svg>
+  <div class="wrap">
+    <h2 class="titre-section">Vous êtes loin ? Commandez par téléphone</h2>
+    <p class="sous-titre">Plusieurs clients racontent avoir commandé à distance, notamment pour des obsèques, et en avoir été très satisfaits. Voici comment ça se passe.</p>
+    <div class="etapes">
+      <div class="etape"><h3>Appelez la boutique</h3><p>Au 04 67 47 36 26, aux heures d'ouverture. Dites-nous l'occasion, la date et le lieu.</p></div>
+      <div class="etape"><h3>On vous conseille</h3><p>Couleurs, style, budget : nous composons avec vous le bouquet ou la composition qui convient.</p></div>
+      <div class="etape"><h3>Livraison ou retrait</h3><p>Livraison ou retrait en boutique. Modalités (zone, délais, photo du bouquet) à compléter.</p></div>
+    </div>
+    <a class="btn btn-plein" href="tel:+33467473626">Appeler pour commander</a>
+  </div>
+</section>
+
+<section id="avis">
+  <div class="wrap">
+    <h2 class="titre-section">Ce qu'en disent nos clients</h2>
+    <p class="sous-titre">4,6/5 sur Google, à partir de 85 avis.</p>
+    <div class="avis-liste">
+      <div class="avis-carte"><p>Ecoute et professionnalisme toujours au RDV.</p><small>Avis Google</small></div>
+      <div class="avis-carte"><p>Des bouquets magnifiques, une famille adorable et des fleurs qui tiennent longtemps.</p><small>Avis Google</small></div>
+      <div class="avis-carte"><p>Une superbe fleuriste avec beaucoup de goût et un vrai sens du service !</p><small>Avis Google</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="galerie" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="titre-section">En images</h2>
+    <p class="sous-titre">Ces emplacements accueilleront vos propres photos.</p>
+    <div class="galerie">
+      <div class="photo grande">Votre photo ici<br>(un bouquet de mariée)</div>
+      <div class="photo">Votre photo ici<br>(l'intérieur)</div>
+      <div class="photo">Votre photo ici<br>(une composition)</div>
+      <div class="photo">Votre photo ici<br>(une décoration de table)</div>
+      <div class="photo">Votre photo ici<br>(la vitrine)</div>
+    </div>
+  </div>
+</section>
+
+<section class="horaires" id="horaires">
+  <div class="wrap grille">
+    <div>
+      <h2 class="titre-section">Horaires</h2>
+      <table class="h" id="table-horaires"><tbody></tbody></table>
+      <p class="a-confirmer" style="margin-top:.8rem">Horaire du jeudi à confirmer (fermeture à 12 h 30 selon Google, 19 h selon un annuaire).</p>
+    </div>
+    <div class="adresse-carte">
+      <h3 style="font-size:1.6rem;margin-bottom:.6rem">Nous trouver</h3>
+      <p><strong>Aliciane</strong><br>10 route de Béziers (D613)<br>34430 Saint-Jean-de-Védas</p>
+      <p>Téléphone : <a href="tel:+33467473626">04 67 47 36 26</a></p>
+      <p>Accès et stationnement : (à compléter)</p>
+      <a class="btn btn-plein" href="https://www.google.com/maps/search/?api=1&amp;query=Aliciane+fleuriste+10+Route+de+B%C3%A9ziers+34430+Saint-Jean-de-V%C3%A9das" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Aliciane</b><br>Artisan fleuriste à Saint-Jean-de-Védas</div>
+    <div>10 route de Béziers<br>34430 Saint-Jean-de-Védas</div>
+    <div><a href="tel:+33467473626">04 67 47 36 26</a><br>Facebook (lien à compléter)</div>
+    <div class="mention" style="grid-column:1/-1">Maquette de démonstration réalisée par Célian Khadri et Naim Bousnassel. Site non officiel, proposé au commerce.</div>
+  </div>
+</footer>
+
+<div class="barre-mobile">
+  <a class="btn btn-plein" href="tel:+33467473626">Appeler</a>
+  <a class="btn btn-ligne" href="https://www.google.com/maps/search/?api=1&amp;query=Aliciane+fleuriste+10+Route+de+B%C3%A9ziers+34430+Saint-Jean-de-V%C3%A9das" target="_blank" rel="noopener">Itinéraire</a>
+</div>
+
+<script>
+(function(){
+  // 0 = dimanche … 6 = samedi ; créneaux en minutes
+  var noms=["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
+  var h={
+    0:[[570,750]],
+    1:[],
+    2:[[555,1140]],
+    3:[[555,1140]],
+    4:[[555,750]],
+    5:[[555,1140]],
+    6:[[555,1140]]
+  };
+  function fmt(m){var hh=Math.floor(m/60),mm=m%60;return hh+" h"+(mm?(mm<10?"0":"")+mm:"");}
+  function txt(j){return h[j].length?h[j].map(function(c){return fmt(c[0])+" – "+fmt(c[1]);}).join(" / "):"Fermé";}
+  var p=new Intl.DateTimeFormat("fr-FR",{timeZone:"Europe/Paris",weekday:"long",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+  var wd="",H=0,M=0;p.forEach(function(x){if(x.type==="weekday")wd=x.value;if(x.type==="hour")H=+x.value%24;if(x.type==="minute")M=+x.value;});
+  var j=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"].indexOf(wd.toLowerCase());
+  var now=H*60+M,ouvert=false,fin=0,prochain=null;
+  h[j].forEach(function(c){if(now>=c[0]&&now<c[1]){ouvert=true;fin=c[1];}if(now<c[0]&&prochain===null)prochain=c[0];});
+  var carte=document.getElementById("etat");
+  carte.className="carte "+(ouvert?"ouvert":"ferme");
+  document.getElementById("etat-titre").textContent="Aujourd'hui ("+noms[j].toLowerCase()+") : "+(ouvert?"ouvert":"fermé");
+  var d;
+  if(ouvert){d="Ouvert jusqu'à "+fmt(fin)+".";}
+  else if(prochain!==null){d="Ouverture à "+fmt(prochain)+".";}
+  else{var k=(j+1)%7,n=0;while(!h[k].length&&n<7){k=(k+1)%7;n++;}d="Réouverture "+noms[k].toLowerCase()+" à "+fmt(h[k][0][0])+".";}
+  document.getElementById("etat-detail").textContent=d+" Horaires : "+txt(j);
+  var tb=document.querySelector("#table-horaires tbody");
+  [1,2,3,4,5,6,0].forEach(function(k){var tr=document.createElement("tr");if(k===j)tr.className="jour-actuel";tr.innerHTML="<td>"+noms[k]+(k===j?" (aujourd'hui)":"")+"</td><td>"+txt(k)+"</td>";tb.appendChild(tr);});
+  document.querySelectorAll(".onglet").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll(".onglet").forEach(function(x){x.setAttribute("aria-selected","false");});b.setAttribute("aria-selected","true");document.querySelectorAll(".panneau").forEach(function(x){x.classList.remove("actif");});document.getElementById(b.dataset.cible).classList.add("actif");});});
+})();
+</script>
+</body>
+</html>
