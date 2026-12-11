@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>BLEU – fromages et charcuteries · Montpellier (maquette)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --creme:#f6f0e1;      /* pâte du fromage */
+    --croute:#d9a441;     /* croûte dorée */
+    --bleu:#1f3f73;       /* veines du bleu */
+    --grille:#2f5d46;     /* grille verte de la devanture */
+    --encre:#1d1c1a;      /* billot / texte */
+    --bleu-clair:#c9d6ea;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Work Sans",system-ui,sans-serif;background:var(--creme);color:var(--encre);line-height:1.55;font-size:16px;overflow-x:hidden}
+  h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.1}
+  a{color:inherit}
+  .demo{background:var(--encre);color:var(--creme);text-align:center;font-size:.82rem;padding:.5rem 1rem;letter-spacing:.02em}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+  section{position:relative;overflow:hidden}
+
+  /* En-tête : la grille verte */
+  header{position:relative;overflow:hidden;background:var(--grille);color:var(--creme);padding:3.2rem 0 3.6rem}
+  header::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 6px,transparent 6px 46px);pointer-events:none}
+  .persille{position:absolute;right:-60px;top:-40px;width:340px;opacity:.9;pointer-events:none}
+  .hero{position:relative;z-index:1}
+  .tag{display:inline-block;background:var(--creme);color:var(--grille);font-weight:600;font-size:.8rem;padding:.25rem .7rem;border-radius:99px;letter-spacing:.06em;text-transform:uppercase}
+  .logo{font-size:clamp(4.2rem,16vw,8.5rem);font-weight:900;letter-spacing:.04em;color:var(--creme);margin:.6rem 0 .2rem}
+  .logo span{color:var(--bleu-clair)}
+  .sous{font-family:"Fraunces",serif;font-size:1.25rem;font-weight:500}
+  .accroche{max-width:34rem;margin-top:1rem;font-size:1.05rem;opacity:.95}
+  .note{display:flex;align-items:center;gap:.6rem;margin-top:1.2rem;flex-wrap:wrap}
+  .etoiles{color:var(--croute);font-size:1.2rem;letter-spacing:.1em}
+  .citation{margin-top:1rem;font-style:italic;border-left:3px solid var(--croute);padding-left:.8rem;max-width:30rem}
+  .actions{display:flex;gap:.8rem;margin-top:1.6rem;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:.45rem;padding:.85rem 1.3rem;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid transparent}
+  .btn-plein{background:var(--croute);color:var(--encre)}
+  .btn-ligne{border-color:var(--creme);color:var(--creme)}
+  .btn-bleu{background:var(--bleu);color:var(--creme)}
+
+  /* Aujourd'hui */
+  .aujourdhui{background:var(--creme);margin-top:-1.6rem;position:relative;z-index:2}
+  .carte-jour{background:#fff;border:2px solid var(--encre);border-radius:14px;padding:1rem 1.2rem;display:flex;gap:1rem;align-items:center;box-shadow:6px 6px 0 var(--bleu);flex-wrap:wrap;margin:0 8px 8px 0}
+  .pastille{width:14px;height:14px;border-radius:50%;background:#999;flex:none}
+  .ouvert .pastille{background:#2e8b57;box-shadow:0 0 0 4px rgba(46,139,87,.2)}
+  .ferme .pastille{background:#b33a3a;box-shadow:0 0 0 4px rgba(179,58,58,.2)}
+  #etat{font-weight:600;font-size:1.05rem}
+  #detail{font-size:.92rem;opacity:.8}
+
+  .bloc{padding:3.5rem 0}
+  .titre{font-size:clamp(1.8rem,5vw,2.6rem);margin-bottom:.6rem;color:var(--bleu)}
+  .chapo{max-width:40rem;margin-bottom:1.6rem}
+  .exemple{font-size:.82rem;background:var(--bleu-clair);color:var(--bleu);display:inline-block;padding:.2rem .6rem;border-radius:6px;margin-bottom:.8rem}
+
+  /* Présentation */
+  .grille2{display:grid;grid-template-columns:1fr;gap:1.5rem}
+  .photo{background:repeating-linear-gradient(45deg,#ece3cc 0 12px,#e4d9bd 12px 24px);border:2px dashed #b9a882;border-radius:14px;min-height:200px;display:flex;align-items:center;justify-content:center;text-align:center;color:#7a6a45;font-weight:600;padding:1rem}
+  .billot{position:absolute;left:-80px;bottom:-80px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,#c9a77a 0 30%,#b88f5d 31% 33%,#c9a77a 34% 52%,#b88f5d 53% 55%,#c9a77a 56% 74%,#b88f5d 75% 77%,#c9a77a 78%);opacity:.25;pointer-events:none}
+
+  /* Onglets */
+  .onglets{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.2rem}
+  .onglet{font:inherit;font-weight:600;padding:.55rem 1rem;border-radius:99px;border:2px solid var(--bleu);background:transparent;color:var(--bleu);cursor:pointer}
+  .onglet[aria-selected="true"]{background:var(--bleu);color:var(--creme)}
+  .panneau{display:none}
+  .panneau.actif{display:block}
+  .ligne{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px dashed #b9a882}
+  .ligne small{display:block;opacity:.7}
+  .prix{font-family:"Fraunces",serif;font-weight:700;color:var(--grille);white-space:nowrap}
+  .nb{font-size:.85rem;opacity:.75;margin-top:.8rem}
+
+  /* Plateau */
+  .plateau{background:var(--bleu);color:var(--creme)}
+  .plateau .titre{color:var(--creme)}
+  .veines{position:absolute;right:-40px;bottom:-60px;width:260px;opacity:.35;pointer-events:none}
+  .form{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:1.2rem;display:grid;gap:1rem;position:relative;z-index:1}
+  .form label{font-weight:600;display:block;margin-bottom:.35rem}
+  .choix{display:flex;flex-wrap:wrap;gap:.5rem}
+  .choix button{font:inherit;padding:.5rem .9rem;border-radius:99px;border:2px solid var(--creme);background:transparent;color:var(--creme);cursor:pointer}
+  .choix button.on{background:var(--croute);border-color:var(--croute);color:var(--encre);font-weight:600}
+  .compteur{display:flex;align-items:center;gap:.8rem}
+  .compteur button{width:42px;height:42px;border-radius:50%;border:2px solid var(--creme);background:transparent;color:var(--creme);font-size:1.3rem;cursor:pointer}
+  #nbp{font-family:"Fraunces",serif;font-size:1.8rem;min-width:2.5rem;text-align:center}
+  .recap{background:var(--creme);color:var(--encre);border-radius:10px;padding:1rem;font-size:.95rem}
+
+  /* Avis */
+  .avis{display:grid;gap:1rem}
+  .avis blockquote{background:#fff;border-radius:14px;padding:1.2rem;border-top:6px solid var(--croute);font-family:"Fraunces",serif;font-size:1.1rem}
+  .avis cite{display:block;font-family:"Work Sans",sans-serif;font-style:normal;font-size:.82rem;opacity:.7;margin-top:.5rem}
+
+  /* Horaires */
+  table{width:100%;border-collapse:collapse;max-width:30rem}
+  td{padding:.65rem .5rem;border-bottom:1px solid #d9cdb0}
+  tr.jour td{background:var(--bleu);color:var(--creme);font-weight:600}
+  tr.jour td:first-child{border-radius:8px 0 0 8px}
+  tr.jour td:last-child{border-radius:0 8px 8px 0}
+  .alerte{font-size:.85rem;background:#fff4d6;border-left:4px solid var(--croute);padding:.6rem .8rem;margin-top:1rem;max-width:30rem}
+
+  .acces{background:var(--grille);color:var(--creme)}
+  .acces .titre{color:var(--creme)}
+  .acces::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.15) 0 6px,transparent 6px 46px);pointer-events:none}
+  .acces .wrap{position:relative}
+
+  footer{background:var(--encre);color:var(--creme);padding:2rem 0 6rem;font-size:.9rem}
+  footer .logo-p{font-family:"Fraunces",serif;font-weight:900;font-size:2rem;letter-spacing:.05em}
+
+  .barre{position:fixed;left:0;right:0;bottom:0;display:flex;gap:.5rem;padding:.6rem;background:rgba(29,28,26,.96);z-index:20}
+  .barre a{flex:1;justify-content:center}
+
+  @media (min-width:800px){
+    .grille2{grid-template-columns:1.2fr 1fr;align-items:center}
+    .avis{grid-template-columns:repeat(3,1fr)}
+    .form{grid-template-columns:1fr 1fr}
+    .form .plein{grid-column:1/-1}
+    .barre{display:none}
+    footer{padding-bottom:2rem}
+    .persille{width:460px;right:-40px;top:-60px}
+  }
+  @media (max-width:520px){
+    .persille{width:220px;right:-70px;top:-30px;opacity:.55}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo">Maquette de démonstration — proposition de site, non officielle</div>
+
+<header>
+  <svg class="persille" viewBox="0 0 300 300" aria-hidden="true">
+    <path d="M40 60 Q150 0 260 70 Q300 170 230 250 Q130 300 50 240 Q0 150 40 60Z" fill="#f6f0e1" opacity=".18"/>
+    <g fill="none" stroke="#c9d6ea" stroke-width="5" stroke-linecap="round" opacity=".8">
+      <path d="M70 110 q30 -20 50 5 t50 -10"/>
+      <path d="M90 170 q25 15 45 -5 t55 10"/>
+      <path d="M150 220 q20 -20 40 0"/>
+      <path d="M180 90 q15 25 40 15"/>
+    </g>
+    <g fill="#1f3f73" opacity=".9">
+      <circle cx="120" cy="120" r="7"/><circle cx="200" cy="150" r="5"/><circle cx="110" cy="200" r="6"/>
+      <circle cx="230" cy="110" r="4"/><circle cx="160" cy="80" r="5"/>
+    </g>
+  </svg>
+  <div class="wrap hero">
+    <span class="tag">Fromagerie · Charcuterie · Écusson</span>
+    <h1 class="logo">BL<span>E</span>U</h1>
+    <p class="sous">fromages et charcuteries · 28 rue de l'Aiguillerie</p>
+    <p class="accroche">Fromages, charcuterie maison, grilled cheese à emporter le midi et plateaux pour vos raclettes et apéros, en plein centre historique de Montpellier.</p>
+    <div class="note">
+      <span class="etoiles" aria-hidden="true">★★★★★</span>
+      <strong>5,0 / 5</strong><span>· 57 avis Google</span>
+    </div>
+    <p class="citation">« Après plusieurs visites, jamais une déception ! »</p>
+    <div class="actions">
+      <a class="btn btn-plein" href="tel:+33749375686">📞 Appeler</a>
+      <a class="btn btn-ligne" href="https://www.google.com/maps/search/?api=1&query=BLEU+fromages+et+charcuteries+28+Rue+de+l%27Aiguillerie+34000+Montpellier" target="_blank" rel="noopener">📍 Itinéraire</a>
+    </div>
+  </div>
+</header>
+
+<section class="aujourdhui">
+  <div class="wrap">
+    <div class="carte-jour" id="carteJour">
+      <span class="pastille"></span>
+      <div>
+        <div id="etat">Aujourd'hui…</div>
+        <div id="detail"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloc" id="presentation">
+  <div class="billot" aria-hidden="true"></div>
+  <div class="wrap grille2">
+    <div>
+      <h2 class="titre">Une échoppe à fromages au cœur de l'Écusson</h2>
+      <span class="exemple">Texte d'exemple : il sera réécrit avec vous</span>
+      <p class="chapo">Derrière la grille verte du 28 rue de l'Aiguillerie, BLEU réunit une sélection de fromages, de la charcuterie faite maison, des produits pour l'apéro, des vins de la région et des bières locales. Le midi, on y passe pour un sandwich ou un grilled cheese à emporter. Pour une raclette entre amis ou un apéro, la boutique prépare des plateaux de fromages et de charcuterie.</p>
+      <p>(à compléter : l'histoire de la boutique, la façon de choisir les fromages, les producteurs.)</p>
+    </div>
+    <div class="photo">Votre photo ici<br>(devanture et grille verte)</div>
+  </div>
+</section>
+
+<section class="bloc" id="carte" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="titre">Ce qu'on trouve chez BLEU</h2>
+    <p class="chapo">Tarifs à compléter avec la boutique. La sélection change au fil des saisons.</p>
+    <div class="onglets" role="tablist">
+      <button class="onglet" role="tab" aria-selected="true" data-p="p1">Fromages</button>
+      <button class="onglet" role="tab" aria-selected="false" data-p="p2">Charcuterie</button>
+      <button class="onglet" role="tab" aria-selected="false" data-p="p3">Le midi</button>
+      <button class="onglet" role="tab" aria-selected="false" data-p="p4">Plateaux</button>
+      <button class="onglet" role="tab" aria-selected="false" data-p="p5">Épicerie &amp; cave</button>
+    </div>
+    <div class="panneau actif" id="p1">
+      <div class="ligne"><div>Sélection de fromages à la coupe<small>(à compléter : familles, régions, producteurs)</small></div><span class="prix">— €</span></div>
+      <div class="ligne"><div>Fromage à raclette<small>(à compléter : variétés proposées)</small></div><span class="prix">— €</span></div>
+      <div class="ligne"><div>Produits de crèmerie du quotidien<small>(à compléter)</small></div><span class="prix">— €</span></div>
+    </div>
+    <div class="panneau" id="p2">
+      <div class="ligne"><div>Jambon persillé estragon-moutarde<small>Fait maison</small></div><span class="prix">— €</span></div>
+      <div class="ligne"><div>Rillettes de canard<small>Fait maison</small></div><span class="prix">— €</span></div>
+      <div class="ligne"><div>Saucisson au piment d'Espelette</div><span class="prix">— €</span></div>
+      <div class="ligne"><div>Autres charcuteries<small>(à compléter)</small></div><span class="prix">— €</span></div>
+    </div>
+    <div class="panneau" id="p3">
+      <div class="ligne"><div>Grilled cheese<small>À emporter · recette du moment (à compléter)</small></div><span class="prix">— €</span></div>
+      <div class="ligne"><div>Sandwichs<small>À emporter (à compléter)</small></div><span class="prix">— €</span></div>
+    </div>
+    <div class="panneau" id="p4">
+      <div class="ligne"><div>Plateau de fromages<small>Sur commande · nombre de personnes à préciser</small></div><span class="prix">— €</span></div>
+      <div class="ligne"><div>Plateau de charcuterie<small>Sur commande</small></div><span class="prix">— €</span></div>
+      <div class="ligne"><div>Plateaux pour raclette<small>Fromages et charcuterie</small></div><span class="prix">— €</span></div>
+    </div>
+    <div class="panneau" id="p5">
+      <div class="ligne"><div>Vins de la région</div><span class="prix">— €</span></div>
+      <div class="ligne"><div>Bières locales</div><span class="prix">— €</span></div>
+      <div class="ligne"><div>Produits pour l'apéro et idées cadeaux<small>(à compléter)</small></div><span class="prix">— €</span></div>
+    </div>
+    <p class="nb">Liste établie à partir des informations publiques (office de tourisme, presse, avis). À valider et compléter avec vous.</p>
+  </div>
+</section>
+
+<section class="bloc plateau" id="plateau">
+  <svg class="veines" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#f6f0e1" stroke-width="4" stroke-linecap="round"><path d="M20 40 q40 -30 80 0 t80 0"/><path d="M10 100 q50 30 90 0 t90 10"/><path d="M30 160 q40 -25 70 0 t70 -5"/></g></svg>
+  <div class="wrap">
+    <h2 class="titre">Préparer ma commande de plateau</h2>
+    <p class="chapo">Raclette, apéro, repas de fête : choisissez l'occasion et le nombre de convives, puis appelez la boutique avec votre récapitulatif en main. Les quantités et les tarifs sont conseillés par l'équipe au téléphone.</p>
+    <div class="form">
+      <div class="plein">
+        <label>L'occasion</label>
+        <div class="choix" id="occasion">
+          <button type="button" class="on">Raclette</button>
+          <button type="button">Apéro</button>
+          <button type="button">Dégustation</button>
+          <button type="button">Repas de fête</button>
+        </div>
+      </div>
+      <div>
+        <label>Nombre de personnes</label>
+        <div class="compteur">
+          <button type="button" id="moins" aria-label="Moins">−</button>
+          <span id="nbp">6</span>
+          <button type="button" id="plus" aria-label="Plus">+</button>
+        </div>
+      </div>
+      <div>
+        <label>Ce que vous voulez</label>
+        <div class="choix" id="contenu">
+          <button type="button" class="on">Fromages</button>
+          <button type="button" class="on">Charcuterie</button>
+        </div>
+      </div>
+      <div class="plein recap" id="recap"></div>
+      <div class="plein"><a class="btn btn-plein" href="tel:+33749375686">📞 Appeler pour commander</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="bloc" id="avis">
+  <div class="wrap">
+    <h2 class="titre">Ce qu'en disent les clients</h2>
+    <p class="chapo">Extraits d'avis Google (note moyenne 5,0 sur 57 avis).</p>
+    <div class="avis">
+      <blockquote>« Une vraie régalade ! »<cite>Avis Google, commande de plateaux pour une raclette</cite></blockquote>
+      <blockquote>« Les plateaux étaient magnifiques et les produits très qualitatifs. »<cite>Avis Google</cite></blockquote>
+      <blockquote>« Après plusieurs visites, jamais une déception ! »<cite>Avis Google</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="bloc" style="padding-top:0">
+  <div class="wrap grille2">
+    <div class="photo">Votre photo ici<br>(le comptoir et les fromages)</div>
+    <div class="photo">Votre photo ici<br>(un plateau préparé par la boutique)</div>
+  </div>
+</section>
+
+<section class="bloc" id="horaires" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="titre">Horaires</h2>
+    <table id="tableHoraires"></table>
+    <p class="alerte">Horaires relevés sur Google, à confirmer avec la boutique : d'autres sources indiquent une fermeture le dimanche et le lundi.</p>
+  </div>
+</section>
+
+<section class="bloc acces" id="acces">
+  <div class="wrap grille2">
+    <div>
+      <h2 class="titre">Nous trouver</h2>
+      <p><strong>BLEU – fromages et charcuteries</strong><br>28 rue de l'Aiguillerie, 34000 Montpellier</p>
+      <p style="margin-top:.8rem">Dans l'Écusson, le centre historique. Tram : arrêt Comédie, puis quelques minutes à pied. Environ 11 minutes à pied depuis la gare Saint-Roch.</p>
+      <p style="margin-top:.8rem">Téléphone : <a href="tel:+33749375686">07 49 37 56 86</a></p>
+      <div class="actions">
+        <a class="btn btn-plein" href="https://www.google.com/maps/search/?api=1&query=BLEU+fromages+et+charcuteries+28+Rue+de+l%27Aiguillerie+34000+Montpellier" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+        <a class="btn btn-ligne" href="https://www.instagram.com/bleu.montpellier/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+    <div class="photo" style="background:rgba(246,240,225,.12);border-color:rgba(246,240,225,.5);color:var(--creme)">Votre photo ici<br>(la rue de l'Aiguillerie)</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo-p">BLEU</div>
+    <p>Fromages et charcuteries · 28 rue de l'Aiguillerie, 34000 Montpellier · 07 49 37 56 86</p>
+    <p style="opacity:.7;margin-top:.6rem">Maquette de démonstration réalisée par Célian Khadri et Naim Bousnassel. Proposition de site, non officielle.</p>
+  </div>
+</footer>
+
+<nav class="barre">
+  <a class="btn btn-plein" href="tel:+33749375686">📞 Appeler</a>
+  <a class="btn btn-bleu" href="https://www.google.com/maps/search/?api=1&query=BLEU+fromages+et+charcuteries+28+Rue+de+l%27Aiguillerie+34000+Montpellier" target="_blank" rel="noopener">📍 Itinéraire</a>
+</nav>
+
+<script>
+  // Horaires (Google, à confirmer). 0 = dimanche
+  const H = {1:[[15,0,19,30]],2:[[10,0,19,30]],3:[[10,0,19,30]],4:[[10,0,19,30]],5:[[10,0,19,30]],6:[[10,0,19,30]],0:[[11,30,19,30]]};
+  const NOMS = ["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
+  const ORDRE = [1,2,3,4,5,6,0];
+  const hh = (h,m)=> h+"h"+(m? String(m).padStart(2,"0"):"");
+  function maintenantParis(){
+    const p = new Intl.DateTimeFormat("fr-FR",{timeZone:"Europe/Paris",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
+    const g = t=>p.find(x=>x.type===t).value;
+    const jours = {"dim.":0,"lun.":1,"mar.":2,"mer.":3,"jeu.":4,"ven.":5,"sam.":6};
+    return {j:jours[g("weekday")], min: parseInt(g("hour"))*60+parseInt(g("minute"))};
+  }
+  const now = maintenantParis();
+  const table = document.getElementById("tableHoraires");
+  ORDRE.forEach(j=>{
+    const tr = document.createElement("tr");
+    if(j===now.j) tr.className="jour";
+    const plages = H[j] ? H[j].map(p=>hh(p[0],p[1])+" – "+hh(p[2],p[3])).join(", ") : "Fermé";
+    tr.innerHTML = "<td>"+NOMS[j]+(j===now.j?" (aujourd'hui)":"")+"</td><td>"+plages+"</td>";
+    table.appendChild(tr);
+  });
+  const carte = document.getElementById("carteJour"), etat = document.getElementById("etat"), detail = document.getElementById("detail");
+  const plagesJour = H[now.j]||[];
+  let ouvert=false, info="";
+  for(const p of plagesJour){
+    const d=p[0]*60+p[1], f=p[2]*60+p[3];
+    if(now.min>=d && now.min<f){ouvert=true; info="Ferme à "+hh(p[2],p[3]);break;}
+    if(now.min<d){info="Ouvre à "+hh(p[0],p[1]);break;}
+  }
+  if(!ouvert && !info){
+    for(let k=1;k<=7;k++){const j=(now.j+k)%7; if(H[j]){info="Réouverture "+NOMS[j].toLowerCase()+" à "+hh(H[j][0][0],H[j][0][1]);break;}}
+  }
+  carte.classList.add(ouvert?"ouvert":"ferme");
+  etat.textContent = "Aujourd'hui : "+(ouvert?"ouvert":"fermé");
+  detail.textContent = info+" · horaires à confirmer";
+
+  // Onglets
+  document.querySelectorAll(".onglet").forEach(b=>b.addEventListener("click",()=>{
+    document.querySelectorAll(".onglet").forEach(x=>x.setAttribute("aria-selected","false"));
+    document.querySelectorAll(".panneau").forEach(x=>x.classList.remove("actif"));
+    b.setAttribute("aria-selected","true");
+    document.getElementById(b.dataset.p).classList.add("actif");
+  }));
+
+  // Plateau
+  let nb=6;
+  const occ=document.getElementById("occasion"), cont=document.getElementById("contenu"), recap=document.getElementById("recap");
+  occ.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{occ.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");maj();}));
+  cont.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{b.classList.toggle("on"); if(!cont.querySelector(".on")) b.classList.add("on"); maj();}));
+  document.getElementById("moins").onclick=()=>{nb=Math.max(1,nb-1);maj();};
+  document.getElementById("plus").onclick=()=>{nb=Math.min(60,nb+1);maj();};
+  function maj(){
+    document.getElementById("nbp").textContent=nb;
+    const o=occ.querySelector(".on").textContent.toLowerCase();
+    const c=[...cont.querySelectorAll(".on")].map(x=>x.textContent.toLowerCase()).join(" et ");
+    const art={"raclette":"une raclette","apéro":"un apéro","dégustation":"une dégustation","repas de fête":"un repas de fête"};
+    recap.innerHTML="<strong>Votre récapitulatif :</strong> plateau "+c+" pour "+(art[o]||o)+", "+nb+" personne"+(nb>1?"s":"")+". Pensez à indiquer la date et l'heure de retrait souhaitées au téléphone.";
+  }
+  maj();
+</script>
+</body>
+</html>
