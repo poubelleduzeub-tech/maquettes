@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Maison Vermain – Boulangerie pâtisserie à Castelnau-le-Lez (maquette)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --croute:#8a4b2a;
+  --croute-fonce:#5e321b;
+  --ble:#e8c47f;
+  --farine:#fff8ec;
+  --framboise:#c23f58;
+  --verveine:#7d9a5a;
+  --texte:#3a2a20;
+  --gris:#6f5e52;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;color:var(--texte);background:var(--farine);line-height:1.6;overflow-x:hidden;padding-bottom:76px}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:700;line-height:1.1;color:var(--croute-fonce)}
+a{color:inherit}
+.demo{background:var(--croute-fonce);color:#fff;text-align:center;font-size:.82rem;padding:.55rem 1rem}
+.demo strong{color:var(--ble)}
+header.top{position:relative;overflow:hidden;background:var(--farine);display:flex;align-items:center;justify-content:space-between;padding:1rem 1.25rem}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none}
+.logo svg{width:34px;height:34px}
+.logo span{font-family:'Fraunces',serif;font-size:1.45rem;font-weight:700;color:var(--croute)}
+.logo small{display:block;font-family:'DM Sans',sans-serif;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gris);margin-top:-.2rem}
+nav.menu{display:none;gap:1.4rem;font-size:.95rem}
+nav.menu a{text-decoration:none;color:var(--gris);font-weight:500}
+nav.menu a:hover{color:var(--framboise)}
+.store{height:22px;background:repeating-linear-gradient(90deg,var(--croute) 0 34px,var(--farine) 34px 68px);position:relative}
+.store::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;background:radial-gradient(circle at 17px 0,var(--croute) 11px,transparent 12px) 0 0/68px 12px repeat-x,radial-gradient(circle at 51px 0,var(--farine) 11px,transparent 12px) 0 0/68px 12px repeat-x}
+.hero{position:relative;overflow:hidden;padding:3.4rem 1.25rem 3.6rem;background:var(--farine)}
+.hero .epi{position:absolute;right:-30px;top:70px;width:110px;opacity:.22;pointer-events:none}
+.hero-inner{position:relative;max-width:1100px;margin:0 auto}
+.surtitre{display:inline-block;background:var(--ble);color:var(--croute-fonce);font-weight:700;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .7rem;border-radius:6px}
+.hero h1{font-size:2.5rem;margin:.9rem 0 .8rem}
+.hero h1 em{font-style:italic;color:var(--framboise)}
+.accroche{font-size:1.08rem;color:var(--gris);max-width:34rem}
+.note{display:inline-flex;align-items:center;gap:.5rem;margin:1.2rem 0 .6rem;font-size:.95rem;border:1.5px solid var(--ble);border-radius:999px;padding:.35rem .9rem;background:#fff}
+.etoiles{color:#d9a032;letter-spacing:.1em}
+.citation{font-family:'Fraunces',serif;font-style:italic;font-size:1.2rem;color:var(--croute);margin:1rem 0 1.6rem;max-width:32rem}
+.citation small{display:block;font-family:'DM Sans',sans-serif;font-style:normal;font-size:.78rem;color:var(--gris);margin-top:.2rem}
+.boutons{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.4rem;border-radius:12px;text-decoration:none;font-weight:700;font-size:.98rem;border:2px solid transparent}
+.btn-plein{background:var(--croute);color:#fff}
+.btn-plein:hover{background:var(--croute-fonce)}
+.btn-ligne{border-color:var(--croute);color:var(--croute);background:#fff}
+.btn svg{width:18px;height:18px}
+.aujourdhui{max-width:1100px;margin:0 auto;padding:0 1.25rem;position:relative;z-index:2}
+.aujourdhui .carte{background:var(--croute-fonce);color:#fff;border-radius:16px;padding:1.1rem 1.3rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:-1.4rem;box-shadow:0 10px 30px rgba(94,50,27,.25)}
+.pastille{width:14px;height:14px;border-radius:50%;flex:none}
+.ouvert .pastille{background:#8fd18b;box-shadow:0 0 0 5px rgba(143,209,139,.25)}
+.ferme .pastille{background:#f08a9b;box-shadow:0 0 0 5px rgba(240,138,155,.25)}
+.aujourdhui .detail{color:#f1dcc4;font-size:.93rem}
+section{position:relative;overflow:hidden;padding:3.5rem 1.25rem}
+.wrap{max-width:1100px;margin:0 auto;position:relative}
+.titre-section{font-size:2rem;margin-bottom:.4rem}
+.sous-titre{color:var(--gris);margin-bottom:1.8rem;max-width:40rem}
+.exemple{display:inline-block;font-size:.75rem;background:#f6e6c6;color:var(--croute);border-radius:6px;padding:.15rem .5rem;margin-bottom:.8rem;font-weight:700}
+.presentation .grille{display:grid;gap:2rem}
+.presentation p{margin-bottom:1rem}
+.photo{background:repeating-linear-gradient(-45deg,#f7ead3,#f7ead3 10px,#f2e1c3 10px,#f2e1c3 20px);border:2px dashed #dcc29a;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#a07a50;font-weight:700;font-size:.9rem;min-height:200px;text-align:center;padding:1rem}
+.vitrine{background:#fff}
+.onglets{display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.5rem;margin-bottom:1.4rem;scrollbar-width:none}
+.onglets::-webkit-scrollbar{display:none}
+.onglet{flex:none;border:1.5px solid #ead7b6;background:var(--farine);color:var(--texte);border-radius:10px;padding:.55rem 1.1rem;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+.onglet[aria-selected="true"]{background:var(--croute);border-color:var(--croute);color:#fff}
+.panneau{display:none}
+.panneau.actif{display:grid;gap:.8rem}
+.produit{display:flex;justify-content:space-between;align-items:center;gap:1rem;background:var(--farine);border-radius:12px;padding:1rem 1.1rem;border:1px solid #f0e2c8}
+.produit b{font-weight:700}
+.produit small{display:block;color:var(--gris);font-size:.82rem}
+.produit .prix{font-family:'Fraunces',serif;font-size:1.2rem;color:var(--framboise);white-space:nowrap}
+.note-tarif{font-size:.85rem;color:var(--gris);margin-top:1rem;font-style:italic}
+.glaces{background:linear-gradient(135deg,#f9e4e8 0%,#eef3e4 100%)}
+.glaces .grille{display:grid;gap:1.5rem;align-items:center}
+.cornet{width:120px;margin:0 auto;display:block}
+.glaces .citation{color:var(--framboise)}
+.planning{background:var(--farine)}
+.semaine{display:grid;gap:.45rem}
+.jour{display:grid;grid-template-columns:5.2rem 1fr;align-items:center;gap:.6rem;font-size:.9rem}
+.jour .nom{font-weight:700}
+.piste{position:relative;height:30px;background:#f1e3cb;border-radius:8px;overflow:hidden}
+.creneau{position:absolute;top:0;bottom:0;background:var(--ble);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:700;color:var(--croute-fonce);white-space:nowrap;overflow:hidden;letter-spacing:-.02em}
+.jour.actuel .nom{color:var(--framboise)}
+.jour.actuel .creneau{background:var(--croute);color:#fff}
+.maintenant{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--framboise);border-radius:2px}
+.echelle{display:grid;grid-template-columns:5.2rem 1fr;gap:.6rem;font-size:.72rem;color:var(--gris)}
+.echelle div:last-child{display:flex;justify-content:space-between}
+.legende{font-size:.85rem;color:var(--gris);margin-top:1rem}
+.avis-liste{display:grid;gap:1rem}
+.avis-carte{background:#fff;border-radius:14px;padding:1.3rem;border-top:4px solid var(--ble);box-shadow:0 4px 16px rgba(94,50,27,.06)}
+.avis-carte p{font-family:'Fraunces',serif;font-size:1.12rem;font-style:italic}
+.avis-carte small{display:block;margin-top:.6rem;color:var(--gris);font-size:.8rem}
+.galerie{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.galerie .photo{min-height:150px}
+.horaires{background:#fff}
+.horaires .grille{display:grid;gap:2rem}
+table.h{width:100%;border-collapse:collapse}
+table.h td{padding:.7rem .6rem;border-bottom:1px solid #f3e8d6}
+table.h td:last-child{text-align:right;color:var(--gris)}
+table.h tr.jour-actuel td{background:#f8e7c6;font-weight:700;color:var(--croute-fonce)}
+.adresse-carte{background:var(--farine);border-radius:16px;padding:1.4rem;border:1px solid #f0e2c8}
+.adresse-carte p{margin-bottom:.6rem}
+footer{background:var(--croute-fonce);color:#efd9bf;padding:2.5rem 1.25rem 2rem;font-size:.9rem}
+footer .wrap{display:grid;gap:1.2rem}
+footer b{color:#fff;font-family:'Fraunces',serif;font-size:1.4rem}
+footer .mention{font-size:.78rem;color:#c4a587;border-top:1px solid rgba(255,255,255,.12);padding-top:1rem}
+.barre-mobile{position:fixed;left:0;right:0;bottom:0;display:flex;gap:.5rem;padding:.6rem .7rem calc(.6rem + env(safe-area-inset-bottom));background:rgba(255,248,236,.97);border-top:1px solid #ecdcc0;z-index:50}
+.barre-mobile a{flex:1;justify-content:center}
+@media (min-width:760px){
+  body{padding-bottom:0}
+  .barre-mobile{display:none}
+  nav.menu{display:flex}
+  .hero{padding:4.5rem 2rem 5rem}
+  .hero h1{font-size:3.6rem}
+  .hero .epi{width:260px;right:40px;opacity:.5}
+  .presentation .grille,.horaires .grille{grid-template-columns:1.1fr .9fr;align-items:start}
+  .panneau.actif{grid-template-columns:1fr 1fr}
+  .glaces .grille{grid-template-columns:auto 1fr;gap:3rem}
+  .cornet{width:160px}
+  .creneau{font-size:.78rem}
+  .avis-liste{grid-template-columns:repeat(3,1fr)}
+  .galerie{grid-template-columns:repeat(4,1fr)}
+  section{padding:4.5rem 2rem}
+  footer .wrap{grid-template-columns:2fr 1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="demo"><strong>Maquette de démonstration</strong> — proposition de site, non officielle</div>
+
+<header class="top">
+  <a class="logo" href="#accueil" aria-label="Maison Vermain, accueil">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><g fill="#e8c47f" stroke="#8a4b2a" stroke-width="1.2"><path d="M20 38V8" fill="none"/><ellipse cx="15.5" cy="12" rx="3" ry="5.5" transform="rotate(-25 15.5 12)"/><ellipse cx="24.5" cy="12" rx="3" ry="5.5" transform="rotate(25 24.5 12)"/><ellipse cx="15.5" cy="20" rx="3" ry="5.5" transform="rotate(-25 15.5 20)"/><ellipse cx="24.5" cy="20" rx="3" ry="5.5" transform="rotate(25 24.5 20)"/><ellipse cx="15.5" cy="28" rx="3" ry="5.5" transform="rotate(-25 15.5 28)"/><ellipse cx="24.5" cy="28" rx="3" ry="5.5" transform="rotate(25 24.5 28)"/><ellipse cx="20" cy="6" rx="2.6" ry="5"/></g></svg>
+    <div><span>Maison Vermain</span><small>Boulangerie · Pâtisserie</small></div>
+  </a>
+  <nav class="menu" aria-label="Navigation principale">
+    <a href="#vitrine">La vitrine</a>
+    <a href="#glaces">Les glaces</a>
+    <a href="#planning">Quand passer ?</a>
+    <a href="#horaires">Horaires &amp; accès</a>
+  </nav>
+</header>
+<div class="store" aria-hidden="true"></div>
+
+<main id="accueil">
+<section class="hero">
+  <svg class="epi" viewBox="0 0 40 40" aria-hidden="true"><g fill="#e8c47f" stroke="#8a4b2a" stroke-width=".8"><path d="M20 38V8" fill="none"/><ellipse cx="15.5" cy="12" rx="3" ry="5.5" transform="rotate(-25 15.5 12)"/><ellipse cx="24.5" cy="12" rx="3" ry="5.5" transform="rotate(25 24.5 12)"/><ellipse cx="15.5" cy="20" rx="3" ry="5.5" transform="rotate(-25 15.5 20)"/><ellipse cx="24.5" cy="20" rx="3" ry="5.5" transform="rotate(25 24.5 20)"/><ellipse cx="15.5" cy="28" rx="3" ry="5.5" transform="rotate(-25 15.5 28)"/><ellipse cx="24.5" cy="28" rx="3" ry="5.5" transform="rotate(25 24.5 28)"/><ellipse cx="20" cy="6" rx="2.6" ry="5"/></g></svg>
+  <div class="hero-inner">
+    <span class="surtitre">5 rue Jules Ferry · Castelnau-le-Lez</span>
+    <h1>Le bon pain du matin, <em>avec le sourire</em></h1>
+    <p class="accroche">Baguette tradition, viennoiseries, pâtisseries et glaces aux parfums originaux, au cœur de Castelnau-le-Lez. Ouvert dès 6 h 30, du mardi au dimanche.</p>
+    <div class="note"><span class="etoiles" aria-hidden="true">★★★★★</span> <strong>4,7/5</strong> · 174 avis Google</div>
+    <blockquote class="citation">« L'accueil est chaleureux et professionnel. Le pain est très bon. »<small>Avis client sur Google</small></blockquote>
+    <div class="boutons">
+      <a class="btn btn-plein" href="tel:+33434435164"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Appeler</a>
+      <a class="btn btn-ligne" href="https://www.google.com/maps/search/?api=1&amp;query=Maison+Vermain+5+Rue+Jules+Ferry+34170+Castelnau-le-Lez" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Itinéraire</a>
+    </div>
+  </div>
+</section>
+
+<div class="aujourdhui"><div class="carte" id="etat"><span class="pastille"></span><div><strong id="etat-titre">Aujourd'hui</strong><div class="detail" id="etat-detail">Chargement des horaires…</div></div></div></div>
+
+<section class="presentation" id="maison">
+  <div class="wrap grille">
+    <div>
+      <span class="exemple">Texte d'exemple : il sera réécrit avec vous</span>
+      <h2 class="titre-section">Une boulangerie de quartier, tout simplement</h2>
+      <p>À deux pas de la place de la Liberté, Maison Vermain vous accueille chaque matin dès 6 h 30 pour le pain du jour, les croissants et les petites gourmandises.</p>
+      <p>Ici, on vient pour la baguette tradition, une tartelette à la framboise ou une glace l'été, et on revient pour l'accueil : c'est ce que nos clients répètent le plus souvent.</p>
+      <p>(à compléter avec l'histoire de la maison et vos spécialités)</p>
+    </div>
+    <div class="photo" style="min-height:300px">Votre photo ici<br>(la devanture rue Jules Ferry)</div>
+  </div>
+</section>
+
+<section class="vitrine" id="vitrine">
+  <div class="wrap">
+    <h2 class="titre-section">La vitrine</h2>
+    <p class="sous-titre">Quelques produits cités par nos clients. La liste complète et les tarifs seront ajoutés avec la boulangerie.</p>
+    <div class="onglets" role="tablist">
+      <button class="onglet" role="tab" aria-selected="true" data-cible="p-pains">Pains</button>
+      <button class="onglet" role="tab" aria-selected="false" data-cible="p-vienno">Viennoiseries</button>
+      <button class="onglet" role="tab" aria-selected="false" data-cible="p-patis">Pâtisseries</button>
+      <button class="onglet" role="tab" aria-selected="false" data-cible="p-sale">Salé</button>
+    </div>
+    <div class="panneau actif" id="p-pains">
+      <div class="produit"><div><b>Baguette tradition</b><small>(description à compléter)</small></div><span class="prix">— €</span></div>
+      <div class="produit"><div><b>Autres pains</b><small>(à compléter)</small></div><span class="prix">— €</span></div>
+    </div>
+    <div class="panneau" id="p-vienno">
+      <div class="produit"><div><b>Croissant</b><small>« juste délicieux », selon un client</small></div><span class="prix">— €</span></div>
+      <div class="produit"><div><b>Autres viennoiseries</b><small>(à compléter)</small></div><span class="prix">— €</span></div>
+    </div>
+    <div class="panneau" id="p-patis">
+      <div class="produit"><div><b>Tartelette framboise</b><small>(description à compléter)</small></div><span class="prix">— €</span></div>
+      <div class="produit"><div><b>Autres pâtisseries</b><small>(à compléter)</small></div><span class="prix">— €</span></div>
+    </div>
+    <div class="panneau" id="p-sale">
+      <div class="produit"><div><b>Pizza</b><small>(description à compléter)</small></div><span class="prix">— €</span></div>
+      <div class="produit"><div><b>Autres produits salés</b><small>(à compléter)</small></div><span class="prix">— €</span></div>
+    </div>
+    <p class="note-tarif">Tarifs à compléter avec la boulangerie.</p>
+  </div>
+</section>
+
+<section class="glaces" id="glaces">
+  <div class="wrap grille">
+    <svg class="cornet" viewBox="0 0 120 180" aria-hidden="true"><path d="M30 80 L60 175 L90 80 Z" fill="#e8c47f" stroke="#8a4b2a" stroke-width="2"/><path d="M38 95 L82 95 M45 115 L76 115 M52 135 L69 135" stroke="#8a4b2a" stroke-width="1.5"/><circle cx="60" cy="58" r="30" fill="#f4b7a0"/><circle cx="44" cy="74" r="20" fill="#bcd29a"/><circle cx="76" cy="74" r="20" fill="#f3c9d2"/></svg>
+    <div>
+      <h2 class="titre-section">Le coin des glaces</h2>
+      <p class="sous-titre" style="margin-bottom:1rem">Des glaces de qualité, pas trop sucrées, aux parfums qui sortent de l'ordinaire.</p>
+      <blockquote class="citation">« Parfum très original et naturels comme pêche vigne verveine. »<small>Avis client sur Google</small></blockquote>
+      <p>Parfums du moment et période de vente : (à compléter)</p>
+    </div>
+  </div>
+</section>
+
+<section class="planning" id="planning">
+  <div class="wrap">
+    <h2 class="titre-section">Quand passer ?</h2>
+    <p class="sous-titre">La boulangerie ferme en milieu de journée. Le repère rouge montre l'heure actuelle à Castelnau-le-Lez.</p>
+    <div class="semaine" id="semaine"></div>
+    <div class="echelle" style="margin-top:.4rem"><div></div><div><span>6 h</span><span>10 h</span><span>14 h</span><span>18 h</span><span>20 h</span></div></div>
+    <p class="legende">Le dimanche, ouvert le matin uniquement. Fermé le lundi.</p>
+  </div>
+</section>
+
+<section id="avis">
+  <div class="wrap">
+    <h2 class="titre-section">Ils en parlent</h2>
+    <p class="sous-titre">4,7/5 sur Google, à partir de 174 avis.</p>
+    <div class="avis-liste">
+      <div class="avis-carte"><p>Le pain est très bon. Ce matin j'ai pris un croissant il était juste délicieux.</p><small>Avis Google</small></div>
+      <div class="avis-carte"><p>Les filles qui y travaillent sont vraiment sympa et serviables.</p><small>Avis Google</small></div>
+      <div class="avis-carte"><p>Personne au service très compétente et passionnée.</p><small>Avis Google</small></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2 class="titre-section">En images</h2>
+    <p class="sous-titre">Ces emplacements accueilleront vos propres photos.</p>
+    <div class="galerie">
+      <div class="photo">Votre photo ici<br>(la vitrine)</div>
+      <div class="photo">Votre photo ici<br>(le pain du jour)</div>
+      <div class="photo">Votre photo ici<br>(les pâtisseries)</div>
+      <div class="photo">Votre photo ici<br>(les glaces)</div>
+    </div>
+  </div>
+</section>
+
+<section class="horaires" id="horaires">
+  <div class="wrap grille">
+    <div>
+      <h2 class="titre-section">Horaires</h2>
+      <table class="h" id="table-horaires"><tbody></tbody></table>
+    </div>
+    <div class="adresse-carte">
+      <h3 style="font-size:1.5rem;margin-bottom:.6rem">Nous trouver</h3>
+      <p><strong>Maison Vermain</strong><br>5 rue Jules Ferry<br>34170 Castelnau-le-Lez</p>
+      <p>Téléphone : <a href="tel:+33434435164">04 34 43 51 64</a></p>
+      <p>Accès et stationnement : (à compléter)</p>
+      <a class="btn btn-plein" href="https://www.google.com/maps/search/?api=1&amp;query=Maison+Vermain+5+Rue+Jules+Ferry+34170+Castelnau-le-Lez" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Maison Vermain</b><br>Boulangerie pâtisserie à Castelnau-le-Lez</div>
+    <div>5 rue Jules Ferry<br>34170 Castelnau-le-Lez</div>
+    <div><a href="tel:+33434435164">04 34 43 51 64</a><br>Facebook (lien à compléter)</div>
+    <div class="mention" style="grid-column:1/-1">Maquette de démonstration réalisée par Célian Khadri et Naim Bousnassel. Site non officiel, proposé au commerce.</div>
+  </div>
+</footer>
+
+<div class="barre-mobile">
+  <a class="btn btn-plein" href="tel:+33434435164">Appeler</a>
+  <a class="btn btn-ligne" href="https://www.google.com/maps/search/?api=1&amp;query=Maison+Vermain+5+Rue+Jules+Ferry+34170+Castelnau-le-Lez" target="_blank" rel="noopener">Itinéraire</a>
+</div>
+
+<script>
+(function(){
+  var noms=["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
+  var h={
+    0:[[390,810]],
+    1:[],
+    2:[[390,810],[960,1170]],
+    3:[[390,810],[930,1170]],
+    4:[[390,810],[930,1170]],
+    5:[[390,810],[930,1170]],
+    6:[[390,810],[960,1170]]
+  };
+  function fmt(m){var hh=Math.floor(m/60),mm=m%60;return hh+" h"+(mm?(mm<10?"0":"")+mm:"");}
+  function txt(j){return h[j].length?h[j].map(function(c){return fmt(c[0])+" – "+fmt(c[1]);}).join(" / "):"Fermé";}
+  var p=new Intl.DateTimeFormat("fr-FR",{timeZone:"Europe/Paris",weekday:"long",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+  var wd="",H=0,M=0;p.forEach(function(x){if(x.type==="weekday")wd=x.value;if(x.type==="hour")H=+x.value%24;if(x.type==="minute")M=+x.value;});
+  var j=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"].indexOf(wd.toLowerCase());
+  var now=H*60+M,ouvert=false,fin=0,prochain=null;
+  h[j].forEach(function(c){if(now>=c[0]&&now<c[1]){ouvert=true;fin=c[1];}if(now<c[0]&&prochain===null)prochain=c[0];});
+  document.getElementById("etat").className="carte "+(ouvert?"ouvert":"ferme");
+  document.getElementById("etat-titre").textContent="Aujourd'hui ("+noms[j].toLowerCase()+") : "+(ouvert?"ouvert":"fermé");
+  var d;
+  if(ouvert){d="Ouvert jusqu'à "+fmt(fin)+".";}
+  else if(prochain!==null){d="Réouverture à "+fmt(prochain)+".";}
+  else{var k=(j+1)%7,n=0;while(!h[k].length&&n<7){k=(k+1)%7;n++;}d="Réouverture "+noms[k].toLowerCase()+" à "+fmt(h[k][0][0])+".";}
+  document.getElementById("etat-detail").textContent=d+" Horaires : "+txt(j);
+  var tb=document.querySelector("#table-horaires tbody");
+  var debut=360,finJ=1200,large=finJ-debut;
+  var sem=document.getElementById("semaine");
+  [2,3,4,5,6,0,1].forEach(function(k){
+    var tr=document.createElement("tr");if(k===j)tr.className="jour-actuel";
+    tr.innerHTML="<td>"+noms[k]+(k===j?" (aujourd'hui)":"")+"</td><td>"+txt(k)+"</td>";tb.appendChild(tr);
+    var l=document.createElement("div");l.className="jour"+(k===j?" actuel":"");
+    var html='<span class="nom">'+noms[k].slice(0,3)+'.</span><div class="piste">';
+    if(!h[k].length)html+='<div class="creneau" style="left:0;right:0;background:transparent;color:#a08a74">Fermé</div>';
+    h[k].forEach(function(c){html+='<div class="creneau" style="left:'+((c[0]-debut)/large*100)+'%;width:'+((c[1]-c[0])/large*100)+'%">'+(fmt(c[0])+'–'+fmt(c[1])).replace(/ /g,'')+'</div>';});
+    if(k===j&&now>=debut&&now<=finJ)html+='<div class="maintenant" style="left:'+((now-debut)/large*100)+'%"></div>';
+    html+='</div>';l.innerHTML=html;sem.appendChild(l);
+  });
+  document.querySelectorAll(".onglet").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll(".onglet").forEach(function(x){x.setAttribute("aria-selected","false");});b.setAttribute("aria-selected","true");document.querySelectorAll(".panneau").forEach(function(x){x.classList.remove("actif");});document.getElementById(b.dataset.cible).classList.add("actif");});});
+})();
+</script>
+</body>
+</html>
